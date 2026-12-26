@@ -1,0 +1,108 @@
+{
+  "doc_id": "sec2-mod5-t07-binary-search-trees",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 7,
+  "slug": "binary-search-trees",
+  "title": "Binary search trees",
+  "syllabus_exact": "Binary search trees.",
+  "topic_type": "data_structure",
+  "difficulty": "intermediate",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "State the BST ordering invariant.",
+    "Explain why inorder traversal of a BST yields sorted output."
+  ],
+  "tags": [
+    "tree",
+    "bst",
+    "binary-search-tree"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t05-binary-trees"
+  ],
+  "visualizer_id": "bst",
+  "content": {
+    "introduction": "A Binary Search Tree brings binary search's halving power to a dynamic linked structure that supports fast inserts and deletes.",
+    "definition": "A Binary Search Tree (BST) is a binary tree where for every node `x`, ALL keys in `x.left` are strictly less than `x.key`, and ALL keys in `x.right` are strictly greater than `x.key` (with a chosen convention for duplicates).",
+    "detailed_explanation": "Notice the word **ALL**—not just immediate children! A common bug checks only `node.left.val < node.val < node.right.val`, missing a violation deeper inside a subtree. Because every left subtree is smaller and every right subtree is larger, **inorder traversal visits keys in strictly sorted ascending order**.",
+    "intuitive_explanation": "A branching sign-post at every node: smaller values go left, larger values go right.",
+    "working_principle": "Branch left or right at each node, eliminating an entire subtree at every comparison.",
+    "terminology": [
+      {
+        "term": "BST Invariant",
+        "meaning": "max(left subtree) < node.key < min(right subtree)."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "BST with root 50",
+        "description": "Left: 30 (20, 40). Right: 70 (60, 80). Inorder: 20 30 40 50 60 70 80."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) root hit",
+      "time_average": "O(log n) random inserts",
+      "time_worst": "O(n) skewed",
+      "space": "O(n)",
+      "explanation": "Inserting already-sorted keys creates a right-skewed chain of height n - 1."
+    },
+    "advantages": [
+      "Dynamic sorted set with O(log n) average ops.",
+      "Supports range queries and min/max easily."
+    ],
+    "disadvantages": [
+      "Degrades to O(n) without self-balancing (AVL/Red-Black)."
+    ],
+    "applications": [
+      "Ordered maps/sets, range search, autocomplete foundations."
+    ],
+    "common_mistakes": [
+      "Validating BST by comparing only immediate children instead of passing `(min_bound, max_bound)`."
+    ],
+    "faqs": [
+      {
+        "q": "How do you find the minimum key in a BST?",
+        "a": "Walk left from root until `curr.left == NULL`."
+      }
+    ],
+    "revision_summary": [
+      "ALL left < node < ALL right.",
+      "Inorder traversal produces sorted keys."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

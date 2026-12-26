@@ -1,0 +1,107 @@
+{
+  "doc_id": "sec2-mod6-t15-hash-tables",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 15,
+  "slug": "hash-tables",
+  "title": "Hash tables",
+  "syllabus_exact": "Hash tables.",
+  "topic_type": "data_structure",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Explain table capacity, load factor, and dynamic rehashing."
+  ],
+  "tags": [
+    "hashing",
+    "hash-table",
+    "rehashing",
+    "load-factor"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t14-hash-functions"
+  ],
+  "visualizer_id": "hash-collision",
+  "content": {
+    "introduction": "A hash table pairs a backing array with a hash function—and doubles its size automatically when crowded.",
+    "definition": "A hash table stores key-value pairs inside a bucket array of size `m`, resizing (rehashing) when load factor `α = n / m` crosses a threshold (commonly `0.7`–`0.75`).",
+    "detailed_explanation": "Rehashing allocates a larger array (typically `~2m`, often rounded to a prime), recomputes `h(k) % new_m` for every existing key, and reinserts them. Although a single rehash costs O(n), doubling capacity makes the **amortized** insertion cost remain **O(1)**!",
+    "intuitive_explanation": "Moving your crowded library to a building twice as big and re-shelving books so every aisle stays easy to browse.",
+    "working_principle": "Hash → probe/chain → rehash when `α > threshold`.",
+    "terminology": [
+      {
+        "term": "Rehashing",
+        "meaning": "Allocating a larger table and re-inserting all keys under the new modulus."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Java HashMap Default",
+        "description": "Default load factor threshold is 0.75; doubles capacity when exceeded."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1) amortized",
+      "time_worst": "O(n) during rehash",
+      "space": "O(m)",
+      "explanation": "Geometric resizing amortizes O(n) rehash over n O(1) inserts."
+    },
+    "advantages": [
+      "Predictable O(1) average lookup even as datasets grow."
+    ],
+    "disadvantages": [
+      "Rehashing pauses briefly; no sorted key order."
+    ],
+    "applications": [
+      "Python `dict`, Java `HashMap`, JS `Map`/`Object`, C++ `unordered_map`."
+    ],
+    "common_mistakes": [
+      "Simply copying raw bucket positions during resize without recomputing `key % new_cap`!"
+    ],
+    "faqs": [
+      {
+        "q": "Why must we rehash instead of copying array slots?",
+        "a": "Because `key % m` changes when `m` changes!"
+      }
+    ],
+    "revision_summary": [
+      "α = n / m.",
+      "Rehash & double capacity around α = 0.75."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

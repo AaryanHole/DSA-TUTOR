@@ -1,0 +1,120 @@
+{
+  "doc_id": "sec1-mod3-t09-infix-to-postfix-conversion",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 9,
+  "slug": "infix-to-postfix-conversion",
+  "title": "Infix-to-postfix conversion",
+  "syllabus_exact": "Infix-to-postfix conversion.",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 16,
+  "learning_objectives": [
+    "Apply Dijkstra's Shunting-Yard rules to convert infix to postfix."
+  ],
+  "tags": [
+    "stack",
+    "infix-to-postfix",
+    "shunting-yard"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t07-infix-expressions",
+    "sec1-mod3-t08-postfix-expressions"
+  ],
+  "visualizer_id": "infix-postfix",
+  "content": {
+    "introduction": "Edsger Dijkstra's Shunting-Yard algorithm turns human-readable infix math into machine-friendly postfix in a single O(n) pass.",
+    "definition": "Infix-to-postfix conversion scans tokens left-to-right, appending operands immediately to output while using an operator stack to order operators according to precedence, associativity, and parentheses.",
+    "detailed_explanation": "Rules: (1) Operand → append to output. (2) `(` → push onto stack. (3) `)` → pop to output until `(` is popped and discarded. (4) Operator `op` → while stack top is an operator with higher precedence (or equal precedence if `op` is left-associative), pop top to output; then push `op`. (5) At end → pop all remaining operators to output.",
+    "intuitive_explanation": "Like a railway switching yard: operands roll straight through to the exit track, while operators park briefly on a side track (the stack) until higher-priority ones pass.",
+    "working_principle": "Higher-precedence operators leave the stack before lower-precedence ones can sit on top.",
+    "terminology": [
+      {
+        "term": "Shunting-Yard Algorithm",
+        "meaning": "Stack-based infix-to-postfix conversion method invented by Edsger Dijkstra."
+      }
+    ],
+    "pseudocode": "ALGORITHM InfixToPostfix(expr)\n  for ch in expr do\n    if operand(ch) then out.append(ch)\n    else if ch == '(' then push('(')\n    else if ch == ')' then while top() != '(' do out.append(pop()); pop()\n    else while stack not empty and top() != '(' and pops(top(), ch) do out.append(pop()); push(ch)\n  while stack not empty do out.append(pop())",
+    "examples": [
+      {
+        "title": "A + B * C",
+        "description": "Output: A B C * +."
+      }
+    ],
+    "dry_run": [
+      "A→out:A",
+      "+→st:[+]",
+      "B→out:AB",
+      "*→prec(*)>prec(+)→st:[+,*]",
+      "C→out:ABC",
+      "end→pop *,+ → out:ABC*+"
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#include <ctype.h>\nint prec(char c) { return (c=='^')?3:(c=='*'||c=='/')?2:(c=='+'||c=='-')?1:0; }\nvoid infix_to_postfix(const char *s, char *out) {\n    char st[100]; int top=-1, k=0;\n    for (int i=0; s[i]; i++) {\n        char c = s[i];\n        if (c==' ') continue;\n        if (isalnum((unsigned char)c)) out[k++] = c;\n        else if (c=='(') st[++top] = c;\n        else if (c==')') { while(top>=0 && st[top]!='(') out[k++]=st[top--]; if(top>=0) top--; }\n        else { while(top>=0 && st[top]!='(' && (prec(st[top])>prec(c)||(prec(st[top])==prec(c)&&c!='^'))) out[k++]=st[top--]; st[++top]=c; }\n    }\n    while (top>=0) out[k++]=st[top--];\n    out[k]='\\0';\n}\nint main(void) { char out[100]; infix_to_postfix(\"A+B*C\", out); printf(\"%s\\n\", out); return 0; }",
+      "cpp": "#include <cctype>\n#include <iostream>\n#include <stack>\n#include <string>\nint prec(char c) { return c=='^'?3:(c=='*'||c=='/')?2:(c=='+'||c=='-')?1:0; }\nstd::string infixToPostfix(const std::string& s) {\n    std::stack<char> st; std::string out;\n    for (char c : s) {\n        if (c==' ') continue;\n        if (std::isalnum(static_cast<unsigned char>(c))) out.push_back(c);\n        else if (c=='(') st.push(c);\n        else if (c==')') { while(!st.empty()&&st.top()!='('){out.push_back(st.top());st.pop();} if(!st.empty())st.pop(); }\n        else { while(!st.empty()&&st.top()!='('&&(prec(st.top())>prec(c)||(prec(st.top())==prec(c)&&c!='^'))){out.push_back(st.top());st.pop();} st.push(c); }\n    }\n    while(!st.empty()){out.push_back(st.top());st.pop();}\n    return out;\n}\nint main() { std::cout << infixToPostfix(\"A+B*C\") << \"\\n\"; }",
+      "java": "import java.util.*;\npublic class InfixToPostfix {\n    static int prec(char c) { return c=='^'?3:(c=='*'||c=='/')?2:(c=='+'||c=='-')?1:0; }\n    public static String convert(String s) {\n        Deque<Character> st = new ArrayDeque<>(); StringBuilder out = new StringBuilder();\n        for (char c : s.toCharArray()) {\n            if (c==' ') continue;\n            if (Character.isLetterOrDigit(c)) out.append(c);\n            else if (c=='(') st.push(c);\n            else if (c==')') { while(!st.isEmpty()&&st.peek()!='(') out.append(st.pop()); if(!st.isEmpty()) st.pop(); }\n            else { while(!st.isEmpty()&&st.peek()!='('&&(prec(st.peek())>prec(c)||(prec(st.peek())==prec(c)&&c!='^'))) out.append(st.pop()); st.push(c); }\n        }\n        while (!st.isEmpty()) out.append(st.pop());\n        return out.toString();\n    }\n    public static void main(String[] args) { System.out.println(convert(\"A+B*C\")); }\n}",
+      "python": "def infix_to_postfix(expr: str) -> str:\n    prec = {\"+\": 1, \"-\": 1, \"*\": 2, \"/\": 2, \"^\": 3}\n    st, out = [], []\n    for ch in expr:\n        if ch.isspace(): continue\n        if ch.isalnum(): out.append(ch)\n        elif ch == \"(\": st.append(ch)\n        elif ch == \")\":\n            while st and st[-1] != \"(\": out.append(st.pop())\n            if st: st.pop()\n        else:\n            while st and st[-1] != \"(\" and (prec[st[-1]] > prec[ch] or (prec[st[-1]] == prec[ch] and ch != \"^\")):\n                out.append(st.pop())\n            st.append(ch)\n    while st: out.append(st.pop())\n    return \"\".join(out)\n\nif __name__ == \"__main__\":\n    print(infix_to_postfix(\"A+B*C\"))"
+    },
+    "complexity": {
+      "time_best": "O(n)",
+      "time_average": "O(n)",
+      "time_worst": "O(n)",
+      "space": "O(n)",
+      "explanation": "Every character enters and leaves the stack at most once."
+    },
+    "advantages": [
+      "Single-pass O(n) conversion handling arbitrary parentheses and precedence."
+    ],
+    "disadvantages": [
+      "Must explicitly distinguish right-associative `^` from left-associative operators."
+    ],
+    "applications": [
+      "Compiler front-ends, expression parsers, scientific calculators."
+    ],
+    "common_mistakes": [
+      "Popping equal-precedence `^` (breaks right-associativity of `2^3^2`)."
+    ],
+    "faqs": [
+      {
+        "q": "Do parentheses ever appear in the postfix output?",
+        "a": "No—they only control stack flushing and are discarded."
+      }
+    ],
+    "revision_summary": [
+      "Operands go straight to output; operators wait on the stack.",
+      "Watch right-associativity for `^`."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "doc_id": "sec2-mod6-t07-comparison-of-graph-representations",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 7,
+  "slug": "comparison-of-graph-representations",
+  "title": "Comparison of graph representations",
+  "syllabus_exact": "Comparison of graph representations.",
+  "topic_type": "comparison",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Pick between adjacency matrix and adjacency list based on graph density and dominant operation."
+  ],
+  "tags": [
+    "graph",
+    "comparison",
+    "matrix-vs-list"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t05-adjacency-matrix",
+    "sec2-mod6-t06-adjacency-list"
+  ],
+  "visualizer_id": "graph-repr",
+  "content": {
+    "introduction": "Choosing between an adjacency matrix and an adjacency list is a classic space-vs-lookup trade-off.",
+    "definition": "Comparison across space, add edge, check edge, iterate neighbors, and best-fit graph density.",
+    "detailed_explanation": "Matrix: O(V²) space, O(1) edge check, O(V) neighbor scan—best for small/dense graphs. List: O(V + E) space, O(deg(u)) edge check, O(deg(u)) neighbor scan—best for large/sparse graphs.",
+    "intuitive_explanation": "Small full party (matrix) vs global social network (list).",
+    "working_principle": "Check ratio of E to V².",
+    "terminology": [
+      {
+        "term": "Edge Density",
+        "meaning": "Ratio of actual edges to maximum possible edges."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "100,000 cities, avg 4 roads each",
+        "description": "Matrix = 10 billion cells; List = ~400,000 entries (25,000× smaller!)."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) edge check (Matrix)",
+      "time_average": "O(V+E) traversal (List)",
+      "time_worst": "O(V²) traversal (Matrix)",
+      "space": "O(V²) vs O(V+E)",
+      "explanation": "See Complexity Hub for side-by-side table."
+    },
+    "advantages": [
+      "Instant engineering decision rule."
+    ],
+    "disadvantages": [
+      "Edge-list representation (third option) is mainly useful for Kruskal's MST."
+    ],
+    "applications": [
+      "Graph databases, routing engines, competitive programming."
+    ],
+    "common_mistakes": [
+      "Using adjacency matrix blindly for large V."
+    ],
+    "faqs": [
+      {
+        "q": "Can you get O(1) edge check AND O(V+E) space?",
+        "a": "Yes—an adjacency hash map (array of hash sets)."
+      }
+    ],
+    "revision_summary": [
+      "Dense / O(1) edge lookup → Matrix.",
+      "Sparse / BFS/DFS → List."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

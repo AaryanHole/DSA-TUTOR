@@ -1,0 +1,110 @@
+{
+  "doc_id": "sec1-mod3-t07-infix-expressions",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 7,
+  "slug": "infix-expressions",
+  "title": "Infix expressions",
+  "syllabus_exact": "Infix expressions.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Explain operator precedence and associativity in infix notation."
+  ],
+  "tags": [
+    "expressions",
+    "infix",
+    "precedence"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t06-expression-evaluation"
+  ],
+  "visualizer_id": "infix-postfix",
+  "content": {
+    "introduction": "Humans naturally write arithmetic in infix form, like `A + B * C`, because operators sit *between* their operands.",
+    "definition": "Infix notation places binary operators between their operands (`operand1 operator operand2`). Evaluation requires precedence rules and parentheses to resolve ambiguity.",
+    "detailed_explanation": "Standard precedence (highest to lowest): parentheses `()`, exponentiation `^` (right-associative), multiplication/division `* /` (left-associative), addition/subtraction `+ -` (left-associative). Thus `A + B * C` means `A + (B * C)`.",
+    "intuitive_explanation": "Standard everyday math notation from school.",
+    "working_principle": "Compilers convert infix to postfix or an AST to remove precedence ambiguity.",
+    "terminology": [
+      {
+        "term": "Precedence",
+        "meaning": "Priority ranking deciding which operator binds tighter."
+      },
+      {
+        "term": "Associativity",
+        "meaning": "Tie-breaker direction (left-to-right or right-to-left) for equal-precedence operators."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "2 ^ 3 ^ 2",
+        "description": "Exponentiation is right-associative: 2^(3^2) = 2^9 = 512, NOT (2^3)^2 = 64."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "N/A",
+      "time_average": "O(n) to convert/parse",
+      "time_worst": "O(n)",
+      "space": "O(n)",
+      "explanation": "Parsing infix requires tracking pending operators on a stack."
+    },
+    "advantages": [
+      "Easy for humans to read and write."
+    ],
+    "disadvantages": [
+      "Ambiguous without parentheses and precedence tables."
+    ],
+    "applications": [
+      "Programming language source code, spreadsheets, math textbooks."
+    ],
+    "common_mistakes": [
+      "Treating exponentiation `^` as left-associative."
+    ],
+    "faqs": [
+      {
+        "q": "Why convert infix to postfix instead of evaluating directly?",
+        "a": "Postfix eliminates repeated precedence lookups and nested parenthesis checks."
+      }
+    ],
+    "revision_summary": [
+      "Infix: A op B.",
+      "Precedence: () > ^ (R) > */ (L) > +- (L)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "doc_id": "sec2-mod6-t14-hash-functions",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 14,
+  "slug": "hash-functions",
+  "title": "Hash functions",
+  "syllabus_exact": "Hash functions.",
+  "topic_type": "theory",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Design and evaluate properties of a good hash function."
+  ],
+  "tags": [
+    "hashing",
+    "hash-function"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t13-introduction-to-hashing"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "A hash table is only as fast as the hash function spreading its keys across buckets.",
+    "definition": "A hash function `h(k)` deterministically converts a key `k` into an integer bucket index in `[0, m - 1]`.",
+    "detailed_explanation": "Four hallmarks of a great hash function: (1) **Deterministic** (same key always gives same index); (2) **Fast** to compute (O(1) / O(len(key))); (3) **Uniform distribution** (minimizes clustering and collisions); (4) **Avalanche effect** (tiny key changes alter the output wildly). Classic methods: Division (`k mod m`, pick prime `m`), Multiplication (`⌊m · ((k·A) mod 1)⌋`), Mid-Square, and Polynomial Rolling Hash for strings.",
+    "intuitive_explanation": "A card dealer who shuffles evenly into every pile instead of dumping half the deck onto pile 0.",
+    "working_principle": "Compress key bits into `[0, m - 1]` with prime/mixing constants.",
+    "terminology": [
+      {
+        "term": "Uniform Hashing",
+        "meaning": "Each key is equally likely to land in any bucket."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Division Method",
+        "description": "h(k) = k mod 11 (prime table size avoids patterns from even/decimal keys)."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1)",
+      "time_worst": "O(1) fixed-size key",
+      "space": "O(1)",
+      "explanation": "Arithmetic mixing computes index instantly."
+    },
+    "advantages": [
+      "Spreads keys evenly, preventing O(n) collision chains."
+    ],
+    "disadvantages": [
+      "Non-cryptographic hash functions (used for tables) must NOT be used for passwords!"
+    ],
+    "applications": [
+      "Hash maps, string rolling hash (Rabin-Karp), Bloom filters."
+    ],
+    "common_mistakes": [
+      "Choosing table size `m = 10` when keys all end in `0`—every key collides at index 0!"
+    ],
+    "faqs": [
+      {
+        "q": "Why pick a prime table size in division hashing?",
+        "a": "To avoid common factors with patterned keys (like multiples of 2 or 10)."
+      }
+    ],
+    "revision_summary": [
+      "Good hash = deterministic, fast, uniform.",
+      "Avoid powers of 10; prefer primes for division method."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

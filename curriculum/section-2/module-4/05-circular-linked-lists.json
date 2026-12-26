@@ -1,0 +1,112 @@
+{
+  "doc_id": "sec2-mod4-t05-circular-linked-lists",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 5,
+  "slug": "circular-linked-lists",
+  "title": "Circular linked lists",
+  "syllabus_exact": "Circular linked lists.",
+  "topic_type": "data_structure",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Traverse and terminate loops safely on a circular linked list."
+  ],
+  "tags": [
+    "linked-list",
+    "circular-linked-list"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t03-singly-linked-lists"
+  ],
+  "visualizer_id": "linked-list",
+  "content": {
+    "introduction": "Point the last node's `next` back to `head` and the list becomes a continuous ring ideal for cyclic round-robin tasks.",
+    "definition": "A circular linked list (CLL) is a linked list where the tail node points back to the head node instead of `NULL`, forming a closed cycle.",
+    "detailed_explanation": "There is no `NULL` terminator! Traversal uses a `do { ... curr = curr->next; } while (curr != head);` loop (after checking `head != NULL`). Maintaining a pointer to `tail` instead of `head` is a clever trick: `tail->next` gives instant O(1) access to `head`, enabling both head and tail inserts in O(1)!",
+    "intuitive_explanation": "Players sitting around a card table taking turns endlessly clockwise.",
+    "working_principle": "Tail links to head; stop iteration when returning to the starting pointer.",
+    "terminology": [
+      {
+        "term": "Tail-Pointer Trick",
+        "meaning": "Storing only `tail` gives O(1) access to both ends since `head == tail->next`."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Round-Robin CPU Scheduler",
+        "description": "Cycles through ready processes giving each a fixed time slice."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node { int data; struct Node *next; } Node;\nvoid print_cll(Node *head){ if(!head)return; Node *c=head; do{ printf(\"%d \",c->data); c=c->next; }while(c!=head); }\nint main(void){ Node a={1,NULL}, b={2,NULL}; a.next=&b; b.next=&a; print_cll(&a); return 0; }",
+      "cpp": "#include <iostream>\nstruct Node { int data; Node *next; };\nvoid printCLL(Node *h){ if(!h)return; Node *c=h; do{ std::cout<<c->data<<\" \"; c=c->next; }while(c!=h); }\nint main(){ Node a{1,nullptr},b{2,nullptr}; a.next=&b; b.next=&a; printCLL(&a); }",
+      "java": "public class CLL { static class Node { int d; Node n; Node(int d){this.d=d;} }\n    public static void main(String[] args){ Node a=new Node(1), b=new Node(2); a.n=b; b.n=a; Node c=a; do{System.out.print(c.d+\" \"); c=c.n;}while(c!=a); } }",
+      "python": "class Node:\n    def __init__(self, d): self.d, self.next = d, None\na, b = Node(1), Node(2)\na.next, b.next = b, a\nc = a\nwhile True:\n    print(c.d, end=\" \")\n    c = c.next\n    if c is a: break"
+    },
+    "complexity": {
+      "time_best": "O(1) head/tail insert (with tail ptr)",
+      "time_average": "O(n) traverse/search",
+      "time_worst": "O(n)",
+      "space": "O(n)",
+      "explanation": "Single loop visits each node once until returning to head."
+    },
+    "advantages": [
+      "Continuous round-robin traversal from any node.",
+      "O(1) front and back insert with a single `tail` pointer."
+    ],
+    "disadvantages": [
+      "Infinite loop bug if termination check misses `curr == head`."
+    ],
+    "applications": [
+      "OS round-robin scheduling, multiplayer turn tracking, cyclic buffers."
+    ],
+    "common_mistakes": [
+      "Writing `while (curr != NULL)` on a CLL—instant infinite loop!"
+    ],
+    "faqs": [
+      {
+        "q": "Can a doubly linked list also be circular?",
+        "a": "Yes! `tail->next = head` and `head->prev = tail`."
+      }
+    ],
+    "revision_summary": [
+      "No NULL terminator—tail points back to head.",
+      "Use `do-while (curr != head)` to traverse safely."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

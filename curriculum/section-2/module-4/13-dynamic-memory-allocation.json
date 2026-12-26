@@ -1,0 +1,111 @@
+{
+  "doc_id": "sec2-mod4-t13-dynamic-memory-allocation",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 13,
+  "slug": "dynamic-memory-allocation",
+  "title": "Dynamic memory allocation",
+  "syllabus_exact": "Dynamic memory allocation.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Explain heap allocation functions (`malloc`, `calloc`, `realloc`, `free`, `new`, `delete`)."
+  ],
+  "tags": [
+    "memory",
+    "heap",
+    "malloc",
+    "free"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t06-static-and-dynamic-data-structures"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Linked lists work only because programs can request fresh chunks of memory on the fly while running.",
+    "definition": "Dynamic memory allocation is the runtime reservation and release of heap memory blocks (`malloc`/`calloc`/`realloc`/`free` in C, `new`/`delete` in C++).",
+    "detailed_explanation": "`malloc(bytes)` allocates uninitialized memory. `calloc(n, size)` allocates zero-initialized memory. `realloc(ptr, new_size)` resizes an existing block. `free(ptr)` returns memory to the allocator so future calls can reuse it. Java and Python automate reclamation using garbage collection.",
+    "intuitive_explanation": "Renting hotel rooms only when guests arrive and checking them out when they leave—instead of buying an entire building forever.",
+    "working_principle": "OS/allocator carves blocks from the heap free list and tracks block headers (size, free flag).",
+    "terminology": [
+      {
+        "term": "Memory Leak",
+        "meaning": "Allocated heap memory that is never freed and becomes unreachable."
+      },
+      {
+        "term": "Garbage Collection",
+        "meaning": "Automatic runtime reclaiming of unreachable heap objects (Java/Python)."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "C Allocation Check",
+        "description": "Always check `if (p == NULL)` after `malloc()` before using `p`."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) typical",
+      "time_average": "O(1) segregated free lists",
+      "time_worst": "O(n) searching large free lists",
+      "space": "Requested bytes + allocator header",
+      "explanation": "Modern allocators use size-classed pools for near-constant allocation time."
+    },
+    "advantages": [
+      "Adapts memory footprint directly to runtime data size."
+    ],
+    "disadvantages": [
+      "Risk of leaks, double-free, and fragmentation in manual-memory languages."
+    ],
+    "applications": [
+      "Every dynamic data structure: linked lists, trees, graphs, vectors."
+    ],
+    "common_mistakes": [
+      "Using memory after `free()` (dangling pointer) or calling `free()` twice."
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between `malloc` and `calloc`?",
+        "a": "`calloc` initializes allocated bytes to zero; `malloc` leaves old garbage bytes."
+      }
+    ],
+    "revision_summary": [
+      "C: malloc/calloc/realloc/free; C++: new/delete.",
+      "Java/Python use automatic Garbage Collection."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "doc_id": "sec2-mod5-t10-bst-searching",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 10,
+  "slug": "bst-searching",
+  "title": "BST searching",
+  "syllabus_exact": "BST searching.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Implement iterative and recursive BST search."
+  ],
+  "tags": [
+    "tree",
+    "bst",
+    "searching"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t07-binary-search-trees"
+  ],
+  "visualizer_id": "bst",
+  "content": {
+    "introduction": "Searching a BST mirrors Binary Search—except instead of jumping to `mid`, you simply step left or right.",
+    "definition": "BST search compares `target` with `curr.key`; returns `curr` on match, descends left if `target < curr.key`, right if `target > curr.key`, or returns `NULL` on miss.",
+    "detailed_explanation": "Iterative BST search uses O(1) extra space and avoids call-stack overhead. Balanced BSTs take at most `O(log n)` comparisons; skewed BSTs degrade to `O(n)`.",
+    "intuitive_explanation": "Following 'smaller → left, larger → right' signposts until you reach your destination or a dead end.",
+    "working_principle": "One comparison per level down the tree.",
+    "terminology": [
+      {
+        "term": "Search Path",
+        "meaning": "Unique sequence of nodes visited from root to target (or NULL)."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Find 60 in root 50→(30, 70→(60,80))",
+        "description": "50 → right 70 → left 60 (found in 3 checks)."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\ntypedef struct Node { int k; struct Node *l,*r; } Node;\nNode* search(Node* r, int k){ while(r && r->k!=k) r=(k<r->k)?r->l:r->r; return r; }\nint main(void){ Node n60={60,NULL,NULL}, n70={70,&n60,NULL}, n50={50,NULL,&n70}; printf(\"%d\\n\", search(&n50,60)->k); return 0; }",
+      "cpp": "#include <iostream>\nstruct Node { int k; Node *l=nullptr,*r=nullptr; };\nNode* search(Node* r, int k){ while(r && r->k!=k) r=(k<r->k)?r->l:r->r; return r; }\nint main(){ Node n60{60}, n70{70,&n60,nullptr}, n50{50,nullptr,&n70}; std::cout<<search(&n50,60)->k<<\"\\n\"; }",
+      "java": "public class BSTSearch { static class Node { int k; Node l,r; Node(int k){this.k=k;} }\n    static Node search(Node r, int k){ while(r!=null && r.k!=k) r=(k<r.k)?r.l:r.r; return r; }\n    public static void main(String[] args){ Node r=new Node(50); r.r=new Node(70); r.r.l=new Node(60); System.out.println(search(r,60).k); } }",
+      "python": "class Node:\n    def __init__(self, k, l=None, r=None): self.k, self.l, self.r = k, l, r\ndef bst_search(r, k):\n    while r and r.k != k: r = r.l if k < r.k else r.r\n    return r\nr = Node(50, None, Node(70, Node(60)))\nprint(bst_search(r, 60).k)"
+    },
+    "complexity": {
+      "time_best": "O(1) root hit",
+      "time_average": "O(log n)",
+      "time_worst": "O(n) skewed",
+      "space": "O(1) iterative / O(h) recursive",
+      "explanation": "Visits at most h + 1 nodes."
+    },
+    "advantages": [
+      "Fast O(log n) lookup with dynamic updates."
+    ],
+    "disadvantages": [
+      "Worst-case O(n) without balancing."
+    ],
+    "applications": [
+      "In-memory sorted indexes, database lookups."
+    ],
+    "common_mistakes": [
+      "Searching both left and right subtrees—wastes the BST property!"
+    ],
+    "faqs": [
+      {
+        "q": "Why prefer iterative over recursive BST search?",
+        "a": "Iterative avoids call-stack space and prevents stack overflow on skewed trees."
+      }
+    ],
+    "revision_summary": [
+      "Compare → go left or right (never both).",
+      "O(h) time, O(1) iterative space."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

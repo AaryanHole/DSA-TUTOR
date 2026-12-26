@@ -1,0 +1,106 @@
+{
+  "doc_id": "sec2-mod5-t19-applications-in-decision-making",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 19,
+  "slug": "applications-in-decision-making",
+  "title": "Applications in decision-making",
+  "syllabus_exact": "Applications in decision-making.",
+  "topic_type": "application",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Explain how decision trees model conditional rules, branching choices, and ML classifiers."
+  ],
+  "tags": [
+    "tree",
+    "decision-tree",
+    "ai",
+    "applications"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t01-introduction-to-trees"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "From medical triage charts to machine-learning models like Random Forests and XGBoost, trees are the classic structure for transparent decision-making.",
+    "definition": "A decision tree maps sequences of attribute tests (internal nodes) along outcome branches to final classifications or actions (leaves).",
+    "detailed_explanation": "Walking from root to leaf evaluates one rule per level. In game AI (chess, tic-tac-toe), game trees branch over possible moves so algorithms like Minimax pick optimal strategies.",
+    "intuitive_explanation": "A flowchart of yes/no questions ending in a clear recommendation.",
+    "working_principle": "Start at root question → follow matching branch → output decision at leaf.",
+    "terminology": [
+      {
+        "term": "Splitting Criterion",
+        "meaning": "Rule (e.g., threshold or category) separating branches at an internal node."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Loan Approval Tree",
+        "description": "Credit Score > 700? → Income > 50k? → Approve / Reject."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) shallow leaf",
+      "time_average": "O(h) prediction",
+      "time_worst": "O(h) depth",
+      "space": "O(nodes)",
+      "explanation": "Inference checks at most `h` rules from root to leaf."
+    },
+    "advantages": [
+      "Highly interpretable and fast to evaluate."
+    ],
+    "disadvantages": [
+      "Deep unpruned decision trees overfit noisy data."
+    ],
+    "applications": [
+      "Medical diagnosis, fraud detection, game AI (Minimax), Random Forests."
+    ],
+    "common_mistakes": [
+      "Letting ML decision trees grow without depth limits or pruning."
+    ],
+    "faqs": [
+      {
+        "q": "What is a Random Forest?",
+        "a": "An ensemble of many decision trees voting together to reduce overfitting."
+      }
+    ],
+    "revision_summary": [
+      "Internal nodes = tests; branches = outcomes; leaves = decisions."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

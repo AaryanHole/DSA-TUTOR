@@ -1,0 +1,111 @@
+{
+  "doc_id": "sec2-mod6-t05-adjacency-matrix",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 5,
+  "slug": "adjacency-matrix",
+  "title": "Adjacency matrix",
+  "syllabus_exact": "Adjacency matrix.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Construct and query a V × V adjacency matrix."
+  ],
+  "tags": [
+    "graph",
+    "adjacency-matrix"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t03-directed-and-undirected-graphs"
+  ],
+  "visualizer_id": "graph-repr",
+  "content": {
+    "introduction": "An adjacency matrix turns graph connectivity into a crisp 2D grid of 0s and 1s (or weights).",
+    "definition": "An adjacency matrix is a `V × V` 2D array `M` where `M[u][v] = 1` (or edge weight `w`) if edge `(u, v)` exists, and `0` (or `INF`) otherwise.",
+    "detailed_explanation": "Checking whether edge `(u, v)` exists takes **O(1)** time. However, space is always **O(V²)**—even if the graph has very few edges! Iterating a vertex's neighbors scans an entire row of length `V`.",
+    "intuitive_explanation": "A highway mileage chart printed on the back of a road atlas.",
+    "working_principle": "Index directly into row `u`, column `v`.",
+    "terminology": [
+      {
+        "term": "Dense Graph",
+        "meaning": "Graph where |E| is close to V², making O(V²) matrix storage efficient."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "3-vertex path 0-1-2",
+        "description": "Row 0: [0,1,0], Row 1: [1,0,1], Row 2: [0,1,0]."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint main(void){ int m[3][3]={{0,1,0},{1,0,1},{0,1,0}}; printf(\"%d\\n\", m[1][2]); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nint main(){ std::vector<std::vector<int>> m={{0,1,0},{1,0,1},{0,1,0}}; std::cout<<m[1][2]<<\"\\n\"; }",
+      "java": "public class AdjMatrix { public static void main(String[] args){ int[][] m={{0,1,0},{1,0,1},{0,1,0}}; System.out.println(m[1][2]); } }",
+      "python": "m = [[0,1,0],[1,0,1],[0,1,0]]\nprint(m[1][2])"
+    },
+    "complexity": {
+      "time_best": "O(1) edge lookup/add",
+      "time_average": "O(V) list neighbors",
+      "time_worst": "O(V²) BFS/DFS scan",
+      "space": "O(V²)",
+      "explanation": "Matrix always allocates V × V entries regardless of edge count."
+    },
+    "advantages": [
+      "O(1) edge existence check and update.",
+      "Simple array layout for dense graphs."
+    ],
+    "disadvantages": [
+      "Huge O(V²) waste for sparse graphs (1M vertices would need ~1 TB!)."
+    ],
+    "applications": [
+      "Dense graphs, Floyd-Warshall all-pairs shortest path."
+    ],
+    "common_mistakes": [
+      "Using adjacency matrix for massive sparse web/social graphs."
+    ],
+    "faqs": [
+      {
+        "q": "When is the adjacency matrix diagonal non-zero?",
+        "a": "When the graph contains self-loops `(u, u)`."
+      }
+    ],
+    "revision_summary": [
+      "O(V²) space, O(1) edge check, O(V) neighbor scan."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

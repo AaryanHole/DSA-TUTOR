@@ -1,0 +1,107 @@
+{
+  "doc_id": "sec2-mod5-t06-types-of-binary-trees",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 6,
+  "slug": "types-of-binary-trees",
+  "title": "Types of binary trees",
+  "syllabus_exact": "Types of binary trees.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Distinguish Full, Complete, Perfect, Balanced, and Skewed binary trees."
+  ],
+  "tags": [
+    "tree",
+    "binary-tree",
+    "types"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t05-binary-trees"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Knowing a binary tree's shape instantly tells you whether its height is O(log n) or a painful O(n).",
+    "definition": "Binary trees are categorized by shape: Full/Strict (0 or 2 children per node), Complete (all levels full except possibly the last, filled left-to-right), Perfect (all internal nodes have 2 children and all leaves share the same depth), Balanced (|hL - hR| ≤ 1), and Skewed/Degenerate (every node has ≤ 1 child).",
+    "detailed_explanation": "A **Complete** binary tree guarantees compact array storage with zero wasted slots—that is why Binary Heaps are always complete! A **Skewed** tree behaves exactly like a linked list (height = n - 1), causing worst-case O(n) searches in an unbalanced BST.",
+    "intuitive_explanation": "Perfect = full triangle. Complete = full triangle filled left-to-right on the bottom row. Skewed = straight tilted stick.",
+    "working_principle": "Classify by checking child count per node and level filling order.",
+    "terminology": [
+      {
+        "term": "Complete Binary Tree",
+        "meaning": "No gaps in level-order array representation."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Heap Shape",
+        "description": "Every binary heap is strictly a Complete Binary Tree."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(log n) height (Perfect/Complete/Balanced)",
+      "time_average": "O(log n)",
+      "time_worst": "O(n) height (Skewed)",
+      "space": "O(n)",
+      "explanation": "Shape directly determines height."
+    },
+    "advantages": [
+      "Shape invariants enable guarantees (heaps → O(1) array indexing, AVL → O(log n) height)."
+    ],
+    "disadvantages": [
+      "Skewed trees lose every advantage of branching."
+    ],
+    "applications": [
+      "Binary heaps (complete), AVL/Red-Black trees (balanced)."
+    ],
+    "common_mistakes": [
+      "Mixing up Full (0 or 2 children) with Complete (filled left-to-right)."
+    ],
+    "faqs": [
+      {
+        "q": "Is every Perfect binary tree also Full and Complete?",
+        "a": "Yes! Perfect implies both Full and Complete."
+      }
+    ],
+    "revision_summary": [
+      "Full = 0 or 2 children.",
+      "Complete = filled left-to-right.",
+      "Skewed = height n - 1."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

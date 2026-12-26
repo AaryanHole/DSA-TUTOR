@@ -1,0 +1,109 @@
+{
+  "doc_id": "sec2-mod5-t02-tree-terminology",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 2,
+  "slug": "tree-terminology",
+  "title": "Tree terminology",
+  "syllabus_exact": "Tree terminology.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Use ancestor, descendant, path, subtree, internal node, and forest terminology accurately."
+  ],
+  "tags": [
+    "tree",
+    "terminology"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t01-introduction-to-trees"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Precise vocabulary makes analyzing trees effortless.",
+    "definition": "Tree terminology names structural roles and relationships among nodes, edges, and subtrees.",
+    "detailed_explanation": "Key terms: Path (sequence of connected nodes), Ancestor (any node on the path from root to x), Descendant (any node inside x's subtree), Internal node (has ≥ 1 child), Leaf/External node (has 0 children), Forest (a disjoint collection of trees).",
+    "intuitive_explanation": "Like a real family tree: parents, children, siblings, grandparents (ancestors), and grandchildren (descendants).",
+    "working_principle": "Every non-root node belongs to exactly one subtree of its parent.",
+    "terminology": [
+      {
+        "term": "Internal Node",
+        "meaning": "A node with at least one child."
+      },
+      {
+        "term": "Forest",
+        "meaning": "A collection of disjoint trees (removing the root of a tree produces a forest)."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Node X in a tree",
+        "description": "All nodes above X on the route to root are ancestors; all below are descendants."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "N/A",
+      "time_average": "O(n) to inspect all nodes",
+      "time_worst": "O(n)",
+      "space": "O(h) stack for recursive queries",
+      "explanation": "Pure vocabulary foundation used throughout Module 5."
+    },
+    "advantages": [
+      "Unambiguous communication of tree algorithms."
+    ],
+    "disadvantages": [
+      "Different textbooks occasionally define height/depth starting at 0 vs 1—always state convention!"
+    ],
+    "applications": [
+      "Reading textbooks, technical interviews, compiler AST docs."
+    ],
+    "common_mistakes": [
+      "Using height and depth interchangeably."
+    ],
+    "faqs": [
+      {
+        "q": "Can a single-node tree have a root that is also a leaf?",
+        "a": "Yes! With zero children, the root is simultaneously a leaf."
+      }
+    ],
+    "revision_summary": [
+      "Removing a tree's root yields a forest.",
+      "Internal node = ≥1 child; Leaf = 0 children."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

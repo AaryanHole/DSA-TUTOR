@@ -1,0 +1,121 @@
+{
+  "doc_id": "sec1-mod2-t03-two-dimensional-arrays",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 3,
+  "slug": "two-dimensional-arrays",
+  "title": "Two-dimensional arrays",
+  "syllabus_exact": "Two-dimensional arrays.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Model grids and matrices with 2D arrays.",
+    "Compute element addresses in row-major and column-major order."
+  ],
+  "tags": [
+    "arrays",
+    "2d-array",
+    "matrix",
+    "row-major",
+    "column-major"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t02-one-dimensional-arrays"
+  ],
+  "visualizer_id": "array-memory",
+  "content": {
+    "introduction": "Tables, spreadsheets, chessboards, and grayscale images are all naturally represented as two-dimensional grids.",
+    "definition": "A two-dimensional (2D) array organizes elements into rows and columns indexed by `(i, j)`. Because physical RAM is 1D, languages flatten 2D arrays using Row-Major or Column-Major order.",
+    "detailed_explanation": "For an `R × C` matrix with 0-based indices, base address `B`, and element size `w`: Row-Major order (used by C, C++, Python/NumPy default) stores row 0 completely, then row 1: `Addr(A[i][j]) = B + (i × C + j) × w`. Column-Major order (used by Fortran, MATLAB, Julia) stores column 0 completely, then column 1: `Addr(A[i][j]) = B + (j × R + i) × w`. Iterating along the storage order maximizes CPU cache hits.",
+    "intuitive_explanation": "Think of reading a book line by line (row-major) versus reading a newspaper column by column down each strip (column-major).",
+    "working_principle": "Map two coordinates `(i, j)` into one linear offset inside contiguous memory.",
+    "terminology": [
+      {
+        "term": "Row-Major Order",
+        "meaning": "Rows stored sequentially one after another."
+      },
+      {
+        "term": "Column-Major Order",
+        "meaning": "Columns stored sequentially one after another."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Row-Major Calculation",
+        "description": "3×4 int matrix (C=4, w=4), Base=1000: A[2][1] = 1000 + (2×4 + 1)×4 = 1036."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint main(void) {\n    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    int sum = 0;\n    for (int i = 0; i < 2; i++)\n        for (int j = 0; j < 3; j++) sum += m[i][j];\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+      "cpp": "#include <iostream>\nint main() {\n    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    int sum = 0;\n    for (int i = 0; i < 2; ++i)\n        for (int j = 0; j < 3; ++j) sum += m[i][j];\n    std::cout << sum << \"\\n\";\n}",
+      "java": "public class TwoDArray {\n    public static void main(String[] args) {\n        int[][] m = {{1, 2, 3}, {4, 5, 6}};\n        int sum = 0;\n        for (int i = 0; i < m.length; i++)\n            for (int j = 0; j < m[i].length; j++) sum += m[i][j];\n        System.out.println(sum);\n    }\n}",
+      "python": "m = [[1, 2, 3], [4, 5, 6]]\nprint(sum(val for row in m for val in row))"
+    },
+    "complexity": {
+      "time_best": "O(1) access",
+      "time_average": "O(R × C) full traversal",
+      "time_worst": "O(R × C)",
+      "space": "O(R × C)",
+      "explanation": "Every cell requires storage and visiting all rows and columns inspects R·C cells."
+    },
+    "advantages": [
+      "Intuitive grid/matrix indexing.",
+      "O(1) access to any cell `(i, j)`."
+    ],
+    "disadvantages": [
+      "Wastes memory if most cells are zero (see Sparse Matrices)."
+    ],
+    "applications": [
+      "Image processing, matrix algebra, DP tables, adjacency matrices, game boards."
+    ],
+    "common_mistakes": [
+      "Swapping `R` and `C` in the row-major formula (always multiply row index `i` by column count `C`)."
+    ],
+    "faqs": [
+      {
+        "q": "Are Java 2D arrays strictly rectangular?",
+        "a": "No. In Java, `int[][]` is an array of arrays, so rows can have different lengths (jagged arrays)."
+      }
+    ],
+    "revision_summary": [
+      "Row-major: B + (i·C + j)·w.",
+      "Column-major: B + (j·R + i)·w.",
+      "Traverse in storage order for best cache locality."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

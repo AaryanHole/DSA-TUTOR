@@ -1,0 +1,116 @@
+{
+  "doc_id": "sec1-mod3-t12-enqueue-and-dequeue-operations",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 12,
+  "slug": "enqueue-and-dequeue-operations",
+  "title": "Enqueue and dequeue operations",
+  "syllabus_exact": "Enqueue and dequeue operations.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Implement enqueue and dequeue cleanly in O(1) time."
+  ],
+  "tags": [
+    "queue",
+    "enqueue",
+    "dequeue"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t11-introduction-to-queues"
+  ],
+  "visualizer_id": "queue",
+  "content": {
+    "introduction": "Enqueue and dequeue are the twin operations that keep data flowing smoothly through a FIFO queue.",
+    "definition": "Enqueue inserts a new element at the rear of the queue; Dequeue removes and returns the element at the front of the queue.",
+    "detailed_explanation": "Always check `isFull()` before enqueue and `isEmpty()` before dequeue. In a linked-list queue, enqueue appends after `tail` (updating `head` too if empty) and dequeue removes `head` (resetting `tail = NULL` if it becomes empty).",
+    "intuitive_explanation": "Adding a parcel to the end of a conveyor belt (enqueue) and lifting a parcel off the front (dequeue).",
+    "working_principle": "Update `rear` on enqueue; advance `front` on dequeue.",
+    "terminology": [
+      {
+        "term": "Enqueue",
+        "meaning": "Insert element at the rear."
+      },
+      {
+        "term": "Dequeue",
+        "meaning": "Remove and return element from the front."
+      }
+    ],
+    "pseudocode": "ENQUEUE(Q, x): if full then ERROR Overflow; Q.rear <- (Q.rear + 1) mod cap; Q.A[Q.rear] <- x; Q.size <- Q.size + 1\nDEQUEUE(Q): if empty then ERROR Underflow; x <- Q.A[Q.front]; Q.front <- (Q.front + 1) mod cap; Q.size <- Q.size - 1; return x",
+    "examples": [
+      {
+        "title": "Trace",
+        "description": "enqueue(10), enqueue(20), dequeue() → 10, front is now 20."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#define CAP 5\ntypedef struct { int a[CAP], front, rear, size; } Queue;\nint enqueue(Queue *q, int x) { if(q->size==CAP) return 0; q->a[q->rear]=x; q->rear=(q->rear+1)%CAP; q->size++; return 1; }\nint dequeue(Queue *q, int *out) { if(q->size==0) return 0; *out=q->a[q->front]; q->front=(q->front+1)%CAP; q->size--; return 1; }\nint main(void) { Queue q={.front=0,.rear=0,.size=0}; int v; enqueue(&q,10); enqueue(&q,20); dequeue(&q,&v); printf(\"%d\\n\",v); return 0; }",
+      "cpp": "#include <iostream>\n#include <queue>\nint main() { std::queue<int> q; q.push(10); q.push(20); std::cout << q.front() << \"\\n\"; q.pop(); }",
+      "java": "import java.util.*;\npublic class QueueOps { public static void main(String[] args) { Queue<Integer> q = new ArrayDeque<>(); q.offer(10); q.offer(20); System.out.println(q.poll()); } }",
+      "python": "from collections import deque\nq = deque()\nq.append(10); q.append(20)\nprint(q.popleft())"
+    },
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1)",
+      "time_worst": "O(1)",
+      "space": "O(1) per op",
+      "explanation": "Circular indexing / linked head-tail pointers avoid shifting."
+    },
+    "advantages": [
+      "Constant-time arrival-order throughput."
+    ],
+    "disadvantages": [
+      "Must remember empty/single-element edge cases."
+    ],
+    "applications": [
+      "Job queues, BFS frontier, audio/video streaming buffers."
+    ],
+    "common_mistakes": [
+      "Forgetting to reset `tail = NULL` when dequeuing the very last node in a linked-list queue."
+    ],
+    "faqs": [
+      {
+        "q": "Why use `collections.deque` in Python?",
+        "a": "Because `deque` is a doubly-linked block structure giving O(1) `popleft()` instead of O(n) `list.pop(0)`."
+      }
+    ],
+    "revision_summary": [
+      "Enqueue inserts at rear; dequeue removes at front.",
+      "Use circular wrap-around or deque for O(1) ops."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

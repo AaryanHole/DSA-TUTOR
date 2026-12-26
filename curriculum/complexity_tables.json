@@ -1,0 +1,225 @@
+{
+  "searching": [
+    {
+      "algorithm": "Linear Search",
+      "best": "O(1)",
+      "average": "O(n)",
+      "worst": "O(n)",
+      "space": "O(1)",
+      "sorted_required": "No",
+      "technique": "Sequential scan",
+      "doc_id": "sec1-mod2-t08-linear-search"
+    },
+    {
+      "algorithm": "Binary Search (Iterative)",
+      "best": "O(1)",
+      "average": "O(log n)",
+      "worst": "O(log n)",
+      "space": "O(1)",
+      "sorted_required": "Yes",
+      "technique": "Divide and conquer",
+      "doc_id": "sec1-mod2-t09-binary-search"
+    },
+    {
+      "algorithm": "Binary Search (Recursive)",
+      "best": "O(1)",
+      "average": "O(log n)",
+      "worst": "O(log n)",
+      "space": "O(log n)",
+      "sorted_required": "Yes",
+      "technique": "Divide and conquer",
+      "doc_id": "sec1-mod2-t09-binary-search"
+    },
+    {
+      "algorithm": "BST Search",
+      "best": "O(1)",
+      "average": "O(log n)",
+      "worst": "O(n)",
+      "space": "O(1) iterative / O(h) recursive",
+      "sorted_required": "BST property",
+      "technique": "Tree branching",
+      "doc_id": "sec2-mod5-t10-bst-searching"
+    },
+    {
+      "algorithm": "Hash Table Lookup",
+      "best": "O(1)",
+      "average": "O(1)",
+      "worst": "O(n)",
+      "space": "O(n)",
+      "sorted_required": "No",
+      "technique": "Direct key hashing",
+      "doc_id": "sec2-mod6-t15-hash-tables"
+    }
+  ],
+  "sorting": [
+    {
+      "algorithm": "Bubble Sort (Optimized)",
+      "best": "O(n)",
+      "average": "O(n²)",
+      "worst": "O(n²)",
+      "space": "O(1)",
+      "stable": "Yes",
+      "in_place": "Yes",
+      "method": "Exchange",
+      "doc_id": "sec1-mod2-t10-bubble-sort"
+    },
+    {
+      "algorithm": "Selection Sort",
+      "best": "O(n²)",
+      "average": "O(n²)",
+      "worst": "O(n²)",
+      "space": "O(1)",
+      "stable": "No",
+      "in_place": "Yes",
+      "method": "Selection",
+      "doc_id": "sec1-mod2-t11-selection-sort"
+    },
+    {
+      "algorithm": "Insertion Sort",
+      "best": "O(n)",
+      "average": "O(n²)",
+      "worst": "O(n²)",
+      "space": "O(1)",
+      "stable": "Yes",
+      "in_place": "Yes",
+      "method": "Insertion",
+      "doc_id": "sec1-mod2-t12-insertion-sort"
+    },
+    {
+      "algorithm": "Merge Sort",
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n log n)",
+      "space": "O(n)",
+      "stable": "Yes",
+      "in_place": "No",
+      "method": "Divide & Conquer",
+      "doc_id": "sec1-mod2-t13-merge-sort"
+    },
+    {
+      "algorithm": "Quick Sort",
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n²)",
+      "space": "O(log n) avg / O(n) worst",
+      "stable": "No",
+      "in_place": "Yes",
+      "method": "Partitioning",
+      "doc_id": "sec1-mod2-t14-quick-sort"
+    },
+    {
+      "algorithm": "Heap Sort (Enrichment)",
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n log n)",
+      "space": "O(1)",
+      "stable": "No",
+      "in_place": "Yes",
+      "method": "Binary Heap",
+      "doc_id": "sec2-mod5-t17-heap-trees"
+    }
+  ],
+  "data_structures": [
+    {
+      "structure": "Array (Static)",
+      "access": "O(1)",
+      "search": "O(n) / O(log n) sorted",
+      "insert": "O(n)",
+      "delete": "O(n)",
+      "space": "O(n)",
+      "doc_id": "sec1-mod2-t01-introduction-to-arrays"
+    },
+    {
+      "structure": "Stack",
+      "access": "O(1) top",
+      "search": "O(n)",
+      "insert": "O(1) push",
+      "delete": "O(1) pop",
+      "space": "O(n)",
+      "doc_id": "sec1-mod3-t01-introduction-to-stacks"
+    },
+    {
+      "structure": "Queue / Circular Queue",
+      "access": "O(1) front/rear",
+      "search": "O(n)",
+      "insert": "O(1) enqueue",
+      "delete": "O(1) dequeue",
+      "space": "O(n)",
+      "doc_id": "sec1-mod3-t15-circular-queues"
+    },
+    {
+      "structure": "Singly Linked List",
+      "access": "O(n)",
+      "search": "O(n)",
+      "insert": "O(1) head / O(n) tail",
+      "delete": "O(1) head / O(n) pos",
+      "space": "O(n)",
+      "doc_id": "sec2-mod4-t03-singly-linked-lists"
+    },
+    {
+      "structure": "Doubly Linked List",
+      "access": "O(n)",
+      "search": "O(n)",
+      "insert": "O(1) known node",
+      "delete": "O(1) known node",
+      "space": "O(n)",
+      "doc_id": "sec2-mod4-t04-doubly-linked-lists"
+    },
+    {
+      "structure": "Binary Search Tree (Avg)",
+      "access": "O(log n)",
+      "search": "O(log n)",
+      "insert": "O(log n)",
+      "delete": "O(log n)",
+      "space": "O(n)",
+      "doc_id": "sec2-mod5-t07-binary-search-trees"
+    },
+    {
+      "structure": "AVL Tree",
+      "access": "O(log n)",
+      "search": "O(log n)",
+      "insert": "O(log n)",
+      "delete": "O(log n)",
+      "space": "O(n)",
+      "doc_id": "sec2-mod5-t14-avl-trees"
+    },
+    {
+      "structure": "Binary Heap",
+      "access": "O(1) min/max",
+      "search": "O(n)",
+      "insert": "O(log n)",
+      "delete": "O(log n)",
+      "space": "O(n)",
+      "doc_id": "sec2-mod5-t18-min-heap-and-max-heap"
+    },
+    {
+      "structure": "Hash Table (Avg)",
+      "access": "N/A",
+      "search": "O(1)",
+      "insert": "O(1)",
+      "delete": "O(1)",
+      "space": "O(n)",
+      "doc_id": "sec2-mod6-t15-hash-tables"
+    }
+  ],
+  "graph_representations": [
+    {
+      "representation": "Adjacency Matrix",
+      "space": "O(V²)",
+      "add_edge": "O(1)",
+      "check_edge": "O(1)",
+      "iterate_neighbors": "O(V)",
+      "best_for": "Dense graphs, fast edge lookup",
+      "doc_id": "sec2-mod6-t05-adjacency-matrix"
+    },
+    {
+      "representation": "Adjacency List",
+      "space": "O(V + E)",
+      "add_edge": "O(1)",
+      "check_edge": "O(deg(V))",
+      "iterate_neighbors": "O(deg(V))",
+      "best_for": "Sparse graphs, BFS/DFS traversals",
+      "doc_id": "sec2-mod6-t06-adjacency-list"
+    }
+  ]
+}

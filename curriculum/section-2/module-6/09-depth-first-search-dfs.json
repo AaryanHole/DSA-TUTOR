@@ -1,0 +1,116 @@
+{
+  "doc_id": "sec2-mod6-t09-depth-first-search-dfs",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 9,
+  "slug": "depth-first-search-dfs",
+  "title": "Depth-First Search (DFS)",
+  "syllabus_exact": "Depth-First Search (DFS).",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 16,
+  "learning_objectives": [
+    "Implement recursive and iterative DFS using a stack and visited set."
+  ],
+  "tags": [
+    "graph",
+    "dfs",
+    "stack",
+    "recursion"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t01-introduction-to-stacks",
+    "sec2-mod6-t06-adjacency-list"
+  ],
+  "visualizer_id": "graph-traversal",
+  "content": {
+    "introduction": "DFS plunges as deep as possible down one path before backtracking—like exploring a maze by keeping one hand on the wall.",
+    "definition": "Depth-First Search (DFS) is a graph traversal that explores each branch completely before backtracking, using **recursion (call stack)** or an **explicit Stack**.",
+    "detailed_explanation": "Like BFS, DFS runs in **O(V + E)** time on an adjacency list and **O(V)** auxiliary space for the visited set and stack. DFS is the backbone of cycle detection, topological sorting (DAGs), connected components, and Tarjan's strongly connected components.",
+    "intuitive_explanation": "Walking down a hallway until hitting a dead end, stepping back to the last junction, and trying the next door.",
+    "working_principle": "Mark `u` visited → visit `u` → recursively explore each unvisited neighbor `v`.",
+    "terminology": [
+      {
+        "term": "Backtracking",
+        "meaning": "Returning to the previous vertex when all outgoing paths from `u` are explored."
+      }
+    ],
+    "pseudocode": "ALGORITHM DFS(adj, u, visited)\n  visited.add(u); visit(u)\n  for v in adj[u] do\n    if v not in visited then DFS(adj, v, visited)",
+    "examples": [
+      {
+        "title": "Graph 0:[1,2], 1:[3], 2:[3]",
+        "description": "DFS from 0 → [0, 1, 3, 2]."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint adj[4][4]={{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}, vis[4];\nvoid dfs(int u){ vis[u]=1; printf(\"%d \",u); for(int v=0;v<4;v++) if(adj[u][v]&&!vis[v]) dfs(v); }\nint main(void){ dfs(0); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nvoid dfs(const std::vector<std::vector<int>>& adj, int u, std::vector<bool>& vis, std::vector<int>& out){\n    vis[u]=true; out.push_back(u); for(int v:adj[u]) if(!vis[v]) dfs(adj,v,vis,out);\n}\nint main(){ std::vector<std::vector<int>> a={{1,2},{3},{3},{}}; std::vector<bool> v(4); std::vector<int> o; dfs(a,0,v,o); for(int x:o) std::cout<<x<<\" \"; }",
+      "java": "import java.util.*;\npublic class DFS { static void dfs(List<List<Integer>> adj, int u, boolean[] vis, List<Integer> out){\n    vis[u]=true; out.add(u); for(int v:adj.get(u)) if(!vis[v]) dfs(adj,v,vis,out);\n}\n    public static void main(String[] args){ List<Integer> o=new ArrayList<>(); dfs(Arrays.asList(Arrays.asList(1,2),Arrays.asList(3),Arrays.asList(3),Collections.emptyList()),0,new boolean[4],o); System.out.println(o); } }",
+      "python": "def dfs(adj, start):\n    vis, order = set(), []\n    def _go(u):\n        vis.add(u); order.append(u)\n        for v in adj[u]:\n            if v not in vis: _go(v)\n    _go(start)\n    return order\n\nif __name__ == \"__main__\":\n    print(dfs({0:[1,2], 1:[3], 2:[3], 3:[]}, 0))"
+    },
+    "complexity": {
+      "time_best": "O(V + E)",
+      "time_average": "O(V + E)",
+      "time_worst": "O(V + E)",
+      "space": "O(V)",
+      "explanation": "Visits each vertex once and checks each edge once."
+    },
+    "advantages": [
+      "Ideal for cycle detection, topological sort, and maze backtracking."
+    ],
+    "disadvantages": [
+      "Does NOT guarantee shortest paths.",
+      "Recursive DFS can overflow the call stack on very deep graphs."
+    ],
+    "applications": [
+      "Cycle detection, topological sorting, compilers, puzzle solvers."
+    ],
+    "common_mistakes": [
+      "Forgetting `visited` on cyclic graphs.",
+      "Expecting DFS to find shortest paths."
+    ],
+    "faqs": [
+      {
+        "q": "How do you avoid stack overflow in DFS?",
+        "a": "Convert recursion into an explicit iterative stack."
+      }
+    ],
+    "revision_summary": [
+      "DFS uses a Stack / Recursion.",
+      "O(V + E) time, O(V) space."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

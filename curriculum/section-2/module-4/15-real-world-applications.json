@@ -1,0 +1,104 @@
+{
+  "doc_id": "sec2-mod4-t15-real-world-applications",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 15,
+  "slug": "real-world-applications",
+  "title": "Real-world applications",
+  "syllabus_exact": "Real-world applications.",
+  "topic_type": "application",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Identify production systems that rely on linked list variants."
+  ],
+  "tags": [
+    "linked-list",
+    "applications"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t10-comparison-of-linked-list-types"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Even though arrays dominate raw speed, linked lists power specific real-world features where O(1) splicing and dynamic chains are unbeatable.",
+    "definition": "Real-world applications of linked lists include LRU caches, browser history, music playlists, OS process ready/free lists, graph adjacency lists, hash-table separate chaining, and undo stacks.",
+    "detailed_explanation": "Whenever you need stable node pointers/iterators that stay valid across insertions and deletions elsewhere in the collection, linked lists outperform resizing arrays (which invalidate pointers on reallocation).",
+    "intuitive_explanation": "From Spotify's editable playback queue to your OS tracking active processes.",
+    "working_principle": "Exploit O(1) splice/unlink and stable node addresses.",
+    "terminology": [
+      {
+        "term": "Iterator Stability",
+        "meaning": "Guarantee that existing pointers to other elements remain valid after inserts/deletes."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Spotify / Media Playlist",
+        "description": "DLL supports Next/Prev track and instant reordering."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) splice/unlink",
+      "time_average": "O(1) given node",
+      "time_worst": "O(n) search",
+      "space": "O(n)",
+      "explanation": "Constant-time pointer edits excel in dynamic queues and caches."
+    },
+    "advantages": [
+      "Iterator stability and O(1) middle splice with node pointer."
+    ],
+    "disadvantages": [
+      "Poorer cache performance than contiguous arrays."
+    ],
+    "applications": [
+      "Caches (LRU/LFU), OS kernels, compilers, graph adjacency lists."
+    ],
+    "common_mistakes": [
+      "Using linked lists when simple array indexing or `vector`/`ArrayList` would be faster."
+    ],
+    "faqs": [
+      {
+        "q": "Which standard library container in C++ implements a doubly linked list?",
+        "a": "`std::list` (and `std::forward_list` for singly linked list)."
+      }
+    ],
+    "revision_summary": [
+      "Best uses: LRU cache, OS free/ready lists, adjacency lists, hash chaining, playlists."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

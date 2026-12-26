@@ -1,0 +1,115 @@
+{
+  "doc_id": "sec1-mod3-t15-circular-queues",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 15,
+  "slug": "circular-queues",
+  "title": "Circular queues",
+  "syllabus_exact": "Circular queues.",
+  "topic_type": "data_structure",
+  "difficulty": "intermediate",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Use modulo arithmetic to wrap queue indices around an array.",
+    "Eliminate false overflow completely."
+  ],
+  "tags": [
+    "queue",
+    "circular-queue",
+    "ring-buffer",
+    "modulo"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t14-queue-overflow-and-underflow"
+  ],
+  "visualizer_id": "queue",
+  "content": {
+    "introduction": "Bend a linear array into a conceptual circle with modulo (`%`) arithmetic and you get one of the most useful structures in systems engineering: the ring buffer.",
+    "definition": "A circular queue connects the last array position back to position 0 using `(index + 1) % capacity`, reusing freed front slots in O(1) time.",
+    "detailed_explanation": "Maintain `front`, `rear`, and `size` (initially 0, 0, 0). Enqueue writes at `rear`, sets `rear = (rear + 1) % cap`, and increments `size`. Dequeue reads `front`, sets `front = (front + 1) % cap`, and decrements `size`. Full is `size == cap`; empty is `size == 0`—zero ambiguity!",
+    "intuitive_explanation": "A clock face: after position 11 comes position 0 again—you never run off the end.",
+    "working_principle": "Modulo wrap-around reclaims every dequeued slot immediately without shifting.",
+    "terminology": [
+      {
+        "term": "Ring Buffer",
+        "meaning": "Systems-engineering name for a fixed-size circular queue."
+      }
+    ],
+    "pseudocode": "ENQUEUE(x): if size==cap then ERROR; A[rear]<-x; rear<-(rear+1)%cap; size<-size+1\nDEQUEUE(): if size==0 then ERROR; x<-A[front]; front<-(front+1)%cap; size<-size-1; return x",
+    "examples": [
+      {
+        "title": "cap = 5 wrap-around",
+        "description": "When rear = 4, next enqueue writes at 4 and wraps rear to (4+1)%5 = 0."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#define CAP 4\ntypedef struct { int a[CAP], front, rear, size; } CQueue;\nvoid enq(CQueue *q, int x) { if(q->size<CAP){q->a[q->rear]=x; q->rear=(q->rear+1)%CAP; q->size++;} }\nint deq(CQueue *q) { int v=q->a[q->front]; q->front=(q->front+1)%CAP; q->size--; return v; }\nint main(void) { CQueue q={.front=0,.rear=0,.size=0}; enq(&q,1); enq(&q,2); enq(&q,3); enq(&q,4); printf(\"%d \",deq(&q)); enq(&q,5); printf(\"%d\\n\",q.a[0]); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nstruct CQueue {\n    std::vector<int> a; int front=0, rear=0, sz=0, cap;\n    explicit CQueue(int c): a(c), cap(c) {}\n    void enq(int x){ if(sz<cap){a[rear]=x; rear=(rear+1)%cap; ++sz;} }\n    int deq(){ int v=a[front]; front=(front+1)%cap; --sz; return v; }\n};\nint main(){ CQueue q(4); q.enq(1); q.enq(2); q.enq(3); q.enq(4); std::cout<<q.deq()<<\" \"; q.enq(5); std::cout<<q.a[0]<<\"\\n\"; }",
+      "java": "public class CircularQueue {\n    int[] a; int front=0, rear=0, size=0;\n    CircularQueue(int cap){ a=new int[cap]; }\n    void enq(int x){ if(size<a.length){a[rear]=x; rear=(rear+1)%a.length; size++;} }\n    int deq(){ int v=a[front]; front=(front+1)%a.length; size--; return v; }\n    public static void main(String[] args){ CircularQueue q=new CircularQueue(4); q.enq(1);q.enq(2);q.enq(3);q.enq(4); System.out.println(q.deq()); q.enq(5); }\n}",
+      "python": "class CircularQueue:\n    def __init__(self, cap):\n        self.a = [None] * cap; self.cap = cap; self.front = self.rear = self.size = 0\n    def enqueue(self, x):\n        if self.size == self.cap: raise OverflowError(\"Queue full\")\n        self.a[self.rear] = x; self.rear = (self.rear + 1) % self.cap; self.size += 1\n    def dequeue(self):\n        if self.size == 0: raise IndexError(\"Queue empty\")\n        v = self.a[self.front]; self.front = (self.front + 1) % self.cap; self.size -= 1; return v\n\nif __name__ == \"__main__\":\n    q = CircularQueue(4)\n    for x in (1,2,3,4): q.enqueue(x)\n    print(q.dequeue()); q.enqueue(5)"
+    },
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1)",
+      "time_worst": "O(1)",
+      "space": "O(cap)",
+      "explanation": "Fixed memory, zero shifting, full slot utilization."
+    },
+    "advantages": [
+      "100% space reuse with no false overflow.",
+      "Cache-friendly contiguous storage."
+    ],
+    "disadvantages": [
+      "Fixed capacity unless explicitly resized."
+    ],
+    "applications": [
+      "Audio DSP buffers, OS keyboard buffers, round-robin schedulers, NIC packet rings."
+    ],
+    "common_mistakes": [
+      "Forgetting `% cap` when printing or iterating across the wrapped boundary."
+    ],
+    "faqs": [
+      {
+        "q": "Why track `size` explicitly?",
+        "a": "Without `size`, `front == rear` means both empty and full."
+      }
+    ],
+    "revision_summary": [
+      "Wrap indices using `(i + 1) % cap`.",
+      "Zero shifting, zero false overflow, all ops O(1)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

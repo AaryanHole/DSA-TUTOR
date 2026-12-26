@@ -1,0 +1,112 @@
+{
+  "doc_id": "sec2-mod5-t18-min-heap-and-max-heap",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 18,
+  "slug": "min-heap-and-max-heap",
+  "title": "Min heap and max heap",
+  "syllabus_exact": "Min heap and max heap.",
+  "topic_type": "data_structure",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Implement push and pop for min-heap and max-heap."
+  ],
+  "tags": [
+    "tree",
+    "min-heap",
+    "max-heap"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t17-heap-trees"
+  ],
+  "visualizer_id": "heap",
+  "content": {
+    "introduction": "Min-heaps keep the smallest value crowned at index 0; max-heaps keep the largest value crowned at index 0.",
+    "definition": "In a Min-Heap, `A[parent(i)] ≤ A[i]` for every node (minimum at root). In a Max-Heap, `A[parent(i)] ≥ A[i]` (maximum at root).",
+    "detailed_explanation": "To simulate a max-heap using Python's min-heap `heapq`, simply negate values on push and negate back on pop. To extract the root: save `A[0]`, move the last element `A[n-1]` to `A[0]`, shrink `n`, and sift down.",
+    "intuitive_explanation": "Min-heap = smallest number always floats to the top. Max-heap = biggest number always floats to the top.",
+    "working_principle": "Compare parent with children; swap only when the heap-order inequality is violated.",
+    "terminology": [
+      {
+        "term": "Heap Property",
+        "meaning": "Parent dominates both children (≤ for min, ≥ for max)."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Max-Heap Insert 50 into [40, 20, 30]",
+        "description": "Append 50 → sift up past 20 → sift up past 40 → [50, 40, 30, 20]."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nvoid sift_up(int h[], int i){ while(i>0 && h[(i-1)/2]<h[i]){ int t=h[i];h[i]=h[(i-1)/2];h[(i-1)/2]=t; i=(i-1)/2; } }\nint main(void){ int h[4]={40,20,30,50}; sift_up(h,3); printf(\"%d\\n\",h[0]); return 0; }",
+      "cpp": "#include <iostream>\n#include <queue>\nint main(){ std::priority_queue<int> maxH; maxH.push(40); maxH.push(20); maxH.push(50); std::cout<<maxH.top()<<\"\\n\"; }",
+      "java": "import java.util.*;\npublic class MaxHeapDemo { public static void main(String[] args){ PriorityQueue<Integer> maxH = new PriorityQueue<>(Collections.reverseOrder()); maxH.add(40); maxH.add(20); maxH.add(50); System.out.println(maxH.peek()); } }",
+      "python": "import heapq\nmax_h = []\nfor x in (40, 20, 50): heapq.heappush(max_h, -x)\nprint(-max_h[0])"
+    },
+    "complexity": {
+      "time_best": "O(1) peek",
+      "time_average": "O(log n) push/pop",
+      "time_worst": "O(log n) push/pop",
+      "space": "O(n)",
+      "explanation": "Tree height is strictly ⌊log₂(n)⌋."
+    },
+    "advantages": [
+      "Instant extreme-value lookup with array compactness."
+    ],
+    "disadvantages": [
+      "Not sorted globally—only root is guaranteed min/max."
+    ],
+    "applications": [
+      "Median maintenance (min+max heap pair), Top-K queries, task schedulers."
+    ],
+    "common_mistakes": [
+      "Forgetting Python `heapq` is strictly a min-heap."
+    ],
+    "faqs": [
+      {
+        "q": "Where does the maximum element sit in a min-heap?",
+        "a": "Guaranteed to be somewhere among the leaf nodes (second half of the array)."
+      }
+    ],
+    "revision_summary": [
+      "Min-heap: root = min. Max-heap: root = max.",
+      "Python `heapq` is min-heap; negate for max-heap."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

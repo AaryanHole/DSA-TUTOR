@@ -1,0 +1,113 @@
+{
+  "doc_id": "sec1-mod2-t04-array-representation-in-memory",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 4,
+  "slug": "array-representation-in-memory",
+  "title": "Array representation in memory",
+  "syllabus_exact": "Array representation in memory.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Visualize exact byte addresses of contiguous arrays.",
+    "Explain cache lines and spatial locality."
+  ],
+  "tags": [
+    "arrays",
+    "memory-layout",
+    "pointer-arithmetic"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t02-one-dimensional-arrays",
+    "sec1-mod2-t03-two-dimensional-arrays"
+  ],
+  "visualizer_id": "array-memory",
+  "content": {
+    "introduction": "Seeing how arrays actually sit in RAM explains why random access is instant and why array loops outperform linked-list loops in real hardware.",
+    "definition": "Array memory representation maps logical indices to consecutive physical/virtual byte addresses starting at a base pointer, advancing by `sizeof(T)` bytes per element.",
+    "detailed_explanation": "When a program allocates `int a[4]`, the OS/compiler reserves 16 contiguous bytes (assuming 4-byte `int`). Because RAM is byte-addressed, the address steps by 4: `0x1000`, `0x1004`, `0x1008`, `0x100C`. Hardware CPUs load memory in 64-byte cache lines—so reading `a[0]` automatically pulls `a[0..15]` into ultra-fast L1 cache (spatial locality). In C/C++, array indexing `a[i]` is literally syntactic sugar for pointer arithmetic `*(a + i)`.",
+    "intuitive_explanation": "Like parked cars of identical length bumper-to-bumper: knowing the front bumper position of car 0 tells you the exact spot of car k.",
+    "working_principle": "Base address + stride calculation computed directly in CPU addressing hardware.",
+    "terminology": [
+      {
+        "term": "Stride",
+        "meaning": "Byte distance between consecutive elements in memory."
+      },
+      {
+        "term": "Spatial Locality",
+        "meaning": "Accessing one address makes nearby addresses likely to be accessed soon."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Byte Layout (4-byte ints)",
+        "description": "Index 0 → 0x1000, Index 1 → 0x1004, Index 2 → 0x1008, Index 3 → 0x100C."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) address computation",
+      "time_average": "O(1)",
+      "time_worst": "O(1)",
+      "space": "n × sizeof(T) bytes",
+      "explanation": "Single multiply-add instruction computes any offset instantly."
+    },
+    "advantages": [
+      "Predictable memory footprint.",
+      "Optimal hardware prefetching."
+    ],
+    "disadvantages": [
+      "Large contiguous blocks may fail allocation under heavy heap fragmentation."
+    ],
+    "applications": [
+      "Systems programming, SIMD vectorization, numerical computing."
+    ],
+    "common_mistakes": [
+      "Forgetting that pointer arithmetic scales by `sizeof(T)`, not by 1 byte."
+    ],
+    "faqs": [
+      {
+        "q": "Why do C arrays decay to pointers when passed to functions?",
+        "a": "To avoid copying the entire block of memory on every call; only the base address is passed."
+      }
+    ],
+    "revision_summary": [
+      "RAM is byte-addressed; arrays step by `sizeof(T)`.",
+      "Contiguous storage exploits CPU cache lines."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

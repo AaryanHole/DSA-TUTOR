@@ -1,0 +1,111 @@
+{
+  "doc_id": "sec2-mod6-t02-vertices-and-edges",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 2,
+  "slug": "vertices-and-edges",
+  "title": "Vertices and edges",
+  "syllabus_exact": "Vertices and edges.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Define vertex degree, in-degree, out-degree, path, and cycle."
+  ],
+  "tags": [
+    "graph",
+    "vertices",
+    "edges",
+    "degree"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t01-introduction-to-graphs"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Every graph is built from just two primitives: vertices (entities) and edges (relationships).",
+    "definition": "A vertex `u ∈ V` represents an entity; an edge `e = (u, v) ∈ E` represents a relationship connecting `u` and `v`.",
+    "detailed_explanation": "In undirected graphs, the Handshaking Lemma states `∑ deg(v) = 2|E|`. In directed graphs, edges have direction: `in-degree(v)` counts incoming edges, `out-degree(v)` counts outgoing edges, and `∑ in-deg = ∑ out-deg = |E|`.",
+    "intuitive_explanation": "People (vertices) and handshakes/follows (edges).",
+    "working_principle": "Count incident edges at each vertex to determine connectivity.",
+    "terminology": [
+      {
+        "term": "Self-Loop",
+        "meaning": "Edge connecting a vertex directly to itself."
+      },
+      {
+        "term": "Adjacent",
+        "meaning": "Two vertices connected by an edge."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Handshaking Lemma",
+        "description": "A graph with 5 undirected edges always has total degree sum 10."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(deg(v)) iterate neighbors",
+      "time_worst": "O(V)",
+      "space": "O(V + E)",
+      "explanation": "Degree directly bounds neighbor iteration cost."
+    },
+    "advantages": [
+      "Clean mathematical model for network analysis."
+    ],
+    "disadvantages": [
+      "Multi-edges and self-loops require extra care in some algorithms."
+    ],
+    "applications": [
+      "Social influence (in-degree), web link graphs (PageRank)."
+    ],
+    "common_mistakes": [
+      "Double-counting undirected edges when computing `|E|`."
+    ],
+    "faqs": [
+      {
+        "q": "Max edges in a simple undirected graph with V vertices?",
+        "a": "V(V - 1) / 2."
+      }
+    ],
+    "revision_summary": [
+      "Undirected: ∑ deg = 2|E|.",
+      "Directed: ∑ in-deg = ∑ out-deg = |E|."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "doc_id": "sec2-mod4-t14-memory-management-using-linked-lists",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 14,
+  "slug": "memory-management-using-linked-lists",
+  "title": "Memory management using linked lists",
+  "syllabus_exact": "Memory management using linked lists.",
+  "topic_type": "application",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Describe how free lists track available memory blocks using linked lists."
+  ],
+  "tags": [
+    "memory",
+    "free-list",
+    "linked-list",
+    "os"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t13-dynamic-memory-allocation"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Operating systems and language allocators literally use linked lists internally to remember which RAM blocks are free!",
+    "definition": "Free-list memory management links together unallocated memory blocks as nodes storing `(start_address, size, next_free)`, supporting First-Fit, Best-Fit, and Worst-Fit allocation.",
+    "detailed_explanation": "When a program frees a block, the allocator inserts it back into the free list and **coalesces** (merges) adjacent free blocks to prevent fragmentation. Common placement strategies: First-Fit (fastest), Best-Fit (minimizes leftover sliver), Worst-Fit (leaves larger reusable remainders).",
+    "intuitive_explanation": "Keeping a daisy-chained clipboard of every vacant parking spot and its width.",
+    "working_principle": "Allocate by splitting a matching free block; free by returning and coalescing adjacent blocks.",
+    "terminology": [
+      {
+        "term": "Coalescing",
+        "meaning": "Merging two neighboring free blocks into one larger free block."
+      },
+      {
+        "term": "External Fragmentation",
+        "meaning": "Enough total free memory exists, but split into non-adjacent chunks too small for a request."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "First-Fit",
+        "description": "Scans free list and picks the first block large enough for the request."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) head split",
+      "time_average": "O(f) for f free blocks",
+      "time_worst": "O(f)",
+      "space": "O(1) intrusive header inside free blocks",
+      "explanation": "Allocators cleverly store the free-list `next` pointer *inside* the free block itself!"
+    },
+    "advantages": [
+      "Low overhead because free blocks reuse their own memory for pointers."
+    ],
+    "disadvantages": [
+      "Linear scan of free list degrades if heavily fragmented."
+    ],
+    "applications": [
+      "glibc `malloc`, OS kernel page/slab allocators, embedded pools."
+    ],
+    "common_mistakes": [
+      "Forgetting to coalesce adjacent free blocks, leading to severe external fragmentation."
+    ],
+    "faqs": [
+      {
+        "q": "What is a segregated free list?",
+        "a": "Multiple free lists bucketed by block size so common allocations become O(1)."
+      }
+    ],
+    "revision_summary": [
+      "Free list links vacant heap blocks together.",
+      "Strategies: First-Fit, Best-Fit, Worst-Fit + Coalescing."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

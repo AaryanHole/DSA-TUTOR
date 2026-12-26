@@ -1,0 +1,118 @@
+{
+  "doc_id": "sec1-mod1-t14-best-average-and-worst-case-analysis",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 14,
+  "slug": "best-average-and-worst-case-analysis",
+  "title": "Best, average and worst-case analysis",
+  "syllabus_exact": "Best, average and worst-case analysis.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Distinguish best-case, average-case, and worst-case input scenarios.",
+    "Explain why worst-case analysis is emphasized in system guarantees."
+  ],
+  "tags": [
+    "best-case",
+    "average-case",
+    "worst-case",
+    "analysis"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t11-big-o-notation"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "On the exact same input size n, an algorithm can finish instantly on one arrangement of data and drag on another. Case analysis captures that spread.",
+    "definition": "Case analysis evaluates an algorithm's performance under three input conditions for a fixed size n: Best case (minimum work), Average case (expected work over a distribution of inputs), and Worst case (maximum work).",
+    "detailed_explanation": "Consider Linear Search on n elements. If the target is at index 0, it checks 1 element (Best: O(1)). If every position is equally likely and the target is present, it checks about (n+1)/2 elements on average (Average: O(n)). If the target is absent or at the very end, it checks all n elements (Worst: O(n)). Software engineers prioritize worst-case bounds for real-time systems and security (preventing adversarial slowdowns), while average-case bounds predict typical user experience (such as Quick Sort or Hash Tables).",
+    "intuitive_explanation": "Checking your keys in a coat with 10 pockets: Best case—first pocket. Average case—about halfway through. Worst case—the very last pocket or they aren't there at all.",
+    "working_principle": "Construct the input maximizing steps (worst), minimizing steps (best), and compute the probabilistic expectation E[T] across valid inputs (average).",
+    "terminology": [
+      {
+        "term": "Expected Runtime",
+        "meaning": "Weighted average runtime over assumed input probabilities."
+      },
+      {
+        "term": "Adversarial Input",
+        "meaning": "Specifically crafted input designed to trigger worst-case behavior (e.g., already-sorted input for naive Quick Sort)."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Insertion Sort",
+        "description": "Best: O(n) on already-sorted input. Average/Worst: O(n²) on random/reverse-sorted input."
+      },
+      {
+        "title": "Quick Sort",
+        "description": "Best/Average: O(n log n). Worst: O(n²) with consistently terrible pivots."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "Minimum operations for size n",
+      "time_average": "Expected operations over typical inputs",
+      "time_worst": "Maximum operations guaranteed not to be exceeded",
+      "space": "Also varies by case (e.g., Quick Sort stack O(log n) avg vs O(n) worst)",
+      "explanation": "Never confuse asymptotic notations (O, Ω, Θ) with input cases (best, average, worst)."
+    },
+    "advantages": [
+      "Worst case gives rock-solid reliability guarantees.",
+      "Average case reflects realistic production throughput."
+    ],
+    "disadvantages": [
+      "Average-case analysis relies on assumptions about input distribution that may fail in practice."
+    ],
+    "applications": [
+      "Real-time aviation/medical software (worst-case), databases and caching (average-case)."
+    ],
+    "common_mistakes": [
+      "Relying on best-case time to judge an algorithm's practicality.",
+      "Mixing up notation (O/Ω/Θ) with cases (worst/best/average)."
+    ],
+    "faqs": [
+      {
+        "q": "Which case matters most in practice?",
+        "a": "Worst case for hard guarantees and security; average case for day-to-day throughput when worst-case triggers are rare or mitigated."
+      }
+    ],
+    "revision_summary": [
+      "Best = luckiest input; Average = expected input; Worst = hardest input.",
+      "Always specify which case a complexity bound applies to."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

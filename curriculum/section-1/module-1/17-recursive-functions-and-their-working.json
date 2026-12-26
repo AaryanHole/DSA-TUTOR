@@ -1,0 +1,135 @@
+{
+  "doc_id": "sec1-mod1-t17-recursive-functions-and-their-working",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 17,
+  "slug": "recursive-functions-and-their-working",
+  "title": "Recursive functions and their working",
+  "syllabus_exact": "Recursive functions and their working.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Trace activation records pushed and popped during recursion.",
+    "Distinguish direct, indirect, tail, and tree recursion."
+  ],
+  "tags": [
+    "recursion",
+    "call-stack",
+    "activation-record",
+    "tail-recursion"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t16-recursion-fundamentals"
+  ],
+  "visualizer_id": "stack",
+  "content": {
+    "introduction": "Understanding exactly what happens inside memory when a function calls itself removes the mystery from recursion forever.",
+    "definition": "Recursive functions work through the runtime call stack: each invocation creates an activation record (stack frame) storing its own parameters, local variables, and return address.",
+    "detailed_explanation": "There are several forms of recursion: Direct recursion (A calls A), Indirect/Mutual recursion (A calls B which calls A), Tail recursion (the recursive call is the very last action before returning—compilers can sometimes optimize it to O(1) stack), and Tree/Branching recursion (a function calls itself multiple times per invocation, as in Fibonacci or Merge Sort). Crucially, every call gets its own isolated copy of local variables.",
+    "intuitive_explanation": "Think of placing sticky notes on a spike. Every time you pause a task to start a smaller version, you pin a note remembering where you left off. When the smaller task finishes, you pull off the top note and resume right where it says.",
+    "working_principle": "Push frame on call → evaluate condition → either return (pop frame) or call again (push new frame) → receive returned value in caller's suspended frame.",
+    "terminology": [
+      {
+        "term": "Activation Record (Stack Frame)",
+        "meaning": "Memory block holding parameters, local variables, and return address for one function call."
+      },
+      {
+        "term": "Tail Recursion",
+        "meaning": "Recursion where no work remains after the recursive call returns."
+      },
+      {
+        "term": "Tree Recursion",
+        "meaning": "Recursion making two or more self-calls per invocation, creating a branching call tree."
+      }
+    ],
+    "pseudocode": "ALGORITHM Fib(n)\n  if n <= 1 then return n\n  return Fib(n - 1) + Fib(n - 2)",
+    "examples": [
+      {
+        "title": "Direct Linear Recursion",
+        "description": "factorial(n) makes 1 call per frame → linear call chain."
+      },
+      {
+        "title": "Tree Recursion",
+        "description": "fib(n) makes 2 calls per frame → exponential call tree without memoization."
+      }
+    ],
+    "dry_run": [
+      "Fib(4) pushes frame(4) → calls Fib(3) and Fib(2).",
+      "Fib(3) calls Fib(2) and Fib(1).",
+      "Fib(2) calls Fib(1) → returns 1, Fib(0) → returns 0 → sum = 1.",
+      "Fib(3) gets 1 + 1 = 2.",
+      "Second branch Fib(2) recomputes 1 + 0 = 1.",
+      "Fib(4) returns 2 + 1 = 3."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\nint main(void) {\n    printf(\"%d\\n\", fib(6));\n    return 0;\n}",
+      "cpp": "#include <iostream>\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\nint main() {\n    std::cout << fib(6) << \"\\n\";\n}",
+      "java": "public class Fib {\n    public static int fib(int n) {\n        if (n <= 1) return n;\n        return fib(n - 1) + fib(n - 2);\n    }\n    public static void main(String[] args) {\n        System.out.println(fib(6));\n    }\n}",
+      "python": "def fib(n: int) -> int:\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nif __name__ == \"__main__\":\n    print(fib(6))"
+    },
+    "complexity": {
+      "time_best": "O(1) for n ≤ 1",
+      "time_average": "O(2^n) for naive recursive Fibonacci",
+      "time_worst": "O(2^n)",
+      "space": "O(n) maximum stack depth",
+      "explanation": "Each call branches into two smaller calls, creating ~2^n total calls, though only at most n frames are alive on the stack at once."
+    },
+    "advantages": [
+      "Each frame is cleanly isolated with its own local state.",
+      "Makes divide-and-conquer and backtracking traces transparent."
+    ],
+    "disadvantages": [
+      "Naive tree recursion recomputes overlapping subproblems massively."
+    ],
+    "applications": [
+      "Compiler design, recursive descent parsers, DFS, and Merge/Quick Sort."
+    ],
+    "common_mistakes": [
+      "Confusing total calls (2^n) with peak stack depth (n) for naive Fibonacci."
+    ],
+    "faqs": [
+      {
+        "q": "Does Python optimize tail recursion automatically?",
+        "a": "No. Python intentionally skips tail-call elimination to preserve full tracebacks."
+      }
+    ],
+    "revision_summary": [
+      "Recursion operates via stack frames (activation records).",
+      "Types: direct, indirect, tail, and tree recursion.",
+      "Stack space equals peak recursion depth, not total number of calls."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

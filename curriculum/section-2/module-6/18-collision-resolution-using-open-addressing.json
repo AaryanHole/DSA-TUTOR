@@ -1,0 +1,109 @@
+{
+  "doc_id": "sec2-mod6-t18-collision-resolution-using-open-addressing",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 18,
+  "slug": "collision-resolution-using-open-addressing",
+  "title": "Collision resolution using open addressing",
+  "syllabus_exact": "Collision resolution using open addressing.",
+  "topic_type": "theory",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Explain closed hashing (open addressing) and why deletion requires tombstones."
+  ],
+  "tags": [
+    "hashing",
+    "open-addressing",
+    "probing",
+    "tombstone"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t16-hash-collisions"
+  ],
+  "visualizer_id": "hash-collision",
+  "content": {
+    "introduction": "Open addressing skips linked lists altogether—every single key lives directly inside the main array!",
+    "definition": "Open addressing (closed hashing) resolves collisions by probing a deterministic sequence of alternative slots inside the table array until an empty slot is found.",
+    "detailed_explanation": "Because everything sits contiguously in one array, open addressing enjoys **superb CPU cache locality** and zero pointer overhead. However, load factor must stay `< 1.0` (ideally `≤ 0.7`), and **deleting a key cannot leave a plain EMPTY slot**—doing so would cut off probe chains for later keys! Instead, deletions write a special **TOMBSTONE (DELETED)** marker.",
+    "intuitive_explanation": "If your assigned parking spot is full, follow a fixed rule to check nearby spots in the exact same lot.",
+    "working_principle": "Probe `idx = (h(k) + f(i)) % m` for `i = 0, 1, 2, ...`.",
+    "terminology": [
+      {
+        "term": "Tombstone",
+        "meaning": "Marker indicating a previously occupied deleted slot so probes continue past it."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Probe Families",
+        "description": "Linear: f(i)=i; Quadratic: f(i)=i²; Double Hashing: f(i)=i·h₂(k)."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1) at low α",
+      "time_worst": "O(n) full/clustered",
+      "space": "O(m) zero pointers",
+      "explanation": "Performance degrades sharply as α approaches 1.0."
+    },
+    "advantages": [
+      "Excellent cache locality.",
+      "Zero dynamic node allocation."
+    ],
+    "disadvantages": [
+      "Must keep α < 1.",
+      "Deletion needs tombstones and periodic cleanup."
+    ],
+    "applications": [
+      "Python `dict`, Rust `HashMap`, Go `map`."
+    ],
+    "common_mistakes": [
+      "Clearing a deleted slot to `EMPTY` instead of `TOMBSTONE`—silently breaks lookups!"
+    ],
+    "faqs": [
+      {
+        "q": "Can an open-addressing table ever hold more keys than slots?",
+        "a": "No—`n ≤ m` strictly (α ≤ 1)."
+      }
+    ],
+    "revision_summary": [
+      "All keys stored inside array.",
+      "Use TOMBSTONE on delete; keep α ≤ 0.7."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "doc_id": "sec1-mod1-t06-static-and-dynamic-data-structures",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 6,
+  "slug": "static-and-dynamic-data-structures",
+  "title": "Static and dynamic data structures",
+  "syllabus_exact": "Static and dynamic data structures.",
+  "topic_type": "comparison",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Differentiate compile-time fixed sizing from runtime dynamic allocation.",
+    "Evaluate memory overhead, resizing costs, and fragmentation risks."
+  ],
+  "tags": [
+    "static",
+    "dynamic",
+    "memory-allocation"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t04-classification-of-data-structures"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Before allocating memory, a program must decide whether the structure's capacity is fixed up front or allowed to grow and shrink as data arrives.",
+    "definition": "Static data structures have a fixed memory size allocated at compile time or before execution begins. Dynamic data structures allocate and release memory at runtime so their size can expand or contract as needed.",
+    "detailed_explanation": "A classic C array like `int scores[100];` is static: its capacity cannot change while the program runs. If only 10 scores arrive, 90 slots sit wasted; if 101 scores arrive, it overflows. By contrast, a linked list or a resizable dynamic array (`std::vector`, Python `list`, Java `ArrayList`) allocates heap memory dynamically. Dynamic allocation eliminates rigid limits and reduces waste for unpredictable inputs, but introduces heap-allocation overhead, pointer storage (for linked nodes), or occasional resizing copies (for dynamic arrays).",
+    "intuitive_explanation": "A static structure is like a fixed-size egg carton holding 12 eggs. A dynamic structure is like a modular bento box where you snap on extra compartments whenever you buy more food.",
+    "working_principle": "Static memory usually resides on the stack or data segment in contiguous addresses. Dynamic memory is requested from the heap (`malloc`/`new`) and explicitly freed (`free`/`delete`) or reclaimed by a garbage collector.",
+    "terminology": [
+      {
+        "term": "Stack Memory",
+        "meaning": "Fast, automatically managed LIFO region used for fixed-size local variables and call frames."
+      },
+      {
+        "term": "Heap Memory",
+        "meaning": "Flexible runtime memory pool used for dynamic allocations."
+      },
+      {
+        "term": "Overflow",
+        "meaning": "Attempting to insert into a full static structure."
+      },
+      {
+        "term": "Fragmentation",
+        "meaning": "Scattered small gaps of unused memory caused by repeated dynamic allocations and frees."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Static",
+        "description": "Days of the week array (`size = 7`), fixed-size ring buffer in an embedded sensor."
+      },
+      {
+        "title": "Dynamic",
+        "description": "Linked list of active network connections, dynamically growing chat message log."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) access in static arrays",
+      "time_average": "O(1) amortized append in dynamic arrays; O(1) head insert in linked lists",
+      "time_worst": "O(n) resize copy when a dynamic array doubles",
+      "space": "Static may waste unused capacity; dynamic adds pointer/allocator metadata",
+      "explanation": "Dynamic sizing saves wasted slots when input size is unknown, while static sizing avoids pointer overhead and heap latency."
+    },
+    "advantages": [
+      "Static: predictable footprint, fast stack allocation, zero pointer overhead, great cache locality.",
+      "Dynamic: flexible capacity, handles unknown input sizes gracefully, no rigid compile-time ceiling."
+    ],
+    "disadvantages": [
+      "Static: risk of overflow or under-utilization.",
+      "Dynamic: slower heap allocation, potential memory leaks (in C/C++), and fragmentation."
+    ],
+    "applications": [
+      "Static: embedded firmware, lookup tables, real-time audio buffers.",
+      "Dynamic: web applications, databases, editors, dynamic graphs."
+    ],
+    "common_mistakes": [
+      "Forgetting to `free()` or `delete` heap-allocated memory in C/C++, causing memory leaks.",
+      "Confusing static memory size with immutability of values (elements inside a static array can still be modified)."
+    ],
+    "faqs": [
+      {
+        "q": "Is a dynamic array (vector/ArrayList) static or dynamic?",
+        "a": "It is a dynamic data structure backed internally by a contiguous array that reallocates and copies elements when capacity is exceeded."
+      }
+    ],
+    "revision_summary": [
+      "Static = fixed size, contiguous, fast access, risk of overflow or waste.",
+      "Dynamic = runtime resizing on heap, flexible, slight overhead for pointers/allocation."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

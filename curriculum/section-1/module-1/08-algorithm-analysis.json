@@ -1,0 +1,121 @@
+{
+  "doc_id": "sec1-mod1-t08-algorithm-analysis",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 8,
+  "slug": "algorithm-analysis",
+  "title": "Algorithm analysis",
+  "syllabus_exact": "Algorithm analysis.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Contrast a priori (theoretical) analysis with a posteriori (empirical) benchmarking.",
+    "Understand why we measure operation growth as a function of input size n."
+  ],
+  "tags": [
+    "analysis",
+    "a-priori",
+    "a-posteriori",
+    "benchmarking"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t07-introduction-to-algorithms"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Two algorithms may both produce the exact right answer, yet one handles millions of users while the other crashes under load. Algorithm analysis lets us compare them rigorously.",
+    "definition": "Algorithm analysis is the systematic evaluation of the computational resources—primarily time and memory—required by an algorithm as a function of input size n.",
+    "detailed_explanation": "There are two complementary approaches. A priori analysis is performed theoretically before running code: it counts primitive operations as a function of input size n, independent of CPU speed, compiler flags, or OS background load. A posteriori analysis executes the implemented program on real hardware and records elapsed time and peak memory. In DSA, we rely on a priori analysis to compare asymptotic scalability, then use a posteriori benchmarks to tune real-world constant factors and cache behavior.",
+    "intuitive_explanation": "A priori analysis is like reading a car's aerodynamic specs and engine torque curve before buying. A posteriori analysis is taking it for a test drive on a real highway.",
+    "working_principle": "Count how many times dominant operations execute relative to input size n (e.g., loop iterations, comparisons, recursive calls), then simplify to the leading growth term.",
+    "terminology": [
+      {
+        "term": "A Priori Analysis",
+        "meaning": "Theoretical, hardware-independent growth analysis done using math."
+      },
+      {
+        "term": "A Posteriori Analysis",
+        "meaning": "Empirical runtime and memory measurement on an actual machine."
+      },
+      {
+        "term": "Input Size (n)",
+        "meaning": "Measure of how large the input is (number of elements, vertices, bits)."
+      },
+      {
+        "term": "Asymptotic Behavior",
+        "meaning": "How resource usage grows as n tends toward infinity."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Operation Counting",
+        "description": "A single loop from 0 to n-1 performs n iterations; a nested loop of n × n performs n² iterations."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "Depends on algorithm under analysis",
+      "time_average": "Depends on algorithm under analysis",
+      "time_worst": "Depends on algorithm under analysis",
+      "space": "Count auxiliary variables, stacks, and buffers",
+      "explanation": "Analysis measures growth rate rather than raw clock milliseconds."
+    },
+    "advantages": [
+      "Fairly compares algorithms independent of CPU, RAM, or language speed.",
+      "Predicts performance bottlenecks before deploying at scale."
+    ],
+    "disadvantages": [
+      "Asymptotic bounds hide constant factors that matter when n is very small."
+    ],
+    "applications": [
+      "Choosing between Merge Sort, Quick Sort, and Insertion Sort; capacity planning."
+    ],
+    "common_mistakes": [
+      "Measuring only wall-clock time on tiny inputs and assuming the result generalizes to large n."
+    ],
+    "faqs": [
+      {
+        "q": "Why do we drop constant factors like 3 in 3n + 5?",
+        "a": "As n becomes very large, growth shape (linear vs quadratic) dominates any fixed multiplier."
+      }
+    ],
+    "revision_summary": [
+      "A priori = theoretical, machine-independent; A posteriori = empirical benchmarking.",
+      "Always express resource cost as a function of input size n."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

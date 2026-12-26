@@ -1,0 +1,114 @@
+{
+  "doc_id": "sec2-mod6-t21-double-hashing",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 21,
+  "slug": "double-hashing",
+  "title": "Double hashing",
+  "syllabus_exact": "Double hashing.",
+  "topic_type": "algorithm",
+  "difficulty": "advanced",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Combine two hash functions `h₁(k)` and `h₂(k)` to eliminate both primary and secondary clustering."
+  ],
+  "tags": [
+    "hashing",
+    "double-hashing",
+    "open-addressing"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t20-quadratic-probing"
+  ],
+  "visualizer_id": "hash-collision",
+  "content": {
+    "introduction": "Double hashing is the gold standard of open addressing: it gives every colliding key its **own custom step size**!",
+    "definition": "Double hashing probes `(h₁(k) + i · h₂(k)) % m`, where `h₂(k)` is a second hash function that must NEVER evaluate to 0 and should be coprime with `m`.",
+    "detailed_explanation": "A classic choice with prime table size `m`: `h₁(k) = k % m` and `h₂(k) = R - (k % R)` where `R` is a prime smaller than `m` (e.g., `m = 11, R = 7`). Because two keys that collide under `h₁` almost certainly have different `h₂` step sizes, double hashing eliminates **both primary AND secondary clustering**!",
+    "intuitive_explanation": "Two people arriving at the same full parking spot each spin a different wheel to pick their jump stride.",
+    "working_principle": "Step by `h₂(k)` modulo `m` on every collision.",
+    "terminology": [
+      {
+        "term": "Coprime Requirement",
+        "meaning": "`gcd(h₂(k), m) == 1` guarantees probes visit all `m` slots."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "m=7, h₁=k%7, h₂=5-(k%5)",
+        "description": "10 → h₁=3, h₂=5; 17 → h₁=3, h₂=3 (different stride!)."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint main(void){ int t[7]={-1,-1,-1,-1,-1,-1,-1}, keys[]={10,17,24}; for(int k=0;k<3;k++){ int h1=keys[k]%7, h2=5-(keys[k]%5), i=0; while(t[(h1+i*h2)%7]!=-1) i++; t[(h1+i*h2)%7]=keys[k]; } for(int i=0;i<7;i++) printf(\"%d \",t[i]); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nint main(){ std::vector<int> t(7,-1); for(int k:{10,17,24}){ int h1=k%7, h2=5-(k%5), i=0; while(t[(h1+i*h2)%7]!=-1)++i; t[(h1+i*h2)%7]=k; } for(int x:t) std::cout<<x<<\" \"; }",
+      "java": "import java.util.*;\npublic class DoubleHash { public static void main(String[] args){ int[] t=new int[7]; Arrays.fill(t,-1); for(int k:new int[]{10,17,24}){ int h1=k%7, h2=5-(k%5), i=0; while(t[(h1+i*h2)%7]!=-1)i++; t[(h1+i*h2)%7]=k; } System.out.println(Arrays.toString(t)); } }",
+      "python": "def insert_double(keys, m=7, r=5):\n    t = [None] * m\n    for k in keys:\n        h1, h2, i = k % m, r - (k % r), 0\n        while t[(h1 + i * h2) % m] is not None: i += 1\n        t[(h1 + i * h2) % m] = k\n    return t\nprint(insert_double([10, 17, 24]))"
+    },
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1) closest to uniform hashing",
+      "time_worst": "O(n)",
+      "space": "O(m)",
+      "explanation": "Eliminates both primary and secondary clustering."
+    },
+    "advantages": [
+      "Eliminates both primary and secondary clustering.",
+      "Visits every slot when `gcd(h₂, m) = 1`."
+    ],
+    "disadvantages": [
+      "Extra hash computation and weaker cache locality than linear probing."
+    ],
+    "applications": [
+      "High-load open-addressing hash tables."
+    ],
+    "common_mistakes": [
+      "Allowing `h₂(k) = 0`, which loops forever checking the exact same occupied slot!"
+    ],
+    "faqs": [
+      {
+        "q": "Why use `R - (k % R)` instead of `k % R` for `h₂`?",
+        "a": "Because `k % R` can be 0; `R - (k % R)` is strictly in `[1, R]`—never zero!"
+      }
+    ],
+    "revision_summary": [
+      "Probe: `(h₁(k) + i · h₂(k)) % m`.",
+      "Never let `h₂(k) == 0`.",
+      "Best collision spread among open-addressing methods."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

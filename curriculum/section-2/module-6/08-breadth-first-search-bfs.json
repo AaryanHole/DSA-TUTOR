@@ -1,0 +1,117 @@
+{
+  "doc_id": "sec2-mod6-t08-breadth-first-search-bfs",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 8,
+  "slug": "breadth-first-search-bfs",
+  "title": "Breadth-First Search (BFS)",
+  "syllabus_exact": "Breadth-First Search (BFS).",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 16,
+  "learning_objectives": [
+    "Implement BFS using a FIFO queue and visited set.",
+    "Explain why BFS finds shortest unweighted paths."
+  ],
+  "tags": [
+    "graph",
+    "bfs",
+    "queue",
+    "shortest-path"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t11-introduction-to-queues",
+    "sec2-mod6-t06-adjacency-list"
+  ],
+  "visualizer_id": "graph-traversal",
+  "content": {
+    "introduction": "BFS expands outward like ripples on a pond—visiting every neighbor at distance 1 before touching anything at distance 2.",
+    "definition": "Breadth-First Search (BFS) is a level-by-level graph traversal that uses a **FIFO Queue** and a `visited` set to visit vertices in non-decreasing order of edge distance from the source.",
+    "detailed_explanation": "Mark the source `visited` **at enqueue time** (never at dequeue time, or duplicates flood the queue!). Each vertex and edge is processed at most once in an adjacency list, giving **O(V + E)** time.",
+    "intuitive_explanation": "Flood-filling a maze layer by layer so the first time you hit the exit is guaranteed to be the shortest path.",
+    "working_principle": "Enqueue start (mark visited) → while queue non-empty, pop `u`, enqueue every unvisited neighbor `v` (mark visited).",
+    "terminology": [
+      {
+        "term": "Level-Order Exploration",
+        "meaning": "Visiting all nodes at distance d before any node at distance d + 1."
+      }
+    ],
+    "pseudocode": "ALGORITHM BFS(adj, start)\n  visited <- {start}; Q <- queue([start])\n  while Q not empty do\n    u <- Q.dequeue(); visit(u)\n    for v in adj[u] do\n      if v not in visited then\n        visited.add(v); Q.enqueue(v)",
+    "examples": [
+      {
+        "title": "Graph 0:[1,2], 1:[3], 2:[3]",
+        "description": "BFS from 0 → [0, 1, 2, 3]."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint main(void){ int adj[4][4]={{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}}, vis[4]={1,0,0,0}, q[4], f=0, r=0;\n    q[r++]=0; while(f<r){ int u=q[f++]; printf(\"%d \",u); for(int v=0;v<4;v++) if(adj[u][v]&&!vis[v]){ vis[v]=1; q[r++]=v; } } return 0; }",
+      "cpp": "#include <iostream>\n#include <queue>\n#include <vector>\nstd::vector<int> bfs(const std::vector<std::vector<int>>& adj, int s){\n    std::vector<bool> vis(adj.size(),false); std::vector<int> order; std::queue<int> q;\n    vis[s]=true; q.push(s);\n    while(!q.empty()){ int u=q.front(); q.pop(); order.push_back(u); for(int v:adj[u]) if(!vis[v]){ vis[v]=true; q.push(v); } }\n    return order;\n}\nint main(){ for(int x:bfs({{1,2},{3},{3},{}},0)) std::cout<<x<<\" \"; }",
+      "java": "import java.util.*;\npublic class BFS { public static List<Integer> bfs(List<List<Integer>> adj, int s){\n    boolean[] vis=new boolean[adj.size()]; List<Integer> order=new ArrayList<>(); Queue<Integer> q=new ArrayDeque<>();\n    vis[s]=true; q.offer(s);\n    while(!q.isEmpty()){ int u=q.poll(); order.add(u); for(int v:adj.get(u)) if(!vis[v]){ vis[v]=true; q.offer(v); } }\n    return order;\n}\n    public static void main(String[] args){ System.out.println(bfs(Arrays.asList(Arrays.asList(1,2),Arrays.asList(3),Arrays.asList(3),Collections.emptyList()),0)); } }",
+      "python": "from collections import deque\ndef bfs(adj, start):\n    vis, order, q = {start}, [], deque([start])\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            if v not in vis:\n                vis.add(v); q.append(v)\n    return order\n\nif __name__ == \"__main__\":\n    print(bfs({0:[1,2], 1:[3], 2:[3], 3:[]}, 0))"
+    },
+    "complexity": {
+      "time_best": "O(V + E)",
+      "time_average": "O(V + E)",
+      "time_worst": "O(V + E)",
+      "space": "O(V)",
+      "explanation": "Every vertex enters the queue once; every edge is examined once (directed) or twice (undirected)."
+    },
+    "advantages": [
+      "Guarantees shortest path in unweighted graphs.",
+      "Explores nearest neighbors first."
+    ],
+    "disadvantages": [
+      "Queue can grow wide on high-branching graphs."
+    ],
+    "applications": [
+      "Shortest unweighted path, GPS hops, social degrees of separation, web crawling."
+    ],
+    "common_mistakes": [
+      "Marking nodes `visited` only after popping instead of when enqueuing."
+    ],
+    "faqs": [
+      {
+        "q": "What if a graph is disconnected?",
+        "a": "Loop over all vertices `v` and launch BFS from any unvisited `v`."
+      }
+    ],
+    "revision_summary": [
+      "BFS uses a FIFO Queue.",
+      "O(V + E) time, O(V) space.",
+      "Shortest path in unweighted graphs."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

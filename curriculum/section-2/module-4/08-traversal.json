@@ -1,0 +1,105 @@
+{
+  "doc_id": "sec2-mod4-t08-traversal",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 8,
+  "slug": "traversal",
+  "title": "Traversal",
+  "syllabus_exact": "Traversal.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Traverse a linked list safely without modifying `head`."
+  ],
+  "tags": [
+    "linked-list",
+    "traversal"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t03-singly-linked-lists"
+  ],
+  "visualizer_id": "linked-list",
+  "content": {
+    "introduction": "Traversal visits every node in the chain once—for printing, counting, summing, or aggregating values.",
+    "definition": "Linked list traversal initializes a temporary pointer `curr = head` and repeatedly advances `curr = curr->next` until `curr == NULL`.",
+    "detailed_explanation": "Never advance `head` itself during traversal—always use a local copy `curr`, otherwise you lose access to the start of the list!",
+    "intuitive_explanation": "Walking down a chain of stepping stones from the first to the last.",
+    "working_principle": "Visit `curr->data`, move `curr = curr->next`, repeat while `curr != NULL`.",
+    "terminology": [
+      {
+        "term": "Cursor Pointer",
+        "meaning": "Temporary pointer (`curr`) walking through the list while `head` stays intact."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Count Nodes",
+        "description": "Increment counter on every non-NULL `curr` → returns exact length n."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(n)",
+      "time_average": "O(n)",
+      "time_worst": "O(n)",
+      "space": "O(1)",
+      "explanation": "Every node is visited once using one cursor variable."
+    },
+    "advantages": [
+      "Simple single-pass O(n) iteration."
+    ],
+    "disadvantages": [
+      "Slower constant factor than array scans due to pointer chasing."
+    ],
+    "applications": [
+      "Serialization, length calculation, displaying records."
+    ],
+    "common_mistakes": [
+      "Advancing `head` directly instead of using a temporary pointer `curr`."
+    ],
+    "faqs": [
+      {
+        "q": "Can you traverse a singly linked list recursively?",
+        "a": "Yes, though it uses O(n) stack space and risks stack overflow on long lists."
+      }
+    ],
+    "revision_summary": [
+      "Use a temp pointer `curr = head`.",
+      "Loop `while (curr != NULL)`. O(n) time, O(1) space."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

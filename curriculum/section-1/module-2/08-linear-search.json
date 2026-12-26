@@ -1,0 +1,123 @@
+{
+  "doc_id": "sec1-mod2-t08-linear-search",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 8,
+  "slug": "linear-search",
+  "title": "Linear search",
+  "syllabus_exact": "Linear search.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Implement linear search on unsorted arrays.",
+    "Derive best, average, and worst-case complexities."
+  ],
+  "tags": [
+    "searching",
+    "linear-search",
+    "sequential"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t05-array-operations"
+  ],
+  "visualizer_id": "search",
+  "content": {
+    "introduction": "Linear search is the simplest searching algorithm—check elements one by one until you find the target or reach the end.",
+    "definition": "Linear (sequential) search scans each element of a collection from index 0 to n - 1, returning the index of the first match or -1 if absent.",
+    "detailed_explanation": "Its greatest advantage is that it requires zero preconditions: the array does not need to be sorted. On small datasets (e.g., n < 32), linear search is often as fast as or faster than binary search because of zero sorting overhead and sequential CPU prefetching.",
+    "intuitive_explanation": "Checking every coat pocket in order until you find your keys.",
+    "working_principle": "Loop `i = 0..n-1`; if `A[i] == target`, return `i`. After the loop ends, return `-1`.",
+    "terminology": [
+      {
+        "term": "Target / Key",
+        "meaning": "The value being searched for."
+      },
+      {
+        "term": "Sentinel Return (-1)",
+        "meaning": "Convention meaning 'not found'."
+      }
+    ],
+    "pseudocode": "ALGORITHM LinearSearch(A[0..n-1], target)\n  for i <- 0 to n - 1 do\n    if A[i] == target then return i\n  return -1",
+    "examples": [
+      {
+        "title": "Find 30 in [10, 45, 30, 8]",
+        "description": "Checks idx 0 (10), idx 1 (45), idx 2 (30) → returns 2."
+      }
+    ],
+    "dry_run": [
+      "A = [10, 45, 30, 8], target = 30.",
+      "i=0: 10 != 30.",
+      "i=1: 45 != 30.",
+      "i=2: 30 == 30 → return 2."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint linear_search(const int a[], int n, int target) {\n    for (int i = 0; i < n; i++) if (a[i] == target) return i;\n    return -1;\n}\nint main(void) { int a[]={10,45,30,8}; printf(\"%d\\n\", linear_search(a,4,30)); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nint linearSearch(const std::vector<int>& a, int target) {\n    for (size_t i = 0; i < a.size(); ++i) if (a[i] == target) return static_cast<int>(i);\n    return -1;\n}\nint main() { std::cout << linearSearch({10,45,30,8}, 30) << \"\\n\"; }",
+      "java": "public class LinearSearch {\n    public static int linearSearch(int[] a, int target) {\n        for (int i = 0; i < a.length; i++) if (a[i] == target) return i;\n        return -1;\n    }\n    public static void main(String[] args) { System.out.println(linearSearch(new int[]{10,45,30,8}, 30)); }\n}",
+      "python": "def linear_search(arr, target):\n    for i, val in enumerate(arr):\n        if val == target:\n            return i\n    return -1\n\nif __name__ == \"__main__\":\n    print(linear_search([10, 45, 30, 8], 30))"
+    },
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(n)",
+      "time_worst": "O(n)",
+      "space": "O(1)",
+      "explanation": "Best case matches at index 0. Average checks (n+1)/2 elements. Worst case checks all n elements."
+    },
+    "advantages": [
+      "Works on unsorted arrays and linked lists.",
+      "O(1) space and trivial to implement."
+    ],
+    "disadvantages": [
+      "Slow on large datasets—1 million items may require 1 million comparisons."
+    ],
+    "applications": [
+      "Tiny lists, unsorted streams, single-use searches."
+    ],
+    "common_mistakes": [
+      "Returning -1 inside the `else` branch of the loop after checking only the first element!"
+    ],
+    "faqs": [
+      {
+        "q": "When should I pick linear search over binary search?",
+        "a": "When data is unsorted and searched only once, or when n is very small."
+      }
+    ],
+    "revision_summary": [
+      "No sorting needed; works on arrays and linked lists.",
+      "Best O(1), Avg O(n), Worst O(n), Space O(1)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

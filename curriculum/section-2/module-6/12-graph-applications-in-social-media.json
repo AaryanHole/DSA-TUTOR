@@ -1,0 +1,106 @@
+{
+  "doc_id": "sec2-mod6-t12-graph-applications-in-social-media",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 12,
+  "slug": "graph-applications-in-social-media",
+  "title": "Graph applications in social media",
+  "syllabus_exact": "Graph applications in social media.",
+  "topic_type": "application",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Explain mutual friends, recommendations, and community detection via graphs."
+  ],
+  "tags": [
+    "graph",
+    "social-media",
+    "applications"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t08-breadth-first-search-bfs"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Social platforms like LinkedIn, Instagram, and Facebook are massive sparse graphs stored in specialized graph databases.",
+    "definition": "Users are vertices; friendships (undirected) or follows (directed) are edges.",
+    "detailed_explanation": "BFS calculates degrees of separation (e.g., LinkedIn 1st/2nd/3rd connections). Friend recommendations count common neighbors (2-hop intersections). Connected components and clustering find communities and influencers.",
+    "intuitive_explanation": "Your network map showing who connects you to whom.",
+    "working_principle": "Store sparse adjacency lists sharded across distributed servers.",
+    "terminology": [
+      {
+        "term": "Degree of Separation",
+        "meaning": "Shortest edge distance (BFS level) between two users."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "LinkedIn Connections",
+        "description": "1st = direct neighbor, 2nd = BFS distance 2, 3rd = BFS distance 3."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) direct edge check",
+      "time_average": "O(deg(u)) mutual friends",
+      "time_worst": "O(V + E) full component",
+      "space": "O(V + E)",
+      "explanation": "Adjacency lists are essential because users follow hundreds, not billions."
+    },
+    "advantages": [
+      "Natural modeling of recommendations and viral spread."
+    ],
+    "disadvantages": [
+      "Celebrity 'supernodes' with millions of followers require special sharding."
+    ],
+    "applications": [
+      "Friend suggestions, feed ranking, fraud rings, community detection."
+    ],
+    "common_mistakes": [
+      "Forgetting that directed follows differ from undirected friendships."
+    ],
+    "faqs": [
+      {
+        "q": "Why are celebrity nodes hard in social graphs?",
+        "a": "A single vertex with 100M edges creates hot shards and slow neighbor scans."
+      }
+    ],
+    "revision_summary": [
+      "Mutual connections = 2-hop BFS.",
+      "Directed = follows; Undirected = friendships."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+*.db
+*.sqlite3
+*.sqlite3-journal
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Compiled algorithm binaries / bytecode
+algorithms/c/build/
+algorithms/cpp/build/
+algorithms/java/build/
+*.exe
+*.out
+*.o
+*.class
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs & temp
+*.log
+tmp/
+.cache/

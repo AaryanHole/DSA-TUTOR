@@ -1,0 +1,120 @@
+{
+  "doc_id": "sec1-mod2-t01-introduction-to-arrays",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 1,
+  "slug": "introduction-to-arrays",
+  "title": "Introduction to arrays",
+  "syllabus_exact": "Introduction to arrays.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Explain contiguous memory storage and O(1) index access.",
+    "Identify strengths and limitations of arrays."
+  ],
+  "tags": [
+    "arrays",
+    "contiguous",
+    "linear",
+    "foundations"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t05-linear-and-non-linear-data-structures"
+  ],
+  "visualizer_id": "array-memory",
+  "content": {
+    "introduction": "The array is the foundational workhorse of computer science: simple, blazingly fast to read, and CPU-cache friendly.",
+    "definition": "An array is a linear, homogeneous data structure that stores elements of the same type in contiguous memory locations, accessible directly via numeric indices.",
+    "detailed_explanation": "Because elements occupy adjacent memory addresses of equal size, computing the address of element `i` requires only one multiplication and one addition: `base + i * element_size`. That gives O(1) random access regardless of whether the array holds 10 items or 10 million. However, fixed size (in static arrays) and the need to shift elements on middle insertions or deletions (O(n)) motivate linked lists and other dynamic structures.",
+    "intuitive_explanation": "Think of a row of identical post-office boxes numbered 0, 1, 2, ... You do not open boxes 0 through 49 just to peek inside box 50—you walk straight to it.",
+    "working_principle": "Reserve a continuous block of `n * sizeof(T)` bytes; map each index `i` directly to its byte offset.",
+    "terminology": [
+      {
+        "term": "Contiguous Memory",
+        "meaning": "Back-to-back memory addresses with no gaps between elements."
+      },
+      {
+        "term": "Zero-Based Indexing",
+        "meaning": "First element sits at index 0, last at index n - 1."
+      },
+      {
+        "term": "Cache Locality",
+        "meaning": "CPU fetches nearby array elements together in a cache line, accelerating sequential scans."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Daily Temperatures",
+        "description": "float temps[7] stores one week's temperatures with instant lookup by day index."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) access/update by index",
+      "time_average": "O(n) search (unsorted), O(n) insert/delete in middle",
+      "time_worst": "O(n) shift for insert/delete at index 0",
+      "space": "O(n) with zero pointer overhead",
+      "explanation": "Address arithmetic makes access constant-time; preserving contiguity forces element shifts during middle edits."
+    },
+    "advantages": [
+      "O(1) random access.",
+      "No extra memory per element for pointers.",
+      "Excellent CPU cache performance."
+    ],
+    "disadvantages": [
+      "Fixed capacity in static arrays.",
+      "O(n) shifting cost for middle insertions and deletions."
+    ],
+    "applications": [
+      "Lookup tables, matrices, image pixel buffers, and backing storage for heaps, hash tables, and dynamic arrays."
+    ],
+    "common_mistakes": [
+      "Off-by-one errors accessing index `n` instead of `n - 1`.",
+      "Assuming array access is O(n)."
+    ],
+    "faqs": [
+      {
+        "q": "Why do most languages start array indices at 0?",
+        "a": "Index represents offset from the base address: base + 0 × size points directly to the first element."
+      }
+    ],
+    "revision_summary": [
+      "Contiguous memory + equal-size elements = O(1) random access.",
+      "Middle inserts/deletes require O(n) shifting."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

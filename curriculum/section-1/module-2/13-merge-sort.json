@@ -1,0 +1,119 @@
+{
+  "doc_id": "sec1-mod2-t13-merge-sort",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 13,
+  "slug": "merge-sort",
+  "title": "Merge sort",
+  "syllabus_exact": "Merge sort.",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 18,
+  "learning_objectives": [
+    "Trace recursive split and linear merge phases.",
+    "Prove T(n) = 2T(n/2) + O(n) = O(n log n)."
+  ],
+  "tags": [
+    "sorting",
+    "merge-sort",
+    "divide-and-conquer",
+    "stable"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t16-recursion-fundamentals"
+  ],
+  "visualizer_id": "sort",
+  "content": {
+    "introduction": "Merge sort guarantees O(n log n) performance on every single input—no bad pivots, no worst-case surprises.",
+    "definition": "Merge sort is a stable divide-and-conquer sorting algorithm that recursively splits the array into two halves until size 1, then merges adjacent sorted halves in linear time.",
+    "detailed_explanation": "The recursion tree has height `log₂(n)`. At every level, the merge step combines all `n` elements exactly once in O(n) time, giving `Θ(n log n)` across best, average, and worst cases. Stability holds when `left[i] <= right[j]` picks from the left half on ties. Its main trade-off is O(n) auxiliary space for the temporary merge buffer.",
+    "intuitive_explanation": "Split a messy stack of papers in half repeatedly until everyone holds a single sorted sheet, then zip pairs of sorted stacks together into one clean stack.",
+    "working_principle": "Divide → recursively sort left and right → merge two sorted subarrays with two pointers.",
+    "terminology": [
+      {
+        "term": "Two-Finger Merge",
+        "meaning": "Walking indices i and j forward across two sorted subarrays taking the smaller element."
+      }
+    ],
+    "pseudocode": "ALGORITHM MergeSort(A, l, r)\n  if l >= r then return\n  m <- l + floor((r - l) / 2)\n  MergeSort(A, l, m)\n  MergeSort(A, m + 1, r)\n  Merge(A, l, m, r)",
+    "examples": [
+      {
+        "title": "Sort [38, 27, 43, 3]",
+        "description": "Split → [38,27] & [43,3] → [38],[27],[43],[3] → merge [27,38] & [3,43] → [3,27,38,43]."
+      }
+    ],
+    "dry_run": [
+      "Merge [27,38] and [3,43]: 3<27→[3]; 27<43→[3,27]; 38<43→[3,27,38]; append 43→[3,27,38,43]."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\nvoid merge(int a[], int l, int m, int r) {\n    int n1 = m - l + 1, n2 = r - m;\n    int *L = malloc(n1 * sizeof(int)), *R = malloc(n2 * sizeof(int));\n    for (int i = 0; i < n1; i++) L[i] = a[l + i];\n    for (int j = 0; j < n2; j++) R[j] = a[m + 1 + j];\n    int i = 0, j = 0, k = l;\n    while (i < n1 && j < n2) a[k++] = (L[i] <= R[j]) ? L[i++] : R[j++];\n    while (i < n1) a[k++] = L[i++];\n    while (j < n2) a[k++] = R[j++];\n    free(L); free(R);\n}\nvoid merge_sort(int a[], int l, int r) {\n    if (l >= r) return;\n    int m = l + (r - l) / 2;\n    merge_sort(a, l, m); merge_sort(a, m + 1, r); merge(a, l, m, r);\n}\nint main(void) { int a[]={38,27,43,3}; merge_sort(a,0,3); for(int i=0;i<4;i++) printf(\"%d \",a[i]); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nvoid merge(std::vector<int>& a, int l, int m, int r) {\n    std::vector<int> L(a.begin()+l, a.begin()+m+1), R(a.begin()+m+1, a.begin()+r+1);\n    size_t i = 0, j = 0; int k = l;\n    while (i < L.size() && j < R.size()) a[k++] = (L[i] <= R[j]) ? L[i++] : R[j++];\n    while (i < L.size()) a[k++] = L[i++];\n    while (j < R.size()) a[k++] = R[j++];\n}\nvoid mergeSort(std::vector<int>& a, int l, int r) {\n    if (l >= r) return;\n    int m = l + (r - l) / 2;\n    mergeSort(a, l, m); mergeSort(a, m + 1, r); merge(a, l, m, r);\n}\nint main() { std::vector<int> a={38,27,43,3}; mergeSort(a,0,3); for(int x:a) std::cout<<x<<\" \"; }",
+      "java": "import java.util.*;\npublic class MergeSort {\n    static void merge(int[] a, int l, int m, int r) {\n        int[] L = Arrays.copyOfRange(a, l, m + 1), R = Arrays.copyOfRange(a, m + 1, r + 1);\n        int i = 0, j = 0, k = l;\n        while (i < L.length && j < R.length) a[k++] = (L[i] <= R[j]) ? L[i++] : R[j++];\n        while (i < L.length) a[k++] = L[i++];\n        while (j < R.length) a[k++] = R[j++];\n    }\n    static void mergeSort(int[] a, int l, int r) {\n        if (l >= r) return;\n        int m = l + (r - l) / 2;\n        mergeSort(a, l, m); mergeSort(a, m + 1, r); merge(a, l, m, r);\n    }\n    public static void main(String[] args) { int[] a={38,27,43,3}; mergeSort(a,0,3); System.out.println(Arrays.toString(a)); }\n}",
+      "python": "def merge_sort(arr):\n    if len(arr) <= 1:\n        return list(arr)\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    res, i, j = [], 0, 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            res.append(left[i]); i += 1\n        else:\n            res.append(right[j]); j += 1\n    res.extend(left[i:])\n    res.extend(right[j:])\n    return res\n\nif __name__ == \"__main__\":\n    print(merge_sort([38, 27, 43, 3]))"
+    },
+    "complexity": {
+      "time_best": "O(n log n)",
+      "time_average": "O(n log n)",
+      "time_worst": "O(n log n)",
+      "space": "O(n)",
+      "explanation": "log₂(n) recursion levels × O(n) merge work per level = Θ(n log n). Temporary buffers require O(n) space."
+    },
+    "advantages": [
+      "Guaranteed O(n log n) worst-case.",
+      "Stable.",
+      "Ideal for linked lists and external disk sorting."
+    ],
+    "disadvantages": [
+      "Uses O(n) auxiliary space on arrays."
+    ],
+    "applications": [
+      "Java object sorting (Timsort derivative), external database sorting, counting inversions."
+    ],
+    "common_mistakes": [
+      "Using `<` instead of `<=` during merge, breaking stability.",
+      "Forgetting to copy remaining tail elements."
+    ],
+    "faqs": [
+      {
+        "q": "Why is Merge Sort great for linked lists?",
+        "a": "Merging two linked lists only rearranges pointers—using O(1) extra node space!"
+      }
+    ],
+    "revision_summary": [
+      "Stable, Divide & Conquer, NOT in-place.",
+      "Always Θ(n log n) time, O(n) space."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

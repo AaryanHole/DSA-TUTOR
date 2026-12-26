@@ -1,0 +1,115 @@
+{
+  "doc_id": "sec2-mod4-t02-nodes-and-pointers",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 2,
+  "slug": "nodes-and-pointers",
+  "title": "Nodes and pointers",
+  "syllabus_exact": "Nodes and pointers.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Design a self-referential node struct/class.",
+    "Avoid dangling pointers and null dereferences."
+  ],
+  "tags": [
+    "linked-list",
+    "nodes",
+    "pointers"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t01-introduction-to-linked-lists"
+  ],
+  "visualizer_id": "linked-list",
+  "content": {
+    "introduction": "Every linked structure—lists, trees, graphs—is built from one humble brick: a node holding data and pointers.",
+    "definition": "A node is a composite record storing one data payload and one or more pointers (references) storing the memory address of neighboring nodes.",
+    "detailed_explanation": "In C, a self-referential struct `struct Node { int data; struct Node *next; };` declares a pointer to its own type (never a value copy, which would be infinitely large!). Always check `node != NULL` before dereferencing `node->data` or `node->next` to prevent crashes.",
+    "intuitive_explanation": "A shipping crate (data) with a destination label taped to the side (pointer).",
+    "working_principle": "Allocate node dynamically → assign `data` → initialize `next` to target or `NULL`.",
+    "terminology": [
+      {
+        "term": "Self-Referential Structure",
+        "meaning": "A struct/class holding a pointer/reference to another instance of itself."
+      },
+      {
+        "term": "NULL / None",
+        "meaning": "Sentinel address meaning 'points to no node'."
+      },
+      {
+        "term": "Dangling Pointer",
+        "meaning": "Pointer still holding the address of already-freed memory."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Node Memory Size (64-bit C)",
+        "description": "4-byte int + 4-byte padding + 8-byte pointer = 16 bytes per node."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) dereference",
+      "time_average": "O(1)",
+      "time_worst": "O(1)",
+      "space": "sizeof(data) + sizeof(pointer)",
+      "explanation": "Single node allocation and pointer read are constant time."
+    },
+    "advantages": [
+      "Flexible building block for arbitrary topologies."
+    ],
+    "disadvantages": [
+      "Pointer size overhead and null-safety hazards."
+    ],
+    "applications": [
+      "Linked lists, BSTs, tries, adjacency lists."
+    ],
+    "common_mistakes": [
+      "Dereferencing `curr->next` when `curr` itself is `NULL`."
+    ],
+    "faqs": [
+      {
+        "q": "What is the difference between a pointer in C and a reference in Java/Python?",
+        "a": "References hide raw arithmetic and prevent manual free bugs, while C pointers give direct address control."
+      }
+    ],
+    "revision_summary": [
+      "Node = data + next (and optional prev) pointer.",
+      "Always guard against NULL before dereferencing."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

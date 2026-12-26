@@ -1,0 +1,112 @@
+{
+  "doc_id": "sec2-mod5-t08-bst-insertion",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 8,
+  "slug": "bst-insertion",
+  "title": "BST insertion",
+  "syllabus_exact": "BST insertion.",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Insert keys into a BST recursively and iteratively while preserving the BST invariant."
+  ],
+  "tags": [
+    "tree",
+    "bst",
+    "insertion"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t07-binary-search-trees"
+  ],
+  "visualizer_id": "bst",
+  "content": {
+    "introduction": "Every new key inserted into a BST lands naturally as a brand-new leaf at the exact NULL slot where search falls off.",
+    "definition": "BST insertion compares the new key against the current node, descending left if smaller and right if larger, until reaching a `NULL` child link where the new node is attached.",
+    "detailed_explanation": "Insertion never rearranges existing nodes—it simply finds the unique empty slot that preserves sorted order. That also means insertion order dictates tree shape: inserting `[1, 2, 3, 4]` produces a skewed stick!",
+    "intuitive_explanation": "Dropping a marble down a branching pinball chute until it settles into the open slot matching its value.",
+    "working_principle": "Compare → go left or right → attach leaf at NULL.",
+    "terminology": [
+      {
+        "term": "Leaf Attachment",
+        "meaning": "Standard BST insertion always adds a new leaf."
+      }
+    ],
+    "pseudocode": "BST_INSERT(root, key)\n  if root == NULL then return new Node(key)\n  if key < root.key then root.left <- BST_INSERT(root.left, key)\n  else if key > root.key then root.right <- BST_INSERT(root.right, key)\n  return root",
+    "examples": [
+      {
+        "title": "Insert 45 into root 50→30→40",
+        "description": "45<50 (L), 45>30 (R), 45>40 (R) → attached as 40.right."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node { int k; struct Node *l, *r; } Node;\nNode* insert(Node *root, int k){ if(!root){Node*n=calloc(1,sizeof(Node));n->k=k;return n;} if(k<root->k)root->l=insert(root->l,k); else if(k>root->k)root->r=insert(root->r,k); return root; }\nint main(void){ Node *r=NULL; r=insert(r,50); r=insert(r,30); r=insert(r,70); printf(\"%d\\n\",r->l->k); return 0; }",
+      "cpp": "#include <iostream>\nstruct Node { int k; Node *l=nullptr,*r=nullptr; explicit Node(int k):k(k){} };\nNode* insert(Node* root, int k){ if(!root)return new Node(k); if(k<root->k)root->l=insert(root->l,k); else if(k>root->k)root->r=insert(root->r,k); return root; }\nint main(){ Node *r=nullptr; for(int x:{50,30,70}) r=insert(r,x); std::cout<<r->l->k<<\"\\n\"; }",
+      "java": "public class BSTInsert { static class Node { int k; Node l,r; Node(int k){this.k=k;} }\n    static Node insert(Node root, int k){ if(root==null)return new Node(k); if(k<root.k)root.l=insert(root.l,k); else if(k>root.k)root.r=insert(root.r,k); return root; }\n    public static void main(String[] args){ Node r=null; for(int x:new int[]{50,30,70}) r=insert(r,x); System.out.println(r.l.k); } }",
+      "python": "class Node:\n    def __init__(self, k): self.k, self.l, self.r = k, None, None\ndef bst_insert(root, k):\n    if root is None: return Node(k)\n    if k < root.k: root.l = bst_insert(root.l, k)\n    elif k > root.k: root.r = bst_insert(root.r, k)\n    return root\nr = None\nfor x in (50, 30, 70): r = bst_insert(r, x)\nprint(r.l.k)"
+    },
+    "complexity": {
+      "time_best": "O(log n) balanced",
+      "time_average": "O(log n)",
+      "time_worst": "O(n) skewed",
+      "space": "O(h) recursive / O(1) iterative",
+      "explanation": "Insertion walks one root-to-leaf path of length h."
+    },
+    "advantages": [
+      "Fast average dynamic insertion without shifting elements."
+    ],
+    "disadvantages": [
+      "Unbalanced input order causes O(n) height."
+    ],
+    "applications": [
+      "Building dynamic sorted dictionaries and symbol tables."
+    ],
+    "common_mistakes": [
+      "Forgetting to assign `root.left = insert(root.left, key)`."
+    ],
+    "faqs": [
+      {
+        "q": "How are duplicate keys handled?",
+        "a": "Usually ignored (set semantics), stored as a frequency counter, or consistently placed on one side."
+      }
+    ],
+    "revision_summary": [
+      "New keys attach at NULL leaves.",
+      "Time is O(h): O(log n) avg, O(n) worst."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

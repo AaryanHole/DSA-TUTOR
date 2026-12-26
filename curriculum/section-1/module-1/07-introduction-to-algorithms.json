@@ -1,0 +1,136 @@
+{
+  "doc_id": "sec1-mod1-t07-introduction-to-algorithms",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 7,
+  "slug": "introduction-to-algorithms",
+  "title": "Introduction to algorithms",
+  "syllabus_exact": "Introduction to algorithms.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Define an algorithm and list its five classic properties.",
+    "Distinguish between an algorithm, pseudocode, and a program."
+  ],
+  "tags": [
+    "algorithms",
+    "foundations",
+    "problem-solving"
+  ],
+  "prerequisites": [],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "A data structure stores data nicely; an algorithm is the exact recipe that turns that stored data into an answer.",
+    "definition": "An algorithm is a finite, well-defined sequence of unambiguous instructions that takes zero or more inputs and produces at least one output to solve a specific computational problem.",
+    "detailed_explanation": "Donald Knuth highlights five essential characteristics of every valid algorithm: (1) Input—zero or more externally supplied values; (2) Output—at least one produced result; (3) Definiteness—each step is clear and unambiguous; (4) Finiteness—it must terminate after a finite number of steps; (5) Effectiveness—every step is basic enough to be executed in finite time. An algorithm is language-agnostic; pseudocode expresses its logic cleanly before coding it in C, C++, Java, or Python.",
+    "intuitive_explanation": "Think of a cooking recipe. If it tells you to 'bake until done' without defining done, it lacks definiteness. If it loops forever stirring, it lacks finiteness. A great algorithm leaves zero guesswork.",
+    "working_principle": "An algorithm breaks a problem into deterministic state transitions starting from the initial input and terminating at a state satisfying the problem's output specification.",
+    "terminology": [
+      {
+        "term": "Finiteness",
+        "meaning": "Guarantee that execution terminates on every valid input."
+      },
+      {
+        "term": "Definiteness",
+        "meaning": "Absence of ambiguous instructions."
+      },
+      {
+        "term": "Effectiveness",
+        "meaning": "Each operation is simple and executable in practice."
+      },
+      {
+        "term": "Pseudocode",
+        "meaning": "Structured, human-readable notation for expressing algorithmic logic without strict compiler syntax."
+      }
+    ],
+    "pseudocode": "ALGORITHM FindMax(A[0..n-1])\n  if n == 0 then return ERROR\n  maxVal <- A[0]\n  for i <- 1 to n - 1 do\n    if A[i] > maxVal then\n      maxVal <- A[i]\n  return maxVal",
+    "examples": [
+      {
+        "title": "Finding the Maximum",
+        "description": "Scan the array once while tracking the largest element seen so far."
+      },
+      {
+        "title": "Euclid's GCD Algorithm",
+        "description": "Repeatedly replace (a, b) with (b, a mod b) until b is 0."
+      }
+    ],
+    "dry_run": [
+      "Input A = [12, 4, 29, 7], n = 4.",
+      "Initialize maxVal = 12.",
+      "i = 1: A[1] = 4 is not > 12 → maxVal stays 12.",
+      "i = 2: A[2] = 29 > 12 → maxVal becomes 29.",
+      "i = 3: A[3] = 7 is not > 29 → maxVal stays 29.",
+      "Return 29."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint find_max(const int a[], int n) {\n    int max_val = a[0];\n    for (int i = 1; i < n; i++) {\n        if (a[i] > max_val) max_val = a[i];\n    }\n    return max_val;\n}\nint main(void) {\n    int a[] = {12, 4, 29, 7};\n    printf(\"%d\\n\", find_max(a, 4));\n    return 0;\n}",
+      "cpp": "#include <iostream>\n#include <vector>\nint findMax(const std::vector<int>& a) {\n    int maxVal = a[0];\n    for (size_t i = 1; i < a.size(); ++i)\n        if (a[i] > maxVal) maxVal = a[i];\n    return maxVal;\n}\nint main() {\n    std::vector<int> a = {12, 4, 29, 7};\n    std::cout << findMax(a) << \"\\n\";\n}",
+      "java": "public class FindMax {\n    public static int findMax(int[] a) {\n        int maxVal = a[0];\n        for (int i = 1; i < a.length; i++) {\n            if (a[i] > maxVal) maxVal = a[i];\n        }\n        return maxVal;\n    }\n    public static void main(String[] args) {\n        int[] a = {12, 4, 29, 7};\n        System.out.println(findMax(a));\n    }\n}",
+      "python": "def find_max(arr):\n    if not arr:\n        raise ValueError(\"Array must not be empty\")\n    max_val = arr[0]\n    for x in arr[1:]:\n        if x > max_val:\n            max_val = x\n    return max_val\n\nif __name__ == \"__main__\":\n    print(find_max([12, 4, 29, 7]))"
+    },
+    "complexity": {
+      "time_best": "O(n)",
+      "time_average": "O(n)",
+      "time_worst": "O(n)",
+      "space": "O(1)",
+      "explanation": "FindMax inspects every element of the unsorted array exactly once using a single tracking variable."
+    },
+    "advantages": [
+      "Independent of programming language and hardware.",
+      "Enables correctness verification and complexity analysis before coding."
+    ],
+    "disadvantages": [
+      "Correct logic alone does not guarantee optimal performance without analysis."
+    ],
+    "applications": [
+      "Every automated computation—from sorting and cryptography to recommendation engines."
+    ],
+    "common_mistakes": [
+      "Forgetting edge cases such as empty input or single-element arrays.",
+      "Writing loops whose termination condition may never become true."
+    ],
+    "faqs": [
+      {
+        "q": "How is an algorithm different from a program?",
+        "a": "An algorithm is the abstract step-by-step design; a program is its concrete implementation written in a programming language."
+      }
+    ],
+    "revision_summary": [
+      "Algorithms require Input, Output, Definiteness, Finiteness, and Effectiveness.",
+      "One problem can have many valid algorithms with very different efficiencies."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

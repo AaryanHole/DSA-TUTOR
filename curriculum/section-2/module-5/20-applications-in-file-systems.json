@@ -1,0 +1,107 @@
+{
+  "doc_id": "sec2-mod5-t20-applications-in-file-systems",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 20,
+  "slug": "applications-in-file-systems",
+  "title": "Applications in file systems",
+  "syllabus_exact": "Applications in file systems.",
+  "topic_type": "application",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Connect general tree hierarchies and B-trees to modern OS file systems."
+  ],
+  "tags": [
+    "tree",
+    "file-system",
+    "applications",
+    "b-tree"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t01-introduction-to-trees"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Every folder, subfolder, and file path on your computer (`C:\\DSA_Mentor_AI\\README.md`) is literally a path down a tree!",
+    "definition": "Operating systems model directories as general trees (internal nodes = folders, leaves = files) and store disk directory indexes using balanced multi-way trees (B-trees / B+ trees).",
+    "detailed_explanation": "Paths uniquely address nodes from the root (`/` or `C:\\`). Recursive commands like `rm -rf`, `du`, and `find` perform preorder/postorder traversals across the directory tree.",
+    "intuitive_explanation": "A giant filing cabinet where folders nest inside folders and documents rest inside them.",
+    "working_principle": "Path resolution walks child entries level by level from root.",
+    "terminology": [
+      {
+        "term": "Absolute Path",
+        "meaning": "Full sequence of node names from the root directory to the target file."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Recursive Size Calculation (`du`)",
+        "description": "Uses postorder traversal: folder size = sum of child file/subfolder sizes."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(depth) path lookup",
+      "time_average": "O(depth)",
+      "time_worst": "O(n) full recursive scan",
+      "space": "O(depth) stack",
+      "explanation": "Directory nesting depth bounds lookup steps."
+    },
+    "advantages": [
+      "Clean hierarchical namespacing and permission inheritance."
+    ],
+    "disadvantages": [
+      "Symbolic links can turn a pure tree into a graph (requiring cycle checks)."
+    ],
+    "applications": [
+      "NTFS, ext4, APFS, Git commit/tree objects."
+    ],
+    "common_mistakes": [
+      "Forgetting cycle detection when following symlinks during recursive walks."
+    ],
+    "faqs": [
+      {
+        "q": "Why do disk filesystems use B-trees instead of binary trees?",
+        "a": "B-trees have high branching factor matching disk blocks, slashing slow disk I/O seeks."
+      }
+    ],
+    "revision_summary": [
+      "Folders = internal nodes; files = leaves.",
+      "B-trees optimize on-disk indexing."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

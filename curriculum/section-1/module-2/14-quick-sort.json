@@ -1,0 +1,126 @@
+{
+  "doc_id": "sec1-mod2-t14-quick-sort",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 14,
+  "slug": "quick-sort",
+  "title": "Quick sort",
+  "syllabus_exact": "Quick sort.",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 18,
+  "learning_objectives": [
+    "Trace Lomuto partitioning.",
+    "Explain pivot selection and O(n²) worst-case avoidance."
+  ],
+  "tags": [
+    "sorting",
+    "quick-sort",
+    "divide-and-conquer",
+    "partition",
+    "in-place"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t16-recursion-fundamentals"
+  ],
+  "visualizer_id": "sort",
+  "content": {
+    "introduction": "Quick sort is the practical speed champion for in-memory arrays thanks to low overhead, in-place partitioning, and terrific cache locality.",
+    "definition": "Quick sort picks a pivot element, partitions the array so elements ≤ pivot lie to its left and > pivot lie to its right, then recursively sorts both partitions.",
+    "detailed_explanation": "With balanced pivots, partitioning splits the array roughly in half each time: `T(n) = 2T(n/2) + O(n) = O(n log n)`. If the pivot is consistently the smallest or largest element (e.g., sorted input with last-element pivot), partitions degrade to size `n-1` and `0`, giving `O(n²)` time and `O(n)` stack depth. Choosing a random pivot or median-of-three prevents adversarial worst cases in practice.",
+    "intuitive_explanation": "Pick one student as the height benchmark: shorter students stand on the left, taller on the right—now that benchmark student is in their exact final spot!",
+    "working_principle": "Partition around pivot → pivot lands at final index `p` → recursively sort `[low..p-1]` and `[p+1..high]`.",
+    "terminology": [
+      {
+        "term": "Pivot",
+        "meaning": "Element around which the array is partitioned."
+      },
+      {
+        "term": "Lomuto Partition",
+        "meaning": "Single-direction partitioning scheme picking the last element as pivot."
+      }
+    ],
+    "pseudocode": "ALGORITHM QuickSort(A, low, high)\n  if low < high then\n    p <- Partition(A, low, high)\n    QuickSort(A, low, p - 1)\n    QuickSort(A, p + 1, high)",
+    "examples": [
+      {
+        "title": "Partition [10, 7, 8, 9, 1, 5] with pivot=5",
+        "description": "1 swaps to front, pivot 5 lands at index 1 → [1, 5, 8, 9, 10, 7]."
+      }
+    ],
+    "dry_run": [
+      "pivot=5, i=-1.",
+      "j=0..3: all > 5.",
+      "j=4: 1<=5 → i=0, swap(10,1) → [1,7,8,9,10,5].",
+      "Final swap(A[1], A[5]) → [1,5,8,9,10,7], return p=1."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint partition(int a[], int low, int high) {\n    int pivot = a[high], i = low - 1;\n    for (int j = low; j < high; j++) {\n        if (a[j] <= pivot) { i++; int t = a[i]; a[i] = a[j]; a[j] = t; }\n    }\n    int t = a[i + 1]; a[i + 1] = a[high]; a[high] = t;\n    return i + 1;\n}\nvoid quick_sort(int a[], int low, int high) {\n    if (low < high) { int p = partition(a, low, high); quick_sort(a, low, p - 1); quick_sort(a, p + 1, high); }\n}\nint main(void) { int a[]={10,7,8,9,1,5}; quick_sort(a,0,5); for(int i=0;i<6;i++) printf(\"%d \",a[i]); return 0; }",
+      "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nint partition(std::vector<int>& a, int low, int high) {\n    int pivot = a[high], i = low - 1;\n    for (int j = low; j < high; ++j) if (a[j] <= pivot) std::swap(a[++i], a[j]);\n    std::swap(a[i + 1], a[high]); return i + 1;\n}\nvoid quickSort(std::vector<int>& a, int low, int high) {\n    if (low < high) { int p = partition(a, low, high); quickSort(a, low, p - 1); quickSort(a, p + 1, high); }\n}\nint main() { std::vector<int> a={10,7,8,9,1,5}; quickSort(a,0,5); for(int x:a) std::cout<<x<<\" \"; }",
+      "java": "import java.util.*;\npublic class QuickSort {\n    static int partition(int[] a, int low, int high) {\n        int pivot = a[high], i = low - 1;\n        for (int j = low; j < high; j++) {\n            if (a[j] <= pivot) { i++; int t = a[i]; a[i] = a[j]; a[j] = t; }\n        }\n        int t = a[i + 1]; a[i + 1] = a[high]; a[high] = t; return i + 1;\n    }\n    static void quickSort(int[] a, int low, int high) {\n        if (low < high) { int p = partition(a, low, high); quickSort(a, low, p - 1); quickSort(a, p + 1, high); }\n    }\n    public static void main(String[] args) { int[] a={10,7,8,9,1,5}; quickSort(a,0,5); System.out.println(Arrays.toString(a)); }\n}",
+      "python": "def partition(a, low, high):\n    pivot = a[high]\n    i = low - 1\n    for j in range(low, high):\n        if a[j] <= pivot:\n            i += 1\n            a[i], a[j] = a[j], a[i]\n    a[i + 1], a[high] = a[high], a[i + 1]\n    return i + 1\n\ndef quick_sort(arr):\n    a = list(arr)\n    def _qs(low, high):\n        if low < high:\n            p = partition(a, low, high)\n            _qs(low, p - 1)\n            _qs(p + 1, high)\n    _qs(0, len(a) - 1)\n    return a\n\nif __name__ == \"__main__\":\n    print(quick_sort([10, 7, 8, 9, 1, 5]))"
+    },
+    "complexity": {
+      "time_best": "O(n log n)",
+      "time_average": "O(n log n)",
+      "time_worst": "O(n²)",
+      "space": "O(log n) avg / O(n) worst stack",
+      "explanation": "Balanced pivots yield log₂(n) depth × O(n) partition. Unbalanced pivots yield depth n."
+    },
+    "advantages": [
+      "Fastest average-case in-memory comparison sort.",
+      "In-place array partitioning."
+    ],
+    "disadvantages": [
+      "Unstable.",
+      "O(n²) worst case without randomized/median-of-three pivot."
+    ],
+    "applications": [
+      "C++ `std::sort` (Introsort), Java primitive sorting (dual-pivot Quick Sort)."
+    ],
+    "common_mistakes": [
+      "Recursing on `(low, p)` instead of `(low, p - 1)`, causing infinite recursion."
+    ],
+    "faqs": [
+      {
+        "q": "How does Introsort fix Quick Sort's worst case?",
+        "a": "It monitors recursion depth and falls back to Heap Sort if depth exceeds 2·log₂(n)."
+      }
+    ],
+    "revision_summary": [
+      "Unstable, In-Place, Divide & Conquer.",
+      "Best/Avg O(n log n), Worst O(n²), Stack O(log n) avg."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "doc_id": "sec2-mod6-t11-graph-applications-in-networking",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 11,
+  "slug": "graph-applications-in-networking",
+  "title": "Graph applications in networking",
+  "syllabus_exact": "Graph applications in networking.",
+  "topic_type": "application",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Model routers, links, latency, and packet routing as graphs."
+  ],
+  "tags": [
+    "graph",
+    "networking",
+    "applications"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t08-breadth-first-search-bfs"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "The internet itself is a planetary-scale weighted graph.",
+    "definition": "In computer networking, routers/devices act as vertices and wired/wireless links act as weighted edges (latency, bandwidth, or cost).",
+    "detailed_explanation": "Routing protocols like OSPF run shortest-path algorithms (Dijkstra) over topology graphs; spanning tree protocols (STP) eliminate cyclic broadcast loops.",
+    "intuitive_explanation": "Finding the fastest relay of routers for your packet to hop from your laptop to a server.",
+    "working_principle": "Maintain link-state graph → compute minimum-cost spanning or shortest-path tree.",
+    "terminology": [
+      {
+        "term": "Broadcast Loop",
+        "meaning": "Cycle causing packets to circulate infinitely without Spanning Tree Protocol."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "OSPF Routing",
+        "description": "Routers exchange link weights and run Dijkstra to build forwarding tables."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(V+E) hop-count BFS",
+      "time_average": "O((V+E)log V) Dijkstra",
+      "time_worst": "O((V+E)log V)",
+      "space": "O(V+E)",
+      "explanation": "Routing updates recompute paths over link-state graphs."
+    },
+    "advantages": [
+      "Automatic rerouting around failed links."
+    ],
+    "disadvantages": [
+      "Frequent link flaps trigger repeated recomputation."
+    ],
+    "applications": [
+      "Internet routing, CDN peering, LAN spanning tree."
+    ],
+    "common_mistakes": [
+      "Confusing hop count (unweighted BFS) with latency cost (weighted Dijkstra)."
+    ],
+    "faqs": [
+      {
+        "q": "Why do Ethernet switches run STP?",
+        "a": "To turn a redundant cyclic topology into a loop-free tree!"
+      }
+    ],
+    "revision_summary": [
+      "Routers=V, links=E.",
+      "OSPF uses shortest-path; STP eliminates cycles."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

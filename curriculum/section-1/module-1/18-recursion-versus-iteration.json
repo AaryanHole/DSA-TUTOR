@@ -1,0 +1,123 @@
+{
+  "doc_id": "sec1-mod1-t18-recursion-versus-iteration",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 18,
+  "slug": "recursion-versus-iteration",
+  "title": "Recursion versus iteration",
+  "syllabus_exact": "Recursion versus iteration.",
+  "topic_type": "comparison",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Compare recursion and iteration on time, space, readability, and safety.",
+    "Know when to convert a recursive solution into an iterative loop."
+  ],
+  "tags": [
+    "recursion",
+    "iteration",
+    "comparison"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t17-recursive-functions-and-their-working"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Any problem solvable recursively can also be solved iteratively with an explicit loop (and stack if needed). Knowing which to pick is a core engineering judgment.",
+    "definition": "Recursion repeats computation via self-calling functions and the implicit call stack; iteration repeats computation via explicit loop constructs (`for`, `while`) updating state variables in place.",
+    "detailed_explanation": "Iteration generally wins on raw speed and memory efficiency because it reuses a single stack frame (O(1) space for simple loops) and avoids function-call overhead. Recursion shines when the problem itself is inherently hierarchical or branching—tree traversals, backtracking, and divide-and-conquer—where an iterative version would have to manually manage an explicit stack and often looks more cluttered.",
+    "intuitive_explanation": "Iteration is counting stairs step by step with a tally counter. Recursion is asking the person one stair down how many stairs remain, then adding one when they answer.",
+    "working_principle": "Recursion uses the system call stack (implicit LIFO); iteration updates loop counters and accumulators in a single frame.",
+    "terminology": [
+      {
+        "term": "Implicit Stack",
+        "meaning": "Runtime call stack automatically managed by the language for function calls."
+      },
+      {
+        "term": "Explicit Stack",
+        "meaning": "A programmer-created stack data structure used to simulate recursion iteratively."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Linear Factorial",
+        "description": "Iterative uses O(1) space and zero call overhead; recursive uses O(n) stack space."
+      },
+      {
+        "title": "Binary Tree Traversal",
+        "description": "Recursive inorder traversal is 4 lines; iterative requires managing a manual stack."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nlong long fact_iter(int n) {\n    long long res = 1;\n    for (int i = 2; i <= n; i++) res *= i;\n    return res;\n}\nint main(void) { printf(\"%lld\\n\", fact_iter(5)); return 0; }",
+      "cpp": "#include <iostream>\nlong long factIter(int n) {\n    long long res = 1;\n    for (int i = 2; i <= n; ++i) res *= i;\n    return res;\n}\nint main() { std::cout << factIter(5) << \"\\n\"; }",
+      "java": "public class FactIter {\n    public static long factIter(int n) {\n        long res = 1;\n        for (int i = 2; i <= n; i++) res *= i;\n        return res;\n    }\n    public static void main(String[] args) { System.out.println(factIter(5)); }\n}",
+      "python": "def fact_iter(n: int) -> int:\n    res = 1\n    for i in range(2, n + 1):\n        res *= i\n    return res\n\nif __name__ == \"__main__\":\n    print(fact_iter(5))"
+    },
+    "complexity": {
+      "time_best": "O(1) for n ≤ 1",
+      "time_average": "O(n) for both factorial versions",
+      "time_worst": "O(n)",
+      "space": "Iteration: O(1); Recursion: O(n) stack",
+      "explanation": "Both have identical asymptotic time for factorial, but iteration eliminates stack memory growth."
+    },
+    "advantages": [
+      "Iteration: O(1) space for linear tasks, no stack overflow risk, lower overhead.",
+      "Recursion: cleaner expression for trees, divide-and-conquer, and backtracking."
+    ],
+    "disadvantages": [
+      "Iteration: verbose for branching/backtracking problems.",
+      "Recursion: extra stack space and risk of stack overflow on deep inputs."
+    ],
+    "applications": [
+      "Use iteration for simple counting/array scans; use recursion for trees, graphs, and parsing."
+    ],
+    "common_mistakes": [
+      "Using naive recursion in production for huge linear chains (e.g., traversing a 1-million-node linked list)."
+    ],
+    "faqs": [
+      {
+        "q": "Is recursion always slower than iteration?",
+        "a": "Usually slightly slower due to call overhead unless the compiler applies tail-call optimization."
+      }
+    ],
+    "revision_summary": [
+      "Iteration = loops, O(1) extra space, fast, no stack overflow.",
+      "Recursion = self-calls, call stack overhead, clearest on hierarchical problems."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

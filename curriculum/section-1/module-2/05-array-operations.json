@@ -1,0 +1,125 @@
+{
+  "doc_id": "sec1-mod2-t05-array-operations",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 5,
+  "slug": "array-operations",
+  "title": "Array operations",
+  "syllabus_exact": "Array operations.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Implement traversal, insertion, deletion, search, and update on a 1D array.",
+    "Explain shifting costs."
+  ],
+  "tags": [
+    "arrays",
+    "operations",
+    "insert",
+    "delete",
+    "traverse"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t02-one-dimensional-arrays"
+  ],
+  "visualizer_id": "array-memory",
+  "content": {
+    "introduction": "Every higher-level data structure builds on a small vocabulary of array operations: traverse, insert, delete, search, and update.",
+    "definition": "Array operations are the primitive procedures that inspect or modify elements while preserving contiguous order and valid index bounds.",
+    "detailed_explanation": "Update (`A[i] = val`) is O(1). Insertion at index `pos` shifts elements `pos..n-1` one slot right (from right to left to avoid overwriting!), then writes `val` and increments `n`. Deletion at index `pos` shifts elements `pos+1..n-1` one slot left and decrements `n`. Inserting/deleting at the very end is O(1); at the beginning or middle is O(n).",
+    "intuitive_explanation": "Adding a person into the middle of a queue of chairs means everyone behind them scoots one chair to the right.",
+    "working_principle": "Right-shift backwards for insertion; left-shift forwards for deletion.",
+    "terminology": [
+      {
+        "term": "Right Shift",
+        "meaning": "Moving elements toward higher indices to open a gap for insertion."
+      },
+      {
+        "term": "Left Shift",
+        "meaning": "Moving elements toward lower indices to close a gap after deletion."
+      }
+    ],
+    "pseudocode": "ALGORITHM InsertAt(A, n, cap, pos, val)\n  if n == cap then return OVERFLOW\n  for i <- n down to pos + 1 do\n    A[i] <- A[i - 1]\n  A[pos] <- val\n  n <- n + 1",
+    "examples": [
+      {
+        "title": "Insert 99 at index 1 in [10, 20, 30]",
+        "description": "Shift 30→idx3, 20→idx2, place 99 at idx1 → [10, 99, 20, 30]."
+      }
+    ],
+    "dry_run": [
+      "Start: [10, 20, 30], n=3, pos=1, val=99.",
+      "i=3: A[3]=A[2]=30.",
+      "i=2: A[2]=A[1]=20.",
+      "A[1]=99, n=4 → [10, 99, 20, 30]."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint insert_at(int a[], int *n, int cap, int pos, int val) {\n    if (*n >= cap || pos < 0 || pos > *n) return -1;\n    for (int i = *n; i > pos; i--) a[i] = a[i - 1];\n    a[pos] = val; (*n)++; return 0;\n}\nint main(void) {\n    int a[10] = {10, 20, 30}, n = 3;\n    insert_at(a, &n, 10, 1, 99);\n    for (int i = 0; i < n; i++) printf(\"%d \", a[i]);\n    return 0;\n}",
+      "cpp": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> a = {10, 20, 30};\n    a.insert(a.begin() + 1, 99);\n    for (int x : a) std::cout << x << \" \";\n}",
+      "java": "import java.util.*;\npublic class ArrayOps {\n    public static void main(String[] args) {\n        List<Integer> a = new ArrayList<>(Arrays.asList(10, 20, 30));\n        a.add(1, 99);\n        System.out.println(a);\n    }\n}",
+      "python": "def insert_at(arr, pos, val):\n    if pos < 0 or pos > len(arr):\n        raise IndexError(\"pos out of range\")\n    arr.append(0)\n    for i in range(len(arr) - 1, pos, -1):\n        arr[i] = arr[i - 1]\n    arr[pos] = val\n    return arr\n\nif __name__ == \"__main__\":\n    print(insert_at([10, 20, 30], 1, 99))"
+    },
+    "complexity": {
+      "time_best": "O(1) insert/delete at end",
+      "time_average": "O(n) middle shift",
+      "time_worst": "O(n) at index 0",
+      "space": "O(1) auxiliary",
+      "explanation": "Shifting roughly half the array on average yields O(n) time with no extra array needed."
+    },
+    "advantages": [
+      "Fast tail append and O(1) index update."
+    ],
+    "disadvantages": [
+      "Expensive shifting for frequent middle edits."
+    ],
+    "applications": [
+      "In-memory lists, buffers, sliding windows."
+    ],
+    "common_mistakes": [
+      "Shifting left-to-right during insertion, which overwrites data with duplicates."
+    ],
+    "faqs": [
+      {
+        "q": "How do you delete from an unsorted array in O(1)?",
+        "a": "Swap the target element with the last element and decrement size—only works when order doesn't matter."
+      }
+    ],
+    "revision_summary": [
+      "Insert: shift right from the back.",
+      "Delete: shift left from pos.",
+      "End ops are O(1); middle/front ops are O(n)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

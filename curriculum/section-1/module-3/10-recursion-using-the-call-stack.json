@@ -1,0 +1,107 @@
+{
+  "doc_id": "sec1-mod3-t10-recursion-using-the-call-stack",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 10,
+  "slug": "recursion-using-the-call-stack",
+  "title": "Recursion using the call stack",
+  "syllabus_exact": "Recursion using the call stack.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Connect stack LIFO mechanics directly to runtime function calls and recursion."
+  ],
+  "tags": [
+    "stack",
+    "recursion",
+    "call-stack"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t17-recursive-functions-and-their-working",
+    "sec1-mod3-t01-introduction-to-stacks"
+  ],
+  "visualizer_id": "stack",
+  "content": {
+    "introduction": "Every time a function calls another function—or calls itself—your CPU relies on a hidden hardware-supported stack: the call stack.",
+    "definition": "The call stack is a LIFO runtime memory region that stores one activation record (parameters, local variables, return address) per active function call.",
+    "detailed_explanation": "Because the most recently invoked function must always finish and return before its caller can resume, LIFO is the exact natural model. Calling pushes a frame; returning pops a frame. This explains why any recursive algorithm can be converted to an iterative one by explicitly managing your own stack.",
+    "intuitive_explanation": "Putting down Book A at page 42 to look up a footnote in Book B, returning to Book A exactly at page 42 when Book B is done.",
+    "working_principle": "Push frame on entry → pause caller → pop frame on return → jump back to saved return address.",
+    "terminology": [
+      {
+        "term": "Return Address",
+        "meaning": "Instruction pointer where execution resumes after the callee finishes."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "main() → fact(3) → fact(2) → fact(1)",
+        "description": "Stack grows to 4 frames deep, then unwinds back to main()."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) push/pop frame",
+      "time_average": "O(d) space for depth d",
+      "time_worst": "O(d)",
+      "space": "O(d)",
+      "explanation": "Peak stack memory equals maximum call nesting depth."
+    },
+    "advantages": [
+      "Automatic local state isolation for every nested call."
+    ],
+    "disadvantages": [
+      "Fixed OS stack size (often 1–8 MB) causes crashes on runaway recursion."
+    ],
+    "applications": [
+      "Every modern programming language runtime and debugger stack trace."
+    ],
+    "common_mistakes": [
+      "Expecting local variables from one recursive call to overwrite another call's locals."
+    ],
+    "faqs": [
+      {
+        "q": "What is a stack trace?",
+        "a": "A snapshot listing every active frame on the call stack from the crash point back to main()."
+      }
+    ],
+    "revision_summary": [
+      "Call stack is literally a LIFO stack of activation records.",
+      "Debuggers read the call stack to produce tracebacks."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

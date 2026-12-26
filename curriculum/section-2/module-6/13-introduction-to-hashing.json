@@ -1,0 +1,110 @@
+{
+  "doc_id": "sec2-mod6-t13-introduction-to-hashing",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 13,
+  "slug": "introduction-to-hashing",
+  "title": "Introduction to hashing",
+  "syllabus_exact": "Introduction to hashing.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Explain how hashing achieves O(1) average-case lookup."
+  ],
+  "tags": [
+    "hashing",
+    "hash-table",
+    "o1"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t01-introduction-to-arrays"
+  ],
+  "visualizer_id": "hash-collision",
+  "content": {
+    "introduction": "Binary search takes O(log n). Hashing breaks the speed barrier with **O(1)** average lookup, insert, and delete!",
+    "definition": "Hashing maps an arbitrary key `k` to a fixed-range array index `h(k) ∈ [0, m - 1]` using a deterministic hash function, enabling near-constant-time direct access.",
+    "detailed_explanation": "Instead of searching through comparisons, hashing computes *directly* where a key belongs. Because the universe of possible keys is vastly larger than table size `m`, two distinct keys can map to the same slot (a **collision**), which must be resolved via Chaining or Open Addressing.",
+    "intuitive_explanation": "Instead of searching every coat in a checkroom, each coat gets a numbered hook computed straight from its owner's name.",
+    "working_principle": "Compute `index = hash(key) % table_size` → jump straight to `table[index]`.",
+    "terminology": [
+      {
+        "term": "Bucket / Slot",
+        "meaning": "An index position in the hash table array."
+      },
+      {
+        "term": "Load Factor (α)",
+        "meaning": "Ratio `n / m` (stored keys divided by table capacity)."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Direct Modulo",
+        "description": "key=25, table size m=10 → 25 % 10 = index 5."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1)",
+      "time_worst": "O(n) all keys collide",
+      "space": "O(m)",
+      "explanation": "Keeping load factor α bounded ensures O(1) average operations."
+    },
+    "advantages": [
+      "Fastest average insert, delete, and exact-key lookup."
+    ],
+    "disadvantages": [
+      "Unordered—poor fit for range queries or sorted iteration."
+    ],
+    "applications": [
+      "Dictionaries/maps, database indexes, caches, deduplication, compilers."
+    ],
+    "common_mistakes": [
+      "Assuming hashing is ALWAYS O(1) even in the worst case without resizing."
+    ],
+    "faqs": [
+      {
+        "q": "What is Python's `dict`?",
+        "a": "A highly optimized open-addressing hash table!"
+      }
+    ],
+    "revision_summary": [
+      "Hashing maps keys directly to indices.",
+      "O(1) average; O(n) worst if collisions pile up."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

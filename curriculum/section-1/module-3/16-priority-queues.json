@@ -1,0 +1,113 @@
+{
+  "doc_id": "sec1-mod3-t16-priority-queues",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 16,
+  "slug": "priority-queues",
+  "title": "Priority queues",
+  "syllabus_exact": "Priority queues.",
+  "topic_type": "data_structure",
+  "difficulty": "intermediate",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Contrast priority queue ordering with FIFO queues.",
+    "Explain why binary heaps are the preferred backing structure."
+  ],
+  "tags": [
+    "priority-queue",
+    "heap",
+    "scheduling"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t11-introduction-to-queues"
+  ],
+  "visualizer_id": "heap",
+  "content": {
+    "introduction": "In an emergency room, a heart-attack patient is seen before someone with a mild sprain—even if the sprain arrived earlier. That is a priority queue.",
+    "definition": "A priority queue is an ADT in which every element has an associated priority; dequeue always removes the element with the highest (or lowest) priority rather than the oldest arrival.",
+    "detailed_explanation": "Naive sorted-array priority queues take O(n) insert and O(1) extract; unsorted arrays take O(1) insert and O(n) extract. A **binary heap** strikes the optimal balance: **O(log n)** insert and **O(log n)** extract-min/max, plus **O(1)** peek!",
+    "intuitive_explanation": "VIP/triage line: urgent tasks jump right to the front.",
+    "working_principle": "Backed by a min-heap (smallest key served first) or max-heap (largest key served first).",
+    "terminology": [
+      {
+        "term": "Priority Key",
+        "meaning": "Comparable value determining service order."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Hospital Triage",
+        "description": "Insert (Sprain, 3), (Cardiac, 1), (Fever, 2) → serves Cardiac (1) first."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n// Minimal min-heap priority queue\nvoid push(int h[], int *n, int x){ int i=(*n)++; h[i]=x; while(i>0 && h[(i-1)/2]>h[i]){int t=h[i];h[i]=h[(i-1)/2];h[(i-1)/2]=t;i=(i-1)/2;} }\nint pop(int h[], int *n){ int v=h[0]; h[0]=h[--(*n)]; int i=0; while(1){int l=2*i+1,r=2*i+2,s=i; if(l<*n&&h[l]<h[s])s=l; if(r<*n&&h[r]<h[s])s=r; if(s==i)break; int t=h[i];h[i]=h[s];h[s]=t;i=s;} return v; }\nint main(void){ int h[10],n=0; push(h,&n,30); push(h,&n,10); push(h,&n,20); printf(\"%d\\n\",pop(h,&n)); return 0; }",
+      "cpp": "#include <iostream>\n#include <queue>\nint main(){ std::priority_queue<int, std::vector<int>, std::greater<int>> pq; pq.push(30); pq.push(10); pq.push(20); std::cout<<pq.top()<<\"\\n\"; }",
+      "java": "import java.util.*;\npublic class PQDemo { public static void main(String[] args){ PriorityQueue<Integer> pq = new PriorityQueue<>(); pq.add(30); pq.add(10); pq.add(20); System.out.println(pq.poll()); } }",
+      "python": "import heapq\npq = []\nfor x in (30, 10, 20): heapq.heappush(pq, x)\nprint(heapq.heappop(pq))"
+    },
+    "complexity": {
+      "time_best": "O(1) peek",
+      "time_average": "O(log n) insert/extract",
+      "time_worst": "O(log n) insert/extract",
+      "space": "O(n)",
+      "explanation": "Heap height is ⌊log₂(n)⌋, bounding both sift-up and sift-down."
+    },
+    "advantages": [
+      "Fast O(log n) dynamic priority updates and O(1) peek."
+    ],
+    "disadvantages": [
+      "Not suitable for arbitrary middle searches (O(n))."
+    ],
+    "applications": [
+      "Dijkstra's shortest path, CPU schedulers, Huffman coding, A* search."
+    ],
+    "common_mistakes": [
+      "Remembering C++ `priority_queue` is max-heap by default, while Java `PriorityQueue` and Python `heapq` are min-heaps!"
+    ],
+    "faqs": [
+      {
+        "q": "How are equal priorities broken?",
+        "a": "Usually with a secondary tie-breaker counter (arrival sequence number) to preserve FIFO stability."
+      }
+    ],
+    "revision_summary": [
+      "Best backed by a binary heap.",
+      "Insert/Extract: O(log n), Peek: O(1)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

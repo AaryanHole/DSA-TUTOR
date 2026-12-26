@@ -1,0 +1,108 @@
+{
+  "doc_id": "sec1-mod2-t17-time-and-space-complexity-of-every-searching-and-sorting-algorithm",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 17,
+  "slug": "time-and-space-complexity-of-every-searching-and-sorting-algorithm",
+  "title": "Time and space complexity of every searching and sorting algorithm",
+  "syllabus_exact": "Time and space complexity of every searching and sorting algorithm.",
+  "topic_type": "comparison",
+  "difficulty": "intermediate",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Recall and justify best, average, worst time and space bounds for every searching and sorting algorithm in Module 2."
+  ],
+  "tags": [
+    "complexity",
+    "searching",
+    "sorting",
+    "summary"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t15-comparison-of-searching-techniques",
+    "sec1-mod2-t16-comparison-of-sorting-techniques"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "This capstone reference connects every searching and sorting algorithm in Module 2 directly to the mathematical reasons behind its bounds.",
+    "definition": "A unified complexity reference summarizing Best, Average, Worst time complexities and auxiliary space for Linear Search, Binary Search, Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, and Quick Sort.",
+    "detailed_explanation": "Searching: Linear Search is O(1) best, O(n) avg/worst, O(1) space. Binary Search is O(1) best, O(log n) avg/worst, O(1) iterative space (O(log n) recursive). Sorting: Bubble (optimized) O(n)/O(n²)/O(n²), O(1) space. Selection O(n²)/O(n²)/O(n²), O(1) space. Insertion O(n)/O(n²)/O(n²), O(1) space. Merge O(n log n) always, O(n) space. Quick O(n log n)/O(n log n)/O(n²), O(log n) avg stack (O(n) worst).",
+    "intuitive_explanation": "Single scan = O(n). Halving = O(log n). Compare every pair = O(n²). Divide and merge/partition = O(n log n).",
+    "working_principle": "Pair each algorithm's loop/recurrence structure with its asymptotic bound.",
+    "terminology": [
+      {
+        "term": "Recurrence T(n) = 2T(n/2) + n",
+        "meaning": "Solves to Θ(n log n) by the Master Theorem."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Master Theorem Check",
+        "description": "Merge Sort has a=2, b=2, f(n)=n → n^(log₂2) = n matches f(n) → Θ(n log n)."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) to O(n²)",
+      "time_average": "O(log n) search / O(n log n) optimal sort",
+      "time_worst": "O(n) search / O(n log n) Merge Sort",
+      "space": "O(1) to O(n)",
+      "explanation": "Every bound follows directly from loop counts, halving depth, or Master Theorem recurrences."
+    },
+    "advantages": [
+      "Single cheat sheet for exams, interviews, and architecture decisions."
+    ],
+    "disadvantages": [
+      "Always check whether a problem assumes naive vs optimized variants (e.g., Bubble Sort flag)."
+    ],
+    "applications": [
+      "Algorithm selection, performance reviews, technical interviews."
+    ],
+    "common_mistakes": [
+      "Forgetting Quick Sort's O(n) worst-case recursion stack."
+    ],
+    "faqs": [
+      {
+        "q": "Can any comparison sort beat O(n log n) in the worst case?",
+        "a": "No—decision-tree analysis proves an Ω(n log n) lower bound for comparison-based sorting."
+      }
+    ],
+    "revision_summary": [
+      "Visit the Complexity Hub for sortable interactive tables.",
+      "Always explain WHY a bound holds, not just memorize the symbol."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

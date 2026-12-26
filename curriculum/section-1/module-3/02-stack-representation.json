@@ -1,0 +1,114 @@
+{
+  "doc_id": "sec1-mod3-t02-stack-representation",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 2,
+  "slug": "stack-representation",
+  "title": "Stack representation",
+  "syllabus_exact": "Stack representation.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Compare array-based and linked-list-based stack representations."
+  ],
+  "tags": [
+    "stack",
+    "array",
+    "linked-list"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t01-introduction-to-stacks"
+  ],
+  "visualizer_id": "stack",
+  "content": {
+    "introduction": "Because Stack is an ADT, you can implement it cleanly with either a contiguous array or a singly linked list.",
+    "definition": "Stack representation refers to the backing memory layout used to store elements: either a fixed/dynamic array with an integer `top` index (initialized to -1), or a singly linked list where `head` acts as the top.",
+    "detailed_explanation": "Array representation offers superior cache locality and zero pointer overhead, though fixed arrays can overflow unless dynamically resized. Linked-list representation grows dynamically until heap memory runs out, pushing and popping at the head in O(1) time without shifting, at the cost of one pointer per node.",
+    "intuitive_explanation": "A fixed metal plate dispenser (array stack) versus stacking magnets one by one onto a chain (linked stack).",
+    "working_principle": "Array: `top = -1` empty; push does `A[++top] = x`. Linked list: `head = NULL` empty; push prepends a new node at `head`.",
+    "terminology": [
+      {
+        "term": "top = -1",
+        "meaning": "Sentinel index indicating an empty 0-based array stack."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Array Stack of Capacity 5",
+        "description": "After pushing 10 and 20: top = 1, A = [10, 20, _, _, _]."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#define MAX 5\ntypedef struct { int data[MAX]; int top; } Stack;\nvoid push(Stack *s, int x) { if (s->top < MAX - 1) s->data[++s->top] = x; }\nint pop(Stack *s) { return (s->top >= 0) ? s->data[s->top--] : -1; }\nint main(void) { Stack s = {.top = -1}; push(&s, 10); push(&s, 20); printf(\"%d\\n\", pop(&s)); return 0; }",
+      "cpp": "#include <iostream>\n#include <stack>\nint main() { std::stack<int> s; s.push(10); s.push(20); std::cout << s.top() << \"\\n\"; s.pop(); }",
+      "java": "import java.util.*;\npublic class StackRepr { public static void main(String[] args) { Deque<Integer> s = new ArrayDeque<>(); s.push(10); s.push(20); System.out.println(s.pop()); } }",
+      "python": "class Stack:\n    def __init__(self):\n        self._data = []\n    def push(self, x): self._data.append(x)\n    def pop(self): return self._data.pop()\n    def peek(self): return self._data[-1]\n\nif __name__ == \"__main__\":\n    s = Stack(); s.push(10); s.push(20); print(s.pop())"
+    },
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1)",
+      "time_worst": "O(1) (amortized O(1) for dynamic array)",
+      "space": "O(n)",
+      "explanation": "Both representations touch only the top end."
+    },
+    "advantages": [
+      "Array: compact, fast.",
+      "Linked list: no fixed capacity limit."
+    ],
+    "disadvantages": [
+      "Fixed array can overflow.",
+      "Linked list adds pointer overhead per node."
+    ],
+    "applications": [
+      "Java recommends `ArrayDeque` over legacy synchronized `Stack` for speed."
+    ],
+    "common_mistakes": [
+      "Initializing `top = 0` when intending `top = -1` as empty sentinel."
+    ],
+    "faqs": [
+      {
+        "q": "Which end of a singly linked list should be the stack top?",
+        "a": "Always the head, because both insert and delete at head are O(1) without needing a tail traversal."
+      }
+    ],
+    "revision_summary": [
+      "Array stack uses `top` index (start -1).",
+      "Linked stack uses `head` pointer."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "doc_id": "sec1-mod1-t10-space-complexity",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 10,
+  "slug": "space-complexity",
+  "title": "Space complexity",
+  "syllabus_exact": "Space complexity.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Distinguish total space complexity from auxiliary space.",
+    "Account for recursion call-stack frames when computing space."
+  ],
+  "tags": [
+    "space-complexity",
+    "auxiliary-space",
+    "memory"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t08-algorithm-analysis"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Fast algorithms are useless if they exhaust available RAM. Space complexity tells us how memory usage grows with input size.",
+    "definition": "Space complexity measures the total memory an algorithm requires as a function of input size n, comprising both input space and auxiliary (extra working) space.",
+    "detailed_explanation": "Total Space = Input Space + Auxiliary Space. Because every algorithm must hold its input, engineers focus on auxiliary space—the extra arrays, hash tables, pointers, and call-stack frames allocated during execution. An in-place algorithm like Insertion Sort uses O(1) auxiliary space. Merge Sort allocates temporary subarrays during merging, using O(n) auxiliary space. Recursive algorithms consume O(d) call-stack space, where d is the maximum recursion depth.",
+    "intuitive_explanation": "Think of sorting a deck of cards. Rearranging cards right on the table uses O(1) extra space (in-place). Buying a second table to lay out sorted piles uses O(n) auxiliary space.",
+    "working_principle": "Add the memory of scalar variables (O(1)), dynamic buffers allocated relative to n, and peak simultaneous stack frames during recursion.",
+    "terminology": [
+      {
+        "term": "Auxiliary Space",
+        "meaning": "Extra temporary memory required by the algorithm beyond the input itself."
+      },
+      {
+        "term": "In-Place Algorithm",
+        "meaning": "An algorithm using O(1) or O(log n) auxiliary space."
+      },
+      {
+        "term": "Call Stack Space",
+        "meaning": "Memory occupied by active function frames during recursive calls."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Iterative Reverse Array",
+        "description": "Swaps elements using left/right indices → O(1) auxiliary space."
+      },
+      {
+        "title": "Creating a Duplicate Array",
+        "description": "Copies all n elements into a new array → O(n) auxiliary space."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "N/A (memory metric)",
+      "time_average": "N/A (memory metric)",
+      "time_worst": "N/A (memory metric)",
+      "space": "O(1) constant to O(n²) matrix/DP table",
+      "explanation": "Space complexity tracks peak memory simultaneously alive—sequentially freed buffers do not always stack up."
+    },
+    "advantages": [
+      "Prevents out-of-memory crashes and stack overflow errors.",
+      "Highlights memory-saving in-place techniques for embedded systems."
+    ],
+    "disadvantages": [
+      "Minimizing space aggressively can sometimes slow down time complexity."
+    ],
+    "applications": [
+      "Mobile/embedded programming, big-data streaming, and recursion depth safety checks."
+    ],
+    "common_mistakes": [
+      "Forgetting the hidden O(n) or O(log n) call stack cost of recursive functions.",
+      "Confusing total space (includes input) with auxiliary space (extra memory only)."
+    ],
+    "faqs": [
+      {
+        "q": "If a function allocates and frees an array inside a loop, is space O(n) or O(n²)?",
+        "a": "Peak memory alive at any moment is O(n), assuming the previous allocation is freed before the next."
+      }
+    ],
+    "revision_summary": [
+      "Auxiliary space excludes the input itself and measures extra working memory.",
+      "Recursive algorithms always consume stack space proportional to max depth.",
+      "In-place algorithms keep extra memory minimal (O(1))."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

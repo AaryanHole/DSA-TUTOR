@@ -1,0 +1,112 @@
+{
+  "doc_id": "sec1-mod3-t01-introduction-to-stacks",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 1,
+  "slug": "introduction-to-stacks",
+  "title": "Introduction to stacks",
+  "syllabus_exact": "Introduction to stacks.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Explain the LIFO principle of a stack.",
+    "Recognize stack behavior in everyday software."
+  ],
+  "tags": [
+    "stack",
+    "lifo",
+    "linear"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t02-abstract-data-types-adt"
+  ],
+  "visualizer_id": "stack",
+  "content": {
+    "introduction": "A stack restricts access to just one end—the top—making it astonishingly effective for reversing order, tracking history, and powering function calls.",
+    "definition": "A stack is a linear Abstract Data Type operating under the Last-In, First-Out (LIFO) principle: the most recently inserted element is the first one removed.",
+    "detailed_explanation": "Unlike an array where you can read or modify any index freely, a stack intentionally permits interaction only at the `top`. Core operations are `push(x)` (insert at top), `pop()` (remove and return top), `peek()`/`top()` (read top without removing), `isEmpty()`, and `isFull()` (for fixed-capacity stacks). Every single core operation runs in O(1) time.",
+    "intuitive_explanation": "A stack of dinner plates in a cafeteria: you place clean plates on top and always take the top plate first.",
+    "working_principle": "Maintain a single pointer/index `top` tracking the newest element; all mutations move `top` by ±1.",
+    "terminology": [
+      {
+        "term": "LIFO",
+        "meaning": "Last-In, First-Out ordering."
+      },
+      {
+        "term": "Top",
+        "meaning": "The sole accessible end where push and pop happen."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Push 10, 20, 30 then Pop",
+        "description": "Pop returns 30 first, then 20, then 10—reversing insertion order."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1)",
+      "time_worst": "O(1) for push/pop/peek",
+      "space": "O(n)",
+      "explanation": "Only the top slot is accessed; no shifting or scanning is needed."
+    },
+    "advantages": [
+      "All core operations run in O(1).",
+      "Naturally reverses sequences and tracks nested context."
+    ],
+    "disadvantages": [
+      "No O(1) random access to middle elements."
+    ],
+    "applications": [
+      "Undo/Redo, browser back button, call stack, balanced parentheses checking, DFS."
+    ],
+    "common_mistakes": [
+      "Trying to access arbitrary elements directly instead of using stack operations."
+    ],
+    "faqs": [
+      {
+        "q": "Why restrict access to one end?",
+        "a": "The LIFO constraint guarantees correctness for nested scopes and backtracking while keeping operations O(1)."
+      }
+    ],
+    "revision_summary": [
+      "Stack = LIFO.",
+      "Push, Pop, Peek are all O(1)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

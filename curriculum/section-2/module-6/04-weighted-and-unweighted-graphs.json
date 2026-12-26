@@ -1,0 +1,106 @@
+{
+  "doc_id": "sec2-mod6-t04-weighted-and-unweighted-graphs",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 4,
+  "slug": "weighted-and-unweighted-graphs",
+  "title": "Weighted and unweighted graphs",
+  "syllabus_exact": "Weighted and unweighted graphs.",
+  "topic_type": "comparison",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Assign numeric costs/weights to edges and know when BFS vs Dijkstra applies."
+  ],
+  "tags": [
+    "graph",
+    "weighted",
+    "unweighted"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t02-vertices-and-edges"
+  ],
+  "visualizer_id": "graph-repr",
+  "content": {
+    "introduction": "Not every road has the same length, and not every network link has the same latency.",
+    "definition": "In an unweighted graph, all edges are equal (implicit cost 1). In a weighted graph, each edge `(u, v)` carries a numeric weight `w` representing distance, cost, time, or capacity.",
+    "detailed_explanation": "Shortest-path in unweighted graphs is solved cleanly by **BFS** in O(V + E). Shortest-path in non-negative weighted graphs requires **Dijkstra's algorithm**; negative weights require Bellman-Ford.",
+    "intuitive_explanation": "Metro map counting stops (unweighted) versus Google Maps counting exact driving minutes (weighted).",
+    "working_principle": "Store `(neighbor, weight)` pairs in adjacency lists or `matrix[u][v] = weight`.",
+    "terminology": [
+      {
+        "term": "Edge Weight",
+        "meaning": "Numeric cost/distance/bandwidth associated with traversing an edge."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Flight Routes",
+        "description": "Edges weighted by airfare ($) or flight duration (min)."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(V+E) unweighted BFS",
+      "time_average": "O((V+E) log V) Dijkstra",
+      "time_worst": "O(V·E) Bellman-Ford",
+      "space": "O(V + E)",
+      "explanation": "Weights add one scalar per edge."
+    },
+    "advantages": [
+      "Accurately models real-world distances, costs, and capacities."
+    ],
+    "disadvantages": [
+      "Weighted shortest paths cannot be solved by plain FIFO BFS."
+    ],
+    "applications": [
+      "GPS navigation, OSPF routing, minimum spanning trees (Kruskal/Prim)."
+    ],
+    "common_mistakes": [
+      "Using `0` as 'no edge' in a weighted adjacency matrix when `0` is a valid edge weight (use `INF` instead!)."
+    ],
+    "faqs": [
+      {
+        "q": "Can BFS find shortest paths on weighted graphs?",
+        "a": "No—BFS minimizes edge count, not total weight."
+      }
+    ],
+    "revision_summary": [
+      "Unweighted → BFS for shortest path.",
+      "Weighted (≥0) → Dijkstra."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

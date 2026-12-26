@@ -1,0 +1,108 @@
+{
+  "doc_id": "sec2-mod6-t10-bfs-versus-dfs",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 10,
+  "slug": "bfs-versus-dfs",
+  "title": "BFS versus DFS",
+  "syllabus_exact": "BFS versus DFS.",
+  "topic_type": "comparison",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Select BFS or DFS accurately based on shortest-path, memory, and structure goals."
+  ],
+  "tags": [
+    "graph",
+    "bfs",
+    "dfs",
+    "comparison"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t08-breadth-first-search-bfs",
+    "sec2-mod6-t09-depth-first-search-dfs"
+  ],
+  "visualizer_id": "graph-traversal",
+  "content": {
+    "introduction": "Both BFS and DFS run in O(V + E), yet their exploration shapes solve completely different problems.",
+    "definition": "Comparison of BFS (Queue, level-by-level, shortest unweighted path) versus DFS (Stack/Recursion, deep backtracking, topological sort & cycle detection).",
+    "detailed_explanation": "BFS finds shortest unweighted paths and nodes near the source, but wide graphs balloon queue memory. DFS excels at deep exploration, cycle detection, and topological ordering, though it ignores path length.",
+    "intuitive_explanation": "Ripples across water (BFS) versus diving straight into one cave tunnel (DFS).",
+    "working_principle": "Swapping a Queue for a Stack transforms BFS directly into DFS.",
+    "terminology": [
+      {
+        "term": "Frontier",
+        "meaning": "Set of discovered vertices waiting to be expanded."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Target near root vs deep leaf",
+        "description": "BFS wins for near targets; DFS wins for deep backtracking."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(V + E) both",
+      "time_average": "O(V + E) both",
+      "time_worst": "O(V + E) both",
+      "space": "O(V) both",
+      "explanation": "Identical asymptotic bounds; memory shape differs (width vs depth)."
+    },
+    "advantages": [
+      "Clear problem-to-algorithm mapping."
+    ],
+    "disadvantages": [
+      "Using the wrong one either breaks correctness (DFS for shortest path) or wastes memory."
+    ],
+    "applications": [
+      "Shortest path → BFS; Topological sort / cycles → DFS."
+    ],
+    "common_mistakes": [
+      "Assuming BFS is asymptotically faster than DFS—both are O(V + E)."
+    ],
+    "faqs": [
+      {
+        "q": "Which handles infinite graphs when searching for a shallow target?",
+        "a": "BFS (DFS could wander down one infinite branch forever)."
+      }
+    ],
+    "revision_summary": [
+      "BFS = Queue, shortest unweighted path.",
+      "DFS = Stack, cycles & topological sort."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

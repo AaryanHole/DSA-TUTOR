@@ -1,0 +1,106 @@
+{
+  "doc_id": "sec2-mod5-t05-binary-trees",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 5,
+  "slug": "binary-trees",
+  "title": "Binary trees",
+  "syllabus_exact": "Binary trees.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Define a binary tree and represent it with nodes or arrays."
+  ],
+  "tags": [
+    "tree",
+    "binary-tree"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t04-degree-level-depth-and-height"
+  ],
+  "visualizer_id": "tree-traversal",
+  "content": {
+    "introduction": "Restrict each node to at most two children—left and right—and you get the most widely used tree structure in computer science.",
+    "definition": "A binary tree is a rooted tree in which every node has at most two children, distinguished as `left` and `right`.",
+    "detailed_explanation": "Key mathematical properties: maximum nodes at level `k` (0-indexed) is `2^k`; maximum nodes in a binary tree of edge-height `h` is `2^(h+1) - 1`; minimum height for `n` nodes is `⌊log₂(n)⌋`. Binary trees are commonly stored using linked nodes (`data, left, right`) or, when complete, in a 1D array (`left = 2i+1, right = 2i+2, parent = (i-1)//2`).",
+    "intuitive_explanation": "A yes/no branching tree where every node has at most a left branch and a right branch.",
+    "working_principle": "Recursive definition: a binary tree is either empty or a root linked to a left and right binary subtree.",
+    "terminology": [
+      {
+        "term": "Left / Right Child",
+        "meaning": "Ordered child slots—swapping them creates a distinct binary tree."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Array Representation of Complete Tree",
+        "description": "Root at index 0; children at 1 and 2; children of 1 at 3 and 4."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) child access",
+      "time_average": "O(n) traversal",
+      "time_worst": "O(n)",
+      "space": "O(n)",
+      "explanation": "Two child pointers per node."
+    },
+    "advantages": [
+      "Simple recursive structure.",
+      "Foundation for BST, AVL, Heap, and Expression Trees."
+    ],
+    "disadvantages": [
+      "May waste space in array representation if sparse/skewed."
+    ],
+    "applications": [
+      "BSTs, heaps, Huffman trees, syntax/expression trees."
+    ],
+    "common_mistakes": [
+      "Confusing a general binary tree (no ordering rule) with a Binary Search Tree (left < root < right)."
+    ],
+    "faqs": [
+      {
+        "q": "How many distinct binary trees exist with n nodes?",
+        "a": "The n-th Catalan number: Cₙ = (1/(n+1))·C(2n, n)."
+      }
+    ],
+    "revision_summary": [
+      "At most 2 children per node (left, right).",
+      "Max nodes at depth k is 2^k."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

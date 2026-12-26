@@ -1,0 +1,107 @@
+{
+  "doc_id": "sec1-mod3-t14-queue-overflow-and-underflow",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 14,
+  "slug": "queue-overflow-and-underflow",
+  "title": "Queue overflow and underflow",
+  "syllabus_exact": "Queue overflow and underflow.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Distinguish genuine overflow from false overflow in linear array queues."
+  ],
+  "tags": [
+    "queue",
+    "overflow",
+    "underflow",
+    "false-overflow"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t13-front-and-rear"
+  ],
+  "visualizer_id": "queue",
+  "content": {
+    "introduction": "Queues suffer not only from real overflow and underflow, but also a sneaky flaw in naive arrays called *false overflow*.",
+    "definition": "Queue Overflow occurs when enqueuing into a full queue; Queue Underflow occurs when dequeuing/peeking from an empty queue.",
+    "detailed_explanation": "In a non-circular array queue, if `cap = 5`, you enqueue 5 items (`rear = 4`), then dequeue 3 items (`front = 3`). Slots 0, 1, 2 are completely empty—yet `rear == cap - 1` blocks new insertions! That wasted space is **false overflow**, which motivates Circular Queues.",
+    "intuitive_explanation": "People in the front of a hallway walked out, leaving empty space behind, but the back wall stops anyone new from joining until everyone shifts forward.",
+    "working_principle": "Check `size == capacity` (overflow) and `size == 0` (underflow) in circular queues.",
+    "terminology": [
+      {
+        "term": "False Overflow",
+        "meaning": "Reporting full because `rear` hit the array end even though dequeued front slots are free."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Linear Queue Drift",
+        "description": "cap=4, enqueue 4, dequeue 2 → 2 free slots unused yet naive enqueue fails."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) check",
+      "time_average": "O(1)",
+      "time_worst": "O(1)",
+      "space": "O(1)",
+      "explanation": "Constant-time guards prevent illegal ops."
+    },
+    "advantages": [
+      "Tracking `size` makes full/empty checks trivial and bug-free."
+    ],
+    "disadvantages": [
+      "Naive linear array queues waste capacity."
+    ],
+    "applications": [
+      "Bounded buffers, network packet queues (drop-tail on overflow)."
+    ],
+    "common_mistakes": [
+      "Forgetting to handle false overflow by upgrading to a circular queue."
+    ],
+    "faqs": [
+      {
+        "q": "How do operating systems handle full packet queues?",
+        "a": "With backpressure, blocking writers, or packet dropping policies."
+      }
+    ],
+    "revision_summary": [
+      "Overflow = enqueue when full; Underflow = dequeue when empty.",
+      "Circular queues completely eliminate false overflow."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

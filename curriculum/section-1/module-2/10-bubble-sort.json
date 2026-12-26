@@ -1,0 +1,124 @@
+{
+  "doc_id": "sec1-mod2-t10-bubble-sort",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 10,
+  "slug": "bubble-sort",
+  "title": "Bubble sort",
+  "syllabus_exact": "Bubble sort.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Trace bubble sort passes and swaps.",
+    "Apply the early-exit swapped flag for O(n) best case."
+  ],
+  "tags": [
+    "sorting",
+    "bubble-sort",
+    "stable",
+    "in-place"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t05-array-operations"
+  ],
+  "visualizer_id": "sort",
+  "content": {
+    "introduction": "Bubble sort is often the first sorting algorithm students learn: repeatedly swap out-of-order neighbors so large values 'bubble' to the right end.",
+    "definition": "Bubble sort repeatedly steps through an array, compares adjacent elements, and swaps them if they are in the wrong order. With a `swapped` flag, it terminates early if a pass performs zero swaps.",
+    "detailed_explanation": "After pass 1, the largest element sits at index `n-1`. After pass `i`, the last `i` elements are permanently sorted. Adding a boolean `swapped` flag drops the best-case time on an already-sorted array from O(n²) down to O(n). Bubble sort is **stable** (equal elements keep relative order when using strict `>`) and **in-place** (O(1) extra space).",
+    "intuitive_explanation": "Air bubbles rising to the top of a soda glass—largest values float right to the end on each sweep.",
+    "working_principle": "Outer pass `i = 0..n-2`; inner loop `j = 0..n-2-i` swaps `A[j]` and `A[j+1]` if `A[j] > A[j+1]`.",
+    "terminology": [
+      {
+        "term": "Stable Sort",
+        "meaning": "Preserves the original relative order of equal keys."
+      },
+      {
+        "term": "Early Exit",
+        "meaning": "Stopping immediately if an entire pass makes zero swaps."
+      }
+    ],
+    "pseudocode": "ALGORITHM BubbleSort(A[0..n-1])\n  for i <- 0 to n - 2 do\n    swapped <- false\n    for j <- 0 to n - 2 - i do\n      if A[j] > A[j + 1] then\n        swap(A[j], A[j + 1]); swapped <- true\n    if not swapped then break",
+    "examples": [
+      {
+        "title": "Sort [5, 1, 4, 2]",
+        "description": "Pass 1 → [1, 4, 2, 5]; Pass 2 → [1, 2, 4, 5]; Pass 3 → no swaps, stop."
+      }
+    ],
+    "dry_run": [
+      "[5,1,4,2]: swap(5,1)→[1,5,4,2]; swap(5,4)→[1,4,5,2]; swap(5,2)→[1,4,2,5].",
+      "Pass 2: (1,4) ok; swap(4,2)→[1,2,4,5].",
+      "Pass 3: (1,2) ok → swapped=false, terminate."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nvoid bubble_sort(int a[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        int swapped = 0;\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; swapped = 1; }\n        }\n        if (!swapped) break;\n    }\n}\nint main(void) { int a[]={5,1,4,2}; bubble_sort(a,4); for(int i=0;i<4;i++) printf(\"%d \",a[i]); return 0; }",
+      "cpp": "#include <algorithm>\n#include <iostream>\n#include <vector>\nvoid bubbleSort(std::vector<int>& a) {\n    size_t n = a.size();\n    for (size_t i = 0; i + 1 < n; ++i) {\n        bool swapped = false;\n        for (size_t j = 0; j + 1 < n - i; ++j) {\n            if (a[j] > a[j + 1]) { std::swap(a[j], a[j + 1]); swapped = true; }\n        }\n        if (!swapped) break;\n    }\n}\nint main() { std::vector<int> a={5,1,4,2}; bubbleSort(a); for(int x:a) std::cout<<x<<\" \"; }",
+      "java": "import java.util.*;\npublic class BubbleSort {\n    public static void bubbleSort(int[] a) {\n        for (int i = 0; i < a.length - 1; i++) {\n            boolean swapped = false;\n            for (int j = 0; j < a.length - 1 - i; j++) {\n                if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; swapped = true; }\n            }\n            if (!swapped) break;\n        }\n    }\n    public static void main(String[] args) { int[] a={5,1,4,2}; bubbleSort(a); System.out.println(Arrays.toString(a)); }\n}",
+      "python": "def bubble_sort(arr):\n    a = list(arr)\n    n = len(a)\n    for i in range(n - 1):\n        swapped = False\n        for j in range(n - 1 - i):\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n                swapped = True\n        if not swapped:\n            break\n    return a\n\nif __name__ == \"__main__\":\n    print(bubble_sort([5, 1, 4, 2]))"
+    },
+    "complexity": {
+      "time_best": "O(n) with swapped flag",
+      "time_average": "O(n²)",
+      "time_worst": "O(n²)",
+      "space": "O(1)",
+      "explanation": "Sum of comparisons is (n-1)+(n-2)+...+1 = n(n-1)/2 = O(n²). Early exit finishes in 1 pass (n-1 comparisons) if already sorted."
+    },
+    "advantages": [
+      "Easy to understand and code.",
+      "Stable, in-place, and O(n) on already-sorted arrays."
+    ],
+    "disadvantages": [
+      "Too slow for large unsorted datasets; performs many swaps."
+    ],
+    "applications": [
+      "Teaching sorting fundamentals; sanity-checking nearly sorted tiny arrays."
+    ],
+    "common_mistakes": [
+      "Using `>=` instead of `>`, which breaks stability.",
+      "Forgetting to subtract `i` in the inner loop bound."
+    ],
+    "faqs": [
+      {
+        "q": "Is Bubble Sort adaptive?",
+        "a": "Yes—with the early-exit flag, it finishes faster on already-sorted inputs."
+      }
+    ],
+    "revision_summary": [
+      "Stable, In-Place.",
+      "Best O(n) (with flag), Avg/Worst O(n²), Space O(1)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

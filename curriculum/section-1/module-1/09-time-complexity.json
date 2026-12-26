@@ -1,0 +1,121 @@
+{
+  "doc_id": "sec1-mod1-t09-time-complexity",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 9,
+  "slug": "time-complexity",
+  "title": "Time complexity",
+  "syllabus_exact": "Time complexity.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 15,
+  "learning_objectives": [
+    "Derive time complexity expressions for sequential, looping, and logarithmic algorithms.",
+    "Rank standard complexity classes from O(1) to O(2^n)."
+  ],
+  "tags": [
+    "time-complexity",
+    "growth-rate",
+    "big-o"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t08-algorithm-analysis"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Time complexity does not measure seconds on a stopwatch—it measures how the number of basic operations grows when your input doubles or multiplies by ten.",
+    "definition": "Time complexity is a function T(n) describing the number of elementary operations an algorithm performs in relation to the size n of its input.",
+    "detailed_explanation": "Common growth rates ranked from fastest to slowest: O(1) constant (array index access), O(log n) logarithmic (binary search), O(n) linear (single loop), O(n log n) linearithmic (merge sort), O(n²) quadratic (nested loops), O(2^n) exponential (naive recursive Fibonacci), and O(n!) factorial (brute-force permutations). Doubling n keeps O(1) flat, adds 1 step for O(log n), doubles work for O(n), and quadruples work for O(n²).",
+    "intuitive_explanation": "Imagine finding a word in a dictionary. Reading page by page is O(n). Opening to the middle and discarding half each time is O(log n). Checking every pair of words against each other is O(n²).",
+    "working_principle": "Sum the step costs of sequential blocks (take the maximum dominant term), multiply nested loop counts, and solve recurrence relations (e.g., T(n) = 2T(n/2) + n) for recursive algorithms.",
+    "terminology": [
+      {
+        "term": "Elementary Operation",
+        "meaning": "A step taking constant time such as comparison, addition, or assignment."
+      },
+      {
+        "term": "Dominant Term",
+        "meaning": "The fastest-growing term as n → ∞ (e.g., n² dominates 5n + 20)."
+      },
+      {
+        "term": "Logarithmic Growth",
+        "meaning": "Input size shrinks by a constant factor (typically 2) at every step."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Sum 1 to n (Loop)",
+        "description": "for i in 1..n: total += i → O(n) time."
+      },
+      {
+        "title": "Sum 1 to n (Formula)",
+        "description": "n * (n + 1) / 2 → O(1) time regardless of how huge n is."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) ideal class",
+      "time_average": "Class-dependent (O(log n), O(n), O(n log n), ...)",
+      "time_worst": "O(2^n) or O(n!) for brute-force search",
+      "space": "Analyzed separately as space complexity",
+      "explanation": "Time complexity expresses operation count scaling, not CPU clock speed."
+    },
+    "advantages": [
+      "Instantly highlights algorithms that will fail on large inputs.",
+      "Guides optimization toward the highest-impact loops or recursions."
+    ],
+    "disadvantages": [
+      "Does not account for cache misses, branch prediction, or disk I/O overhead directly."
+    ],
+    "applications": [
+      "Evaluating sorting, searching, graph algorithms, and database query plans."
+    ],
+    "common_mistakes": [
+      "Thinking every nested loop is O(n²)—if the inner loop runs a constant 5 times, it is O(n).",
+      "Assuming two sequential loops of size n give O(n²); they add to O(2n) = O(n)."
+    ],
+    "faqs": [
+      {
+        "q": "What base is log in O(log n)?",
+        "a": "Usually base 2 in CS, though any constant base differs only by a constant factor and is ignored in asymptotic notation."
+      }
+    ],
+    "revision_summary": [
+      "Growth order: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2^n) < O(n!).",
+      "Sequential steps add (keep dominant); nested steps multiply."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

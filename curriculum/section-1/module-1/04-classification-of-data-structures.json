@@ -1,0 +1,127 @@
+{
+  "doc_id": "sec1-mod1-t04-classification-of-data-structures",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 4,
+  "slug": "classification-of-data-structures",
+  "title": "Classification of data structures",
+  "syllabus_exact": "Classification of data structures.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Classify data structures into primitive vs non-primitive categories.",
+    "Subdivide non-primitive structures into linear and non-linear families."
+  ],
+  "tags": [
+    "classification",
+    "primitive",
+    "non-primitive",
+    "taxonomy"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t01-introduction-to-data-structures"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Data structures form a clean taxonomy that helps you map a problem's shape directly to the right family of tools.",
+    "definition": "Data structures are broadly classified into Primitive (built-in atomic types) and Non-Primitive (derived structures that organize collections of elements), which further split into Linear and Non-Linear structures.",
+    "detailed_explanation": "Primitive types—integers, floating-point numbers, characters, booleans, and pointers—are directly supported by machine instructions. Non-primitive structures combine primitives to represent richer collections. Linear structures (arrays, linked lists, stacks, queues) arrange items sequentially so every element except the ends has a unique predecessor and successor. Non-linear structures (trees, heaps, graphs) capture hierarchical or arbitrary many-to-many relationships. Structures can also be categorized orthogonally as static vs dynamic, and homogeneous vs heterogeneous.",
+    "intuitive_explanation": "Think of Lego bricks: primitive types are single bricks, linear structures are single-file chains of bricks, and non-linear structures are branching castles or road networks.",
+    "working_principle": "Each class exposes a different connectivity topology between elements, determining how traversals, insertions, and lookups operate.",
+    "terminology": [
+      {
+        "term": "Primitive Data Structure",
+        "meaning": "Basic built-in types storing a single value (int, float, char, bool)."
+      },
+      {
+        "term": "Non-Primitive Data Structure",
+        "meaning": "Composite structures storing collections of values in structured relationships."
+      },
+      {
+        "term": "Homogeneous",
+        "meaning": "All elements have the same data type (e.g., an integer array)."
+      },
+      {
+        "term": "Heterogeneous",
+        "meaning": "Elements can have different data types (e.g., a struct or object record)."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Linear Family",
+        "description": "Array, Singly/Doubly/Circular Linked List, Stack, Queue, Deque."
+      },
+      {
+        "title": "Non-Linear Family",
+        "description": "Binary Tree, BST, AVL Tree, Heap, Graph."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "Varies by family",
+      "time_average": "Linear traversal is O(n); trees often support O(log n)",
+      "time_worst": "Varies by family",
+      "space": "O(n) for standard collections; O(V+E) or O(V²) for graphs",
+      "explanation": "Classification organizes structures by relationship topology, not a single time bound."
+    },
+    "advantages": [
+      "Provides a mental map for choosing structures systematically.",
+      "Highlights shared trade-offs within each family."
+    ],
+    "disadvantages": [
+      "Hybrid structures (like hash tables using linked lists or adjacency lists) span multiple categories."
+    ],
+    "applications": [
+      "System design interviews, CS curriculum progression, and software architecture reviews."
+    ],
+    "common_mistakes": [
+      "Classifying a 2D matrix as non-linear when logically it is typically stored as a linear contiguous block or array of arrays.",
+      "Forgetting that hash tables are associative structures often built from arrays plus linked lists."
+    ],
+    "faqs": [
+      {
+        "q": "Is a string primitive or non-primitive?",
+        "a": "Conceptually a sequence of characters (linear non-primitive structure), though some languages treat it as a built-in value type."
+      }
+    ],
+    "revision_summary": [
+      "Primitive: int, float, char, boolean, pointer.",
+      "Non-Primitive → Linear (Array, Linked List, Stack, Queue) and Non-Linear (Tree, Graph).",
+      "Orthogonal axes include static vs dynamic and homogeneous vs heterogeneous."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

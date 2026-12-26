@@ -1,0 +1,112 @@
+{
+  "doc_id": "sec2-mod4-t03-singly-linked-lists",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 3,
+  "slug": "singly-linked-lists",
+  "title": "Singly linked lists",
+  "syllabus_exact": "Singly linked lists.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Implement a complete singly linked list with head insert, append, delete, and display."
+  ],
+  "tags": [
+    "linked-list",
+    "singly-linked-list"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t02-nodes-and-pointers"
+  ],
+  "visualizer_id": "linked-list",
+  "content": {
+    "introduction": "A singly linked list is the purest dynamic chain—every node knows only its successor.",
+    "definition": "A singly linked list (SLL) consists of nodes each having `data` and a single `next` pointer, ending with `NULL` at the tail.",
+    "detailed_explanation": "Traversal proceeds strictly forward from `head` to `NULL`. Inserting at `head` is always O(1). Appending at tail is O(1) if you maintain a `tail` pointer, else O(n). Deleting a node requires access to its *predecessor* so you can bypass it (`prev->next = curr->next`).",
+    "intuitive_explanation": "A one-way conga line: each person holds only the shoulders of the person directly ahead.",
+    "working_principle": "Forward-only pointer chain starting at `head` and terminating at `NULL`.",
+    "terminology": [
+      {
+        "term": "Tail",
+        "meaning": "Last node whose `next` pointer is `NULL`."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Prepend 5 to 10 → 20",
+        "description": "new.next = head (10); head = new → 5 → 10 → 20."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node { int data; struct Node *next; } Node;\nNode* push_front(Node *head, int x){ Node *n=malloc(sizeof(Node)); n->data=x; n->next=head; return n; }\nint main(void){ Node *h=NULL; h=push_front(h,20); h=push_front(h,10); for(Node *c=h;c;c=c->next) printf(\"%d \",c->data); return 0; }",
+      "cpp": "#include <iostream>\nstruct Node { int data; Node *next; Node(int d, Node* n=nullptr):data(d),next(n){} };\nint main(){ Node *h = new Node(20); h = new Node(10, h); for(Node *c=h;c;c=c->next) std::cout<<c->data<<\" \"; }",
+      "java": "public class SLL {\n    static class Node { int data; Node next; Node(int d, Node n){data=d;next=n;} }\n    public static void main(String[] args){ Node h = new Node(20, null); h = new Node(10, h); for(Node c=h;c!=null;c=c.next) System.out.print(c.data+\" \"); }\n}",
+      "python": "class Node:\n    def __init__(self, data, next_node=None):\n        self.data, self.next = data, next_node\n\nh = Node(10, Node(20))\nc = h\nwhile c:\n    print(c.data, end=\" \")\n    c = c.next"
+    },
+    "complexity": {
+      "time_best": "O(1) head insert/delete",
+      "time_average": "O(n) search",
+      "time_worst": "O(n) search",
+      "space": "O(n)",
+      "explanation": "One pointer per node; head operations rewire just 1 pointer."
+    },
+    "advantages": [
+      "Minimal pointer overhead among linked lists (1 pointer/node).",
+      "O(1) stack-style push/pop at head."
+    ],
+    "disadvantages": [
+      "Cannot traverse backward; deleting a node requires locating its predecessor."
+    ],
+    "applications": [
+      "Stacks, hash chaining buckets, adjacency lists."
+    ],
+    "common_mistakes": [
+      "Updating `head = newNode` *before* setting `newNode->next = head`, losing the rest of the list."
+    ],
+    "faqs": [
+      {
+        "q": "How do you reverse a singly linked list in O(1) extra space?",
+        "a": "With three pointers (`prev`, `curr`, `next`): redirect `curr->next = prev` while stepping forward."
+      }
+    ],
+    "revision_summary": [
+      "1 pointer per node (`next`), forward traversal only.",
+      "Tail terminates at `NULL`."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

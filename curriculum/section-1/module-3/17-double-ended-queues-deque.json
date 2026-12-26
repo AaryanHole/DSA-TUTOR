@@ -1,0 +1,114 @@
+{
+  "doc_id": "sec1-mod3-t17-double-ended-queues-deque",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 17,
+  "slug": "double-ended-queues-deque",
+  "title": "Double-ended queues (deque)",
+  "syllabus_exact": "Double-ended queues (deque).",
+  "topic_type": "data_structure",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Support O(1) insertion and deletion at both front and rear ends."
+  ],
+  "tags": [
+    "deque",
+    "queue",
+    "stack",
+    "double-ended"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t15-circular-queues"
+  ],
+  "visualizer_id": "queue",
+  "content": {
+    "introduction": "A deque (pronounced 'deck') generalizes both a stack and a queue into one super-flexible structure.",
+    "definition": "A double-ended queue (deque) is a linear ADT supporting insertion and removal at both the `front` and the `rear` in O(1) time.",
+    "detailed_explanation": "Restrict a deque to push/pop only at the rear and it behaves like a **Stack**. Restrict it to push at rear and pop at front and it behaves like a **Queue**. Two restricted subtypes exist: input-restricted deque (insert at one end only) and output-restricted deque (delete from one end only).",
+    "intuitive_explanation": "A card deck where you can smoothly deal from or return cards to either the top or the bottom.",
+    "working_principle": "Backed by a circular array (modulo both directions) or doubly linked list.",
+    "terminology": [
+      {
+        "term": "Monotonic Deque",
+        "meaning": "Deque maintained in sorted order to compute sliding-window min/max in O(n) total time."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Palindrome Check",
+        "description": "Push chars into deque, repeatedly pop front and back and verify equality."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n// Simple circular deque snippet\n#define CAP 6\ntypedef struct { int a[CAP], f, sz; } Deque;\nvoid push_front(Deque *d, int x){ d->f=(d->f-1+CAP)%CAP; d->a[d->f]=x; d->sz++; }\nvoid push_back(Deque *d, int x){ d->a[(d->f+d->sz)%CAP]=x; d->sz++; }\nint pop_front(Deque *d){ int v=d->a[d->f]; d->f=(d->f+1)%CAP; d->sz--; return v; }\nint main(void){ Deque d={.f=0,.sz=0}; push_back(&d,10); push_front(&d,5); printf(\"%d\\n\", pop_front(&d)); return 0; }",
+      "cpp": "#include <deque>\n#include <iostream>\nint main(){ std::deque<int> d; d.push_back(10); d.push_front(5); std::cout<<d.front()<<\"\\n\"; d.pop_front(); }",
+      "java": "import java.util.*;\npublic class DequeDemo { public static void main(String[] args){ Deque<Integer> d = new ArrayDeque<>(); d.addLast(10); d.addFirst(5); System.out.println(d.removeFirst()); } }",
+      "python": "from collections import deque\nd = deque()\nd.append(10); d.appendleft(5)\nprint(d.popleft())"
+    },
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1)",
+      "time_worst": "O(1) at both ends",
+      "space": "O(n)",
+      "explanation": "Circular indexing wraps forward with `(i+1)%cap` and backward with `(i-1+cap)%cap`."
+    },
+    "advantages": [
+      "Unifies Stack and Queue in one ADT.",
+      "Powers O(n) sliding-window maximum."
+    ],
+    "disadvantages": [
+      "Still O(n) search for arbitrary interior values."
+    ],
+    "applications": [
+      "Work-stealing thread schedulers, sliding-window algorithms, undo buffers with size cap."
+    ],
+    "common_mistakes": [
+      "Forgetting `+ cap` before `% cap` when decrementing `front` in C/C++/Java (negative modulo bug)."
+    ],
+    "faqs": [
+      {
+        "q": "What is the standard deque class in Java?",
+        "a": "`ArrayDeque`—faster than `LinkedList` for both stack and queue usage."
+      }
+    ],
+    "revision_summary": [
+      "Deque = O(1) insert/delete at both front and rear.",
+      "Wrap backward with `(i - 1 + cap) % cap`."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

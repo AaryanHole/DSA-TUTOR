@@ -1,0 +1,116 @@
+{
+  "doc_id": "sec2-mod4-t06-insertion-operations",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 6,
+  "slug": "insertion-operations",
+  "title": "Insertion operations",
+  "syllabus_exact": "Insertion operations.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Insert at head, tail, and arbitrary position in a linked list."
+  ],
+  "tags": [
+    "linked-list",
+    "insertion",
+    "pointers"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t03-singly-linked-lists"
+  ],
+  "visualizer_id": "linked-list",
+  "content": {
+    "introduction": "Insertion is where linked lists shine—rewire links instead of shifting an entire array.",
+    "definition": "Linked list insertion adds a newly allocated node at the beginning (head), end (tail), or a given index/after a target node by updating pointers.",
+    "detailed_explanation": "Always connect the new node's `.next` to the successor **first**, then redirect the predecessor's `.next` to the new node. Doing those two steps in reverse breaks the chain and loses the remaining nodes!",
+    "intuitive_explanation": "Clip the new train car to the car behind it first, then unhook and connect the engine.",
+    "working_principle": "Head: O(1). After known node: O(1). Arbitrary position `k`: walk `k-1` steps then splice in O(n) total.",
+    "terminology": [
+      {
+        "term": "Pointer Splicing",
+        "meaning": "Inserting a node between `prev` and `prev->next` via two pointer assignments."
+      }
+    ],
+    "pseudocode": "INSERT_AFTER(prev, x)\n  n <- new Node(x)\n  n.next <- prev.next\n  prev.next <- n",
+    "examples": [
+      {
+        "title": "Insert 15 between 10 and 20",
+        "description": "15.next = 20; 10.next = 15 → 10 → 15 → 20."
+      }
+    ],
+    "dry_run": [
+      "Allocate n(15).",
+      "n.next = prev.next (20).",
+      "prev.next = n (15). Chain intact!"
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node { int data; struct Node *next; } Node;\nNode* insert_at(Node *head, int pos, int val) {\n    Node *n = malloc(sizeof(Node)); n->data = val;\n    if (pos == 0 || !head) { n->next = head; return n; }\n    Node *c = head; for (int i = 0; i < pos - 1 && c->next; i++) c = c->next;\n    n->next = c->next; c->next = n; return head;\n}\nint main(void){ Node *h=NULL; h=insert_at(h,0,10); h=insert_at(h,1,20); h=insert_at(h,1,15); for(Node*c=h;c;c=c->next) printf(\"%d \",c->data); return 0; }",
+      "cpp": "#include <iostream>\nstruct Node { int d; Node *n; Node(int d,Node*n=nullptr):d(d),n(n){} };\nNode* insertAt(Node *h, int pos, int v){ if(pos==0||!h) return new Node(v,h); Node *c=h; for(int i=0;i<pos-1&&c->n;++i) c=c->n; c->n=new Node(v,c->n); return h; }\nint main(){ Node *h=nullptr; h=insertAt(h,0,10); h=insertAt(h,1,20); h=insertAt(h,1,15); for(Node*c=h;c;c=c->n) std::cout<<c->d<<\" \"; }",
+      "java": "public class LLInsert { static class Node { int d; Node n; Node(int d,Node n){this.d=d;this.n=n;} }\n    static Node insertAt(Node h, int pos, int v){ if(pos==0||h==null) return new Node(v,h); Node c=h; for(int i=0;i<pos-1&&c.n!=null;i++) c=c.n; c.n=new Node(v,c.n); return h; }\n    public static void main(String[] args){ Node h=null; h=insertAt(h,0,10); h=insertAt(h,1,20); h=insertAt(h,1,15); for(Node c=h;c!=null;c=c.n) System.out.print(c.d+\" \"); } }",
+      "python": "class Node:\n    def __init__(self, d, n=None): self.d, self.n = d, n\ndef insert_at(h, pos, v):\n    if pos == 0 or h is None: return Node(v, h)\n    c = h\n    for _ in range(pos - 1):\n        if c.n is None: break\n        c = c.n\n    c.n = Node(v, c.n)\n    return h\nh = insert_at(insert_at(insert_at(None,0,10),1,20),1,15)\nwhile h: print(h.d, end=\" \"); h = h.n"
+    },
+    "complexity": {
+      "time_best": "O(1) head/known node",
+      "time_average": "O(n) by position",
+      "time_worst": "O(n) tail without tail ptr",
+      "space": "O(1) extra per insert",
+      "explanation": "Pointer splicing itself is O(1); finding `pos` requires O(n) traversal."
+    },
+    "advantages": [
+      "Zero element shifting."
+    ],
+    "disadvantages": [
+      "Must traverse from head if given only an index."
+    ],
+    "applications": [
+      "Dynamic lists, sorted insertion, polynomial terms."
+    ],
+    "common_mistakes": [
+      "Assigning `prev->next = n` before `n->next = prev->next`."
+    ],
+    "faqs": [
+      {
+        "q": "What if inserting into an empty list?",
+        "a": "Handle `head == NULL` so `head` points to the new node."
+      }
+    ],
+    "revision_summary": [
+      "Connect new node's `next` FIRST, then update `prev->next`.",
+      "O(1) at head, O(n) at arbitrary index."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

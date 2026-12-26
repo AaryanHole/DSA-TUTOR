@@ -1,0 +1,107 @@
+{
+  "doc_id": "sec2-mod4-t11-polynomial-representation",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 11,
+  "slug": "polynomial-representation",
+  "title": "Polynomial representation",
+  "syllabus_exact": "Polynomial representation.",
+  "topic_type": "application",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Represent sparse polynomials efficiently as linked lists of (coeff, exp) nodes."
+  ],
+  "tags": [
+    "linked-list",
+    "polynomial",
+    "representation"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t03-singly-linked-lists"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Representing `5x^1000 + 3x^2 + 7` as an array wastes 998 zeros—a linked list stores just 3 nodes!",
+    "definition": "Polynomial representation using a linked list stores each non-zero term as a node containing `(coefficient, exponent, next)`, typically sorted in descending order of exponent.",
+    "detailed_explanation": "Like sparse matrices, high-degree polynomials are usually sparse. Linked lists adapt automatically to any number of terms without guessing maximum degree upfront.",
+    "intuitive_explanation": "Write down only the terms that actually exist, sorted from highest power to lowest.",
+    "working_principle": "Each node encodes `coeff * x^exp`.",
+    "terminology": [
+      {
+        "term": "Term Node",
+        "meaning": "Struct holding `int coeff; int exp; Node *next;`."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "5x³ + 4x² + 2",
+        "description": "(5,3) → (4,2) → (2,0) → NULL."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(t) for t non-zero terms",
+      "time_average": "O(t)",
+      "time_worst": "O(t)",
+      "space": "O(t) instead of O(degree)",
+      "explanation": "Space depends purely on non-zero term count `t`."
+    },
+    "advantages": [
+      "Huge memory savings on sparse high-degree polynomials.",
+      "Dynamic insertion of new terms."
+    ],
+    "disadvantages": [
+      "Extra pointer per term."
+    ],
+    "applications": [
+      "Computer algebra systems (CAS), symbolic math engines."
+    ],
+    "common_mistakes": [
+      "Storing zero-coefficient terms instead of skipping them."
+    ],
+    "faqs": [
+      {
+        "q": "Why sort terms by descending exponent?",
+        "a": "So addition/subtraction works in a single linear merge pass!"
+      }
+    ],
+    "revision_summary": [
+      "Node = `(coeff, exp, next)` sorted by descending `exp`.",
+      "Space is O(non-zero terms)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

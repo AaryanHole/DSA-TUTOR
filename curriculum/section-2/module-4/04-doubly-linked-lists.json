@@ -1,0 +1,112 @@
+{
+  "doc_id": "sec2-mod4-t04-doubly-linked-lists",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 4,
+  "slug": "doubly-linked-lists",
+  "title": "Doubly linked lists",
+  "syllabus_exact": "Doubly linked lists.",
+  "topic_type": "data_structure",
+  "difficulty": "intermediate",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Wire `prev` and `next` pointers accurately during insert and delete."
+  ],
+  "tags": [
+    "linked-list",
+    "doubly-linked-list"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t03-singly-linked-lists"
+  ],
+  "visualizer_id": "linked-list",
+  "content": {
+    "introduction": "Need to walk both forward AND backward, or delete a node you already hold a pointer to in O(1) time? Add a `prev` pointer.",
+    "definition": "A doubly linked list (DLL) stores two pointers per node—`prev` (predecessor) and `next` (successor)—enabling bidirectional traversal.",
+    "detailed_explanation": "Deleting a known node `x` takes O(1) without searching for its predecessor: `x.prev.next = x.next` and `x.next.prev = x.prev` (guarding head/tail cases). That makes DLLs indispensable for **LRU caches** (combined with a hash map), undo/redo timelines, and browser forward/back history.",
+    "intuitive_explanation": "Train cars coupled on both front and back—you can walk straight from engine to caboose or caboose to engine.",
+    "working_principle": "Maintain symmetric invariants: if `A.next == B`, then `B.prev == A`.",
+    "terminology": [
+      {
+        "term": "Bidirectional Traversal",
+        "meaning": "Walking forward via `.next` or backward via `.prev`."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "LRU Cache",
+        "description": "Hash map locates a cached page in O(1); DLL moves it to front in O(1)."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct DNode { int data; struct DNode *prev, *next; } DNode;\nvoid remove_node(DNode **head, DNode *n) {\n    if (n->prev) n->prev->next = n->next; else *head = n->next;\n    if (n->next) n->next->prev = n->prev;\n    free(n);\n}\nint main(void){ DNode *a=calloc(1,sizeof(DNode)); a->data=10; printf(\"%d\\n\",a->data); free(a); return 0; }",
+      "cpp": "#include <iostream>\n#include <list>\nint main(){ std::list<int> dl={10,20,30}; for(auto it=dl.rbegin();it!=dl.rend();++it) std::cout<<*it<<\" \"; }",
+      "java": "import java.util.*;\npublic class DLLDemo { public static void main(String[] args){ LinkedList<Integer> dl = new LinkedList<>(Arrays.asList(10,20,30)); System.out.println(dl.descendingIterator().next()); } }",
+      "python": "class DNode:\n    def __init__(self, data, prev=None, nxt=None):\n        self.data, self.prev, self.next = data, prev, nxt\n\na, b = DNode(10), DNode(20)\na.next, b.prev = b, a\nprint(b.prev.data, a.next.data)"
+    },
+    "complexity": {
+      "time_best": "O(1) insert/delete at known node",
+      "time_average": "O(n) search",
+      "time_worst": "O(n) search",
+      "space": "O(n) (2 pointers/node)",
+      "explanation": "Extra `prev` pointer enables direct predecessor relinking."
+    },
+    "advantages": [
+      "Bidirectional traversal.",
+      "O(1) deletion when given the node reference."
+    ],
+    "disadvantages": [
+      "Double pointer memory and slightly trickier link updates."
+    ],
+    "applications": [
+      "LRU caches, music playlist prev/next, text editor buffers, browser history."
+    ],
+    "common_mistakes": [
+      "Updating only `.next` and forgetting the matching `.prev` link."
+    ],
+    "faqs": [
+      {
+        "q": "What is a sentinel dummy head/tail node?",
+        "a": "Empty boundary nodes that eliminate all NULL edge-case branches during DLL inserts and deletes."
+      }
+    ],
+    "revision_summary": [
+      "2 pointers/node (`prev` and `next`).",
+      "O(1) deletion of any given node."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

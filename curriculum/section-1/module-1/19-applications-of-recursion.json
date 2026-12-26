@@ -1,0 +1,129 @@
+{
+  "doc_id": "sec1-mod1-t19-applications-of-recursion",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 19,
+  "slug": "applications-of-recursion",
+  "title": "Applications of recursion",
+  "syllabus_exact": "Applications of recursion.",
+  "topic_type": "application",
+  "difficulty": "beginner",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Recognize classic CS domains where recursion provides the cleanest solution.",
+    "Trace the Tower of Hanoi recursive algorithm."
+  ],
+  "tags": [
+    "recursion",
+    "applications",
+    "hanoi",
+    "backtracking",
+    "divide-and-conquer"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t16-recursion-fundamentals"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Recursion is not just a classroom exercise—it underpins compilers, sorting algorithms, file systems, and AI search.",
+    "definition": "Applications of recursion include algorithms and structures whose definition is naturally self-similar, such as divide-and-conquer sorting, tree/graph traversals, backtracking, and nested expression parsing.",
+    "detailed_explanation": "Major applications include: (1) Divide-and-Conquer algorithms like Merge Sort, Quick Sort, and Binary Search; (2) Tree & Graph algorithms such as inorder/preorder/postorder traversal and DFS; (3) Backtracking puzzles including N-Queens, Sudoku, and maze solving; (4) Mathematical recurrences like Tower of Hanoi, GCD, and modular exponentiation; (5) System tasks like traversing nested directory trees and JSON/HTML DOM parsing.",
+    "intuitive_explanation": "Any time you say 'solve the left half, solve the right half, then combine' or 'do this for a folder and every subfolder inside it', you are thinking recursively.",
+    "working_principle": "Decompose a complex task into self-similar subproblems until reaching trivial leaves, then combine or backtrack cleanly.",
+    "terminology": [
+      {
+        "term": "Divide and Conquer",
+        "meaning": "Split input into independent subproblems, solve recursively, and merge results."
+      },
+      {
+        "term": "Backtracking",
+        "meaning": "Explore choices recursively and undo them immediately when hitting a dead end."
+      }
+    ],
+    "pseudocode": "ALGORITHM Hanoi(n, src, aux, dst)\n  if n == 1 then\n    move disk 1 from src to dst\n    return\n  Hanoi(n - 1, src, dst, aux)\n  move disk n from src to dst\n  Hanoi(n - 1, aux, src, dst)",
+    "examples": [
+      {
+        "title": "Tower of Hanoi (3 disks)",
+        "description": "Takes 2³ - 1 = 7 moves following the recursive decomposition."
+      },
+      {
+        "title": "Directory Tree Walk",
+        "description": "A function prints files in a folder and calls itself on each subfolder."
+      }
+    ],
+    "dry_run": [
+      "Hanoi(2, A, B, C):",
+      "1. Hanoi(1, A, C, B) → move disk 1 from A to B.",
+      "2. Move disk 2 from A to C.",
+      "3. Hanoi(1, B, A, C) → move disk 1 from B to C.",
+      "Total moves = 2² - 1 = 3."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nvoid hanoi(int n, char src, char aux, char dst) {\n    if (n == 1) { printf(\"Move 1: %c -> %c\\n\", src, dst); return; }\n    hanoi(n - 1, src, dst, aux);\n    printf(\"Move %d: %c -> %c\\n\", n, src, dst);\n    hanoi(n - 1, aux, src, dst);\n}\nint main(void) { hanoi(3, 'A', 'B', 'C'); return 0; }",
+      "cpp": "#include <iostream>\nvoid hanoi(int n, char src, char aux, char dst) {\n    if (n == 1) { std::cout << \"Move 1: \" << src << \" -> \" << dst << \"\\n\"; return; }\n    hanoi(n - 1, src, dst, aux);\n    std::cout << \"Move \" << n << \": \" << src << \" -> \" << dst << \"\\n\";\n    hanoi(n - 1, aux, src, dst);\n}\nint main() { hanoi(3, 'A', 'B', 'C'); }",
+      "java": "public class Hanoi {\n    public static void hanoi(int n, char src, char aux, char dst) {\n        if (n == 1) { System.out.println(\"Move 1: \" + src + \" -> \" + dst); return; }\n        hanoi(n - 1, src, dst, aux);\n        System.out.println(\"Move \" + n + \": \" + src + \" -> \" + dst);\n        hanoi(n - 1, aux, src, dst);\n    }\n    public static void main(String[] args) { hanoi(3, 'A', 'B', 'C'); }\n}",
+      "python": "def hanoi(n: int, src: str, aux: str, dst: str, moves=None):\n    if moves is None:\n        moves = []\n    if n == 1:\n        moves.append((1, src, dst))\n        return moves\n    hanoi(n - 1, src, dst, aux, moves)\n    moves.append((n, src, dst))\n    hanoi(n - 1, aux, src, dst, moves)\n    return moves\n\nif __name__ == \"__main__\":\n    print(hanoi(3, \"A\", \"B\", \"C\"))"
+    },
+    "complexity": {
+      "time_best": "O(1) for n = 1",
+      "time_average": "O(2^n) for Tower of Hanoi",
+      "time_worst": "O(2^n) — exactly 2^n - 1 moves",
+      "space": "O(n) call-stack depth",
+      "explanation": "Recurrence T(n) = 2T(n-1) + 1 solves directly to 2^n - 1 moves, with maximum stack depth n."
+    },
+    "advantages": [
+      "Captures self-similar problems like Hanoi, ASTs, and file trees concisely."
+    ],
+    "disadvantages": [
+      "Exponential tasks remain inherently slow even when written cleanly."
+    ],
+    "applications": [
+      "Compilers, filesystem crawlers, sorting algorithms, game-tree search, and fractals."
+    ],
+    "common_mistakes": [
+      "Swapping auxiliary and destination pegs incorrectly in Tower of Hanoi."
+    ],
+    "faqs": [
+      {
+        "q": "How many moves does Tower of Hanoi take for 64 disks?",
+        "a": "2^64 - 1 ≈ 1.84 × 10^19 moves—roughly 585 billion years at one move per second!"
+      }
+    ],
+    "revision_summary": [
+      "Core uses: Divide & Conquer, Trees/DFS, Backtracking, Parsing, and Filesystems.",
+      "Tower of Hanoi requires 2^n - 1 moves and O(n) stack space."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

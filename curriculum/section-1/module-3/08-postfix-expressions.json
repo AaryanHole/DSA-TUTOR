@@ -1,0 +1,107 @@
+{
+  "doc_id": "sec1-mod3-t08-postfix-expressions",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 8,
+  "slug": "postfix-expressions",
+  "title": "Postfix expressions",
+  "syllabus_exact": "Postfix expressions.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Read and interpret Reverse Polish Notation (postfix) without parentheses."
+  ],
+  "tags": [
+    "expressions",
+    "postfix",
+    "rpn"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t07-infix-expressions"
+  ],
+  "visualizer_id": "infix-postfix",
+  "content": {
+    "introduction": "Postfix notation—also called Reverse Polish Notation (RPN)—places every operator immediately after its operands, making parentheses obsolete.",
+    "definition": "Postfix notation writes `A B op` instead of `A op B`. Every operator applies to the two immediately preceding evaluated values.",
+    "detailed_explanation": "Compare `A + B * C` → postfix `A B C * +`. Compare `(A + B) * C` → postfix `A B + C *`. Notice there is never any ambiguity and no parentheses are ever needed. Postfix also matches postorder traversal of an expression tree.",
+    "intuitive_explanation": "State your ingredients first, then say what action to do with them.",
+    "working_principle": "Left-to-right single scan using a value stack.",
+    "terminology": [
+      {
+        "term": "RPN",
+        "meaning": "Reverse Polish Notation—synonym for postfix notation."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "(A + B) * (C - D)",
+        "description": "Postfix: A B + C D - *."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(n)",
+      "time_average": "O(n)",
+      "time_worst": "O(n)",
+      "space": "O(n)",
+      "explanation": "Single linear scan evaluates every operator directly."
+    },
+    "advantages": [
+      "Zero parentheses needed.",
+      "Direct O(n) stack-machine execution."
+    ],
+    "disadvantages": [
+      "Unfamiliar to humans for long formulas."
+    ],
+    "applications": [
+      "HP calculators, Forth/PostScript, bytecode VMs."
+    ],
+    "common_mistakes": [
+      "Leaving parentheses inside a postfix expression."
+    ],
+    "faqs": [
+      {
+        "q": "What is prefix notation?",
+        "a": "Operator before operands (`+ A B`), also called Polish Notation."
+      }
+    ],
+    "revision_summary": [
+      "Postfix = A B op.",
+      "No parentheses or precedence needed during evaluation."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

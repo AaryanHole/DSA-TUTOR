@@ -1,0 +1,125 @@
+{
+  "doc_id": "sec1-mod2-t12-insertion-sort",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 12,
+  "slug": "insertion-sort",
+  "title": "Insertion sort",
+  "syllabus_exact": "Insertion sort.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Implement insertion sort cleanly.",
+    "Explain why hybrid sorts like Timsort use insertion sort for small runs."
+  ],
+  "tags": [
+    "sorting",
+    "insertion-sort",
+    "stable",
+    "adaptive",
+    "in-place"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t05-array-operations"
+  ],
+  "visualizer_id": "sort",
+  "content": {
+    "introduction": "Insertion sort builds the sorted list one item at a time—just like arranging playing cards in your hand.",
+    "definition": "Insertion sort iterates through the array, taking each `key = A[i]` and shifting larger elements in the sorted prefix `A[0..i-1]` one slot right until inserting `key` in its sorted position.",
+    "detailed_explanation": "Insertion sort is the king of small and nearly-sorted datasets. It is **stable**, **in-place**, **online** (can sort items as they arrive), and **adaptive** (runs in O(n) time when already sorted). Production algorithms like Python's Timsort and C++'s Introsort switch to Insertion Sort when subarrays shrink below ~16–32 elements.",
+    "intuitive_explanation": "Pick up each new card and slide it left past bigger cards until it clicks into place.",
+    "working_principle": "Maintain invariant that `A[0..i-1]` is sorted before inserting `A[i]`.",
+    "terminology": [
+      {
+        "term": "Online Algorithm",
+        "meaning": "Processes input incrementally without requiring the entire dataset up front."
+      },
+      {
+        "term": "Adaptive",
+        "meaning": "Runs significantly faster on partially sorted inputs."
+      }
+    ],
+    "pseudocode": "ALGORITHM InsertionSort(A[0..n-1])\n  for i <- 1 to n - 1 do\n    key <- A[i]; j <- i - 1\n    while j >= 0 and A[j] > key do\n      A[j + 1] <- A[j]; j <- j - 1\n    A[j + 1] <- key",
+    "examples": [
+      {
+        "title": "Sort [12, 11, 13, 5, 6]",
+        "description": "Inserts 11→[11,12], 13 stays, 5→[5,11,12,13], 6→[5,6,11,12,13]."
+      }
+    ],
+    "dry_run": [
+      "i=1 (key=11): shift 12 → [11,12,13,5,6].",
+      "i=2 (key=13): no shift.",
+      "i=3 (key=5): shift 13,12,11 → [5,11,12,13,6].",
+      "i=4 (key=6): shift 13,12,11 → [5,6,11,12,13]."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nvoid insertion_sort(int a[], int n) {\n    for (int i = 1; i < n; i++) {\n        int key = a[i], j = i - 1;\n        while (j >= 0 && a[j] > key) { a[j + 1] = a[j]; j--; }\n        a[j + 1] = key;\n    }\n}\nint main(void) { int a[]={12,11,13,5,6}; insertion_sort(a,5); for(int i=0;i<5;i++) printf(\"%d \",a[i]); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nvoid insertionSort(std::vector<int>& a) {\n    for (size_t i = 1; i < a.size(); ++i) {\n        int key = a[i]; int j = static_cast<int>(i) - 1;\n        while (j >= 0 && a[j] > key) { a[j + 1] = a[j]; --j; }\n        a[j + 1] = key;\n    }\n}\nint main() { std::vector<int> a={12,11,13,5,6}; insertionSort(a); for(int x:a) std::cout<<x<<\" \"; }",
+      "java": "import java.util.*;\npublic class InsertionSort {\n    public static void insertionSort(int[] a) {\n        for (int i = 1; i < a.length; i++) {\n            int key = a[i], j = i - 1;\n            while (j >= 0 && a[j] > key) { a[j + 1] = a[j]; j--; }\n            a[j + 1] = key;\n        }\n    }\n    public static void main(String[] args) { int[] a={12,11,13,5,6}; insertionSort(a); System.out.println(Arrays.toString(a)); }\n}",
+      "python": "def insertion_sort(arr):\n    a = list(arr)\n    for i in range(1, len(a)):\n        key = a[i]\n        j = i - 1\n        while j >= 0 and a[j] > key:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = key\n    return a\n\nif __name__ == \"__main__\":\n    print(insertion_sort([12, 11, 13, 5, 6]))"
+    },
+    "complexity": {
+      "time_best": "O(n)",
+      "time_average": "O(n²)",
+      "time_worst": "O(n²)",
+      "space": "O(1)",
+      "explanation": "Already-sorted arrays fail the inner while immediately (n-1 comparisons). Reverse-sorted arrays shift i items each pass."
+    },
+    "advantages": [
+      "Fastest elementary sort on small or nearly-sorted arrays.",
+      "Stable, adaptive, online, and in-place."
+    ],
+    "disadvantages": [
+      "O(n²) on large random/reverse-sorted arrays."
+    ],
+    "applications": [
+      "Base-case subroutine inside Timsort and Introsort; streaming small inserts."
+    ],
+    "common_mistakes": [
+      "Checking `A[j] > key && j >= 0` in the wrong order, causing out-of-bounds read at `j = -1`."
+    ],
+    "faqs": [
+      {
+        "q": "Why prefer Insertion Sort over Bubble Sort?",
+        "a": "Insertion sort uses shifts instead of 3-assignment swaps, doing roughly half the writes on random data."
+      }
+    ],
+    "revision_summary": [
+      "Stable, Adaptive, Online, In-Place.",
+      "Best O(n), Avg/Worst O(n²), Space O(1)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

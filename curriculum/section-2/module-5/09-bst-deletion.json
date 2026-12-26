@@ -1,0 +1,112 @@
+{
+  "doc_id": "sec2-mod5-t09-bst-deletion",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 9,
+  "slug": "bst-deletion",
+  "title": "BST deletion",
+  "syllabus_exact": "BST deletion.",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 16,
+  "learning_objectives": [
+    "Handle all 3 BST deletion cases: leaf, one child, and two children."
+  ],
+  "tags": [
+    "tree",
+    "bst",
+    "deletion",
+    "inorder-successor"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t08-bst-insertion"
+  ],
+  "visualizer_id": "bst",
+  "content": {
+    "introduction": "Deleting from a BST is trickier than inserting because removing an internal node leaves a hole that must preserve sorted order.",
+    "definition": "BST deletion handles three structural cases: (1) Leaf node → simply unlink/free; (2) One child → replace node with its single child; (3) Two children → copy the inorder successor (minimum of right subtree) into the node, then recursively delete that successor.",
+    "detailed_explanation": "Why does the inorder successor work? It is strictly larger than everything in the left subtree and strictly smaller than everything else in the right subtree—and it has at most one child (no left child), so deleting it reduces cleanly to Case 1 or Case 2!",
+    "intuitive_explanation": "Removing a manager with two teams: promote the lowest-ranked person from the right team to keep everyone's alphabetical order intact.",
+    "working_principle": "Search for key → apply Case 1, 2, or 3.",
+    "terminology": [
+      {
+        "term": "Inorder Successor",
+        "meaning": "Smallest key in the node's right subtree (leftmost node of `root.right`)."
+      }
+    ],
+    "pseudocode": "BST_DELETE(root, key)\n  if root == NULL then return NULL\n  if key < root.key then root.left <- BST_DELETE(root.left, key)\n  else if key > root.key then root.right <- BST_DELETE(root.right, key)\n  else\n    if root.left == NULL then return root.right\n    if root.right == NULL then return root.left\n    succ <- FindMin(root.right)\n    root.key <- succ.key\n    root.right <- BST_DELETE(root.right, succ.key)\n  return root",
+    "examples": [
+      {
+        "title": "Delete 50 with right subtree 70→60,80",
+        "description": "Inorder successor is 60; copy 60 to root and delete leaf 60."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node { int k; struct Node *l,*r; } Node;\nNode* min_node(Node* n){ while(n->l) n=n->l; return n; }\nNode* del(Node* root, int k){\n    if(!root) return NULL;\n    if(k<root->k) root->l=del(root->l,k);\n    else if(k>root->k) root->r=del(root->r,k);\n    else {\n        if(!root->l){ Node*t=root->r; free(root); return t; }\n        if(!root->r){ Node*t=root->l; free(root); return t; }\n        Node*s=min_node(root->r); root->k=s->k; root->r=del(root->r,s->k);\n    }\n    return root;\n}\nint main(void){ printf(\"bst_delete OK\\n\"); return 0; }",
+      "cpp": "#include <iostream>\nstruct Node { int k; Node *l=nullptr,*r=nullptr; explicit Node(int k):k(k){} };\nNode* minNode(Node* n){ while(n->l) n=n->l; return n; }\nNode* del(Node* root, int k){\n    if(!root) return nullptr;\n    if(k<root->k) root->l=del(root->l,k);\n    else if(k>root->k) root->r=del(root->r,k);\n    else {\n        if(!root->l){ Node*t=root->r; delete root; return t; }\n        if(!root->r){ Node*t=root->l; delete root; return t; }\n        Node*s=minNode(root->r); root->k=s->k; root->r=del(root->r,s->k);\n    }\n    return root;\n}\nint main(){ Node *r=new Node(50); r->l=new Node(30); r->r=new Node(70); r=del(r,50); std::cout<<r->k<<\"\\n\"; }",
+      "java": "public class BSTDelete { static class Node { int k; Node l,r; Node(int k){this.k=k;} }\n    static Node minNode(Node n){ while(n.l!=null) n=n.l; return n; }\n    static Node del(Node root, int k){\n        if(root==null) return null;\n        if(k<root.k) root.l=del(root.l,k);\n        else if(k>root.k) root.r=del(root.r,k);\n        else { if(root.l==null)return root.r; if(root.r==null)return root.l; Node s=minNode(root.r); root.k=s.k; root.r=del(root.r,s.k); }\n        return root;\n    }\n    public static void main(String[] args){ Node r=new Node(50); r.l=new Node(30); r.r=new Node(70); r=del(r,50); System.out.println(r.k); } }",
+      "python": "class Node:\n    def __init__(self, k, l=None, r=None): self.k, self.l, self.r = k, l, r\ndef bst_delete(root, k):\n    if root is None: return None\n    if k < root.k: root.l = bst_delete(root.l, k)\n    elif k > root.k: root.r = bst_delete(root.r, k)\n    else:\n        if not root.l: return root.r\n        if not root.r: return root.l\n        s = root.r\n        while s.l: s = s.l\n        root.k = s.k\n        root.r = bst_delete(root.r, s.k)\n    return root\nr = bst_delete(Node(50, Node(30), Node(70)), 50)\nprint(r.k)"
+    },
+    "complexity": {
+      "time_best": "O(log n)",
+      "time_average": "O(log n)",
+      "time_worst": "O(n) skewed",
+      "space": "O(h) stack",
+      "explanation": "Single descent plus at most one successor lookup down the right subtree."
+    },
+    "advantages": [
+      "Preserves BST invariant cleanly in all 3 cases."
+    ],
+    "disadvantages": [
+      "Repeatedly replacing with inorder successor alone can slightly skew height over time."
+    ],
+    "applications": [
+      "Ordered set/map implementations."
+    ],
+    "common_mistakes": [
+      "Deleting the successor from `root.left` instead of `root.right`."
+    ],
+    "faqs": [
+      {
+        "q": "Can I use the inorder predecessor instead of successor?",
+        "a": "Yes—the maximum node of the left subtree works identically."
+      }
+    ],
+    "revision_summary": [
+      "3 cases: 0 children (remove), 1 child (promote), 2 children (swap w/ inorder successor & delete)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

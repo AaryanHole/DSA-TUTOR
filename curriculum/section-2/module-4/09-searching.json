@@ -1,0 +1,106 @@
+{
+  "doc_id": "sec2-mod4-t09-searching",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 9,
+  "slug": "searching",
+  "title": "Searching",
+  "syllabus_exact": "Searching.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Explain why binary search is inefficient on plain linked lists."
+  ],
+  "tags": [
+    "linked-list",
+    "searching",
+    "linear-search"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t08-traversal"
+  ],
+  "visualizer_id": "linked-list",
+  "content": {
+    "introduction": "Searching a linked list always falls back to linear traversal—even when the list is sorted!",
+    "definition": "Linked list search walks sequentially from `head`, comparing each node's `data` to `target`, returning the node/index or `NULL`/`-1` if absent.",
+    "detailed_explanation": "Why can't we use Binary Search effectively? Because jumping to the middle node `mid` takes O(n) traversal instead of O(1) index math. That destroys Binary Search's O(log n) advantage (finding the middle across levels totals O(n)).",
+    "intuitive_explanation": "You cannot flip directly to the middle clue in a treasure hunt—you must follow the clues in order.",
+    "working_principle": "Compare `curr->data == target` at each step while walking `curr = curr->next`.",
+    "terminology": [
+      {
+        "term": "Sequential Access",
+        "meaning": "Must visit earlier nodes to reach later ones."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Search for 30 in 10 → 20 → 30",
+        "description": "Checks 10, 20, 30 → returns index 2."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(n)",
+      "time_worst": "O(n)",
+      "space": "O(1)",
+      "explanation": "Lack of random access forces linear scan."
+    },
+    "advantages": [
+      "Works on unsorted and dynamically changing lists."
+    ],
+    "disadvantages": [
+      "O(n) even when sorted."
+    ],
+    "applications": [
+      "Small collision chains in hash tables."
+    ],
+    "common_mistakes": [
+      "Thinking sorting a linked list enables O(log n) binary search."
+    ],
+    "faqs": [
+      {
+        "q": "What structure adds O(log n) search to linked nodes?",
+        "a": "Skip Lists or balanced Binary Search Trees (AVL/Red-Black)."
+      }
+    ],
+    "revision_summary": [
+      "Linked lists support only O(n) linear search.",
+      "No O(1) random access ⇒ no efficient binary search."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "doc_id": "sec2-mod6-t19-linear-probing",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 19,
+  "slug": "linear-probing",
+  "title": "Linear probing",
+  "syllabus_exact": "Linear probing.",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Trace linear probing insertion and explain primary clustering."
+  ],
+  "tags": [
+    "hashing",
+    "linear-probing",
+    "open-addressing"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t18-collision-resolution-using-open-addressing"
+  ],
+  "visualizer_id": "hash-collision",
+  "content": {
+    "introduction": "Linear probing is the simplest open-addressing rule: if slot `h` is taken, just try `h+1`, `h+2`, `h+3`, wrapping around!",
+    "definition": "Linear probing probes `(h(k) + i) % m` for `i = 0, 1, 2, ..., m - 1` until locating an empty slot (insert) or the target key / true empty slot (search).",
+    "detailed_explanation": "Its superpower is unmatched sequential CPU cache locality. Its weakness is **primary clustering**: colliding keys form long contiguous runs of occupied slots, and longer runs grow even faster!",
+    "intuitive_explanation": "Parking in the very next open spot down the street.",
+    "working_principle": "Step +1 modulo `m` on every collision.",
+    "terminology": [
+      {
+        "term": "Primary Clustering",
+        "meaning": "Long contiguous runs of occupied slots that increase average probe length."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "m=7, insert 10, 17, 24",
+        "description": "All hash to 3 → placed at indices 3, 4, 5."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint main(void){ int t[7]={-1,-1,-1,-1,-1,-1,-1}, keys[]={10,17,24}; for(int k=0;k<3;k++){ int idx=keys[k]%7; while(t[idx]!=-1) idx=(idx+1)%7; t[idx]=keys[k]; } for(int i=0;i<7;i++) printf(\"%d \",t[i]); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nint main(){ std::vector<int> t(7,-1); for(int k:{10,17,24}){ int i=k%7; while(t[i]!=-1) i=(i+1)%7; t[i]=k; } for(int x:t) std::cout<<x<<\" \"; }",
+      "java": "import java.util.*;\npublic class LinearProbe { public static void main(String[] args){ int[] t=new int[7]; Arrays.fill(t,-1); for(int k:new int[]{10,17,24}){ int i=k%7; while(t[i]!=-1) i=(i+1)%7; t[i]=k; } System.out.println(Arrays.toString(t)); } }",
+      "python": "def insert_linear(keys, m=7):\n    t = [None] * m\n    for k in keys:\n        i = k % m\n        while t[i] is not None: i = (i + 1) % m\n        t[i] = k\n    return t\nprint(insert_linear([10, 17, 24]))"
+    },
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1) at low α",
+      "time_worst": "O(n)",
+      "space": "O(m)",
+      "explanation": "Primary clustering inflates probe counts sharply once α > 0.7."
+    },
+    "advantages": [
+      "Simplest open addressing.",
+      "Best CPU cache locality."
+    ],
+    "disadvantages": [
+      "Suffers from primary clustering."
+    ],
+    "applications": [
+      "High-speed cache-friendly tables kept below α ≈ 0.5–0.7."
+    ],
+    "common_mistakes": [
+      "Forgetting to stop after `m` probes when searching a completely full table (infinite loop!)."
+    ],
+    "faqs": [
+      {
+        "q": "Does linear probing always find a free slot if one exists?",
+        "a": "Yes! Stepping by +1 visits every single index `0..m-1`."
+      }
+    ],
+    "revision_summary": [
+      "Probe: `(h(k) + i) % m`.",
+      "Great cache locality, suffers primary clustering."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

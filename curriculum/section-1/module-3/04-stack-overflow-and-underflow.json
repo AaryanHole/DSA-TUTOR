@@ -1,0 +1,107 @@
+{
+  "doc_id": "sec1-mod3-t04-stack-overflow-and-underflow",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 4,
+  "slug": "stack-overflow-and-underflow",
+  "title": "Stack overflow and underflow",
+  "syllabus_exact": "Stack overflow and underflow.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Diagnose and prevent stack overflow and underflow conditions."
+  ],
+  "tags": [
+    "stack",
+    "overflow",
+    "underflow",
+    "edge-cases"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t03-push-pop-and-peek-operations"
+  ],
+  "visualizer_id": "stack",
+  "content": {
+    "introduction": "Two classic bugs haunt stack implementations: pushing into a full stack and popping from an empty one.",
+    "definition": "Stack Overflow occurs when attempting to push onto a full stack (or when the runtime call stack runs out of space). Stack Underflow occurs when attempting to pop or peek from an empty stack.",
+    "detailed_explanation": "In a fixed-capacity array stack of size `N`, overflow triggers when `top == N - 1`, and underflow triggers when `top == -1`. In recursive programs, infinite or overly deep recursion exhausts the OS call-stack frame budget, raising a fatal Stack Overflow error (`StackOverflowError` in Java, `RecursionError` in Python, segmentation fault in C/C++).",
+    "intuitive_explanation": "Stacking too many trays until the dispenser jams (overflow) vs reaching into an empty dispenser (underflow).",
+    "working_principle": "Explicit guards `isFull()` before push and `isEmpty()` before pop/peek prevent illegal memory access.",
+    "terminology": [
+      {
+        "term": "Guard Condition",
+        "meaning": "Boundary check performed before mutating a data structure."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Empty Stack Pop",
+        "description": "Popping when `top == -1` would read `A[-1]` (underflow)."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) check",
+      "time_average": "O(1)",
+      "time_worst": "O(1)",
+      "space": "O(1)",
+      "explanation": "A single integer comparison prevents both errors."
+    },
+    "advantages": [
+      "Early boundary errors prevent silent memory corruption."
+    ],
+    "disadvantages": [
+      "Unchecked overflow in C/C++ creates buffer-overflow security vulnerabilities."
+    ],
+    "applications": [
+      "Defensive programming, recursion safety limits, embedded stack monitors."
+    ],
+    "common_mistakes": [
+      "Forgetting that system call-stack overflow can crash a process even with plenty of free heap RAM."
+    ],
+    "faqs": [
+      {
+        "q": "Can a linked-list stack overflow?",
+        "a": "Only when the system completely exhausts available heap memory."
+      }
+    ],
+    "revision_summary": [
+      "Overflow = push on full.",
+      "Underflow = pop/peek on empty."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

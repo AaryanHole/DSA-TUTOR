@@ -1,0 +1,115 @@
+{
+  "doc_id": "sec1-mod1-t12-big-omega-notation",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 12,
+  "slug": "big-omega-notation",
+  "title": "Big-Omega notation",
+  "syllabus_exact": "Big-Omega notation.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "State the formal definition of Big-Omega (Ω) notation.",
+    "Explain what asymptotic lower bounds tell us about algorithm limits."
+  ],
+  "tags": [
+    "big-omega",
+    "asymptotic",
+    "lower-bound"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t11-big-o-notation"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "While Big-O sets a ceiling on how slow an algorithm can grow, Big-Omega (Ω) sets a floor on how fast it can possibly be.",
+    "definition": "A function f(n) is Ω(g(n)) if there exist positive constants c and n₀ such that f(n) ≥ c · g(n) ≥ 0 for all n ≥ n₀.",
+    "detailed_explanation": "Big-Omega captures asymptotic lower bounds. For example, finding the minimum of an unsorted array must inspect every element at least once to be sure it did not miss a smaller value, so any correct algorithm is Ω(n). Comparison-based sorting has a famous lower bound of Ω(n log n) in the worst case—no comparison sort can beat it asymptotically.",
+    "intuitive_explanation": "Big-Omega is like a minimum travel time guarantee: even with zero traffic, driving 120 miles at 60 mph takes at least 2 hours.",
+    "working_principle": "Find constants c > 0 and n₀ ≥ 1 such that c·g(n) stays at or below f(n) for all n ≥ n₀.",
+    "terminology": [
+      {
+        "term": "Lower Bound",
+        "meaning": "A curve that stays at or below the algorithm's runtime for all n ≥ n₀."
+      },
+      {
+        "term": "Optimal Algorithm",
+        "meaning": "An algorithm whose worst-case upper bound matches the problem's theoretical lower bound."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Proof: 5n² + 2n = Ω(n²)",
+        "description": "Choose c = 5, n₀ = 1. For all n ≥ 1: 5n² + 2n ≥ 5n²."
+      },
+      {
+        "title": "Linear Search Lower Bound",
+        "description": "If the target is at index 0, Linear Search finishes in Ω(1) time."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "Often expressed with Ω",
+      "time_average": "Can be lower-bounded with Ω",
+      "time_worst": "Problem lower bounds use Ω (e.g., comparison sort is Ω(n log n))",
+      "space": "Also bounds minimum memory needed",
+      "explanation": "Ω tells you the minimum work required asymptotically."
+    },
+    "advantages": [
+      "Identifies fundamental limits of problems so engineers stop chasing impossible speedups."
+    ],
+    "disadvantages": [
+      "A loose lower bound like Ω(1) gives little practical insight about large worst-case runs."
+    ],
+    "applications": [
+      "Proving optimality of Merge Sort (O(n log n) matches Ω(n log n) comparison bound)."
+    ],
+    "common_mistakes": [
+      "Equating Big-Omega solely with 'best case'. Ω is a lower bound on a function, not a specific input case."
+    ],
+    "faqs": [
+      {
+        "q": "If f(n) = O(g(n)) and f(n) = Ω(g(n)), what does that mean?",
+        "a": "It means f(n) = Θ(g(n))—a tight asymptotic bound!"
+      }
+    ],
+    "revision_summary": [
+      "Big-Omega (Ω): f(n) ≥ c·g(n) for all n ≥ n₀ (asymptotic lower bound).",
+      "Used to state minimum guaranteed work and problem optimality."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

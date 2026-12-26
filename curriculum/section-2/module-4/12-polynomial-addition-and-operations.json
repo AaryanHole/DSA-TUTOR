@@ -1,0 +1,112 @@
+{
+  "doc_id": "sec2-mod4-t12-polynomial-addition-and-operations",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 12,
+  "slug": "polynomial-addition-and-operations",
+  "title": "Polynomial addition and operations",
+  "syllabus_exact": "Polynomial addition and operations.",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Merge two sorted polynomial linked lists to compute their sum in O(m + n) time."
+  ],
+  "tags": [
+    "linked-list",
+    "polynomial",
+    "addition"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t11-polynomial-representation"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Adding two polynomials represented as sorted linked lists uses the exact same two-finger merge idea as Merge Sort!",
+    "definition": "Polynomial addition walks pointers `p` and `q` through two descending-exponent linked lists: copy the higher exponent term, or sum coefficients when exponents match (skipping sums equal to zero).",
+    "detailed_explanation": "Because both lists are sorted descending by `exp`, each pointer advances monotonically until both reach `NULL`. Total work is strictly linear: O(m + n).",
+    "intuitive_explanation": "Merging two sorted grocery receipts—combine matching items, copy unique items straight over.",
+    "working_principle": "Compare `p.exp` vs `q.exp`: if greater, emit `p`; if smaller, emit `q`; if equal, emit `p.coeff + q.coeff` (if non-zero).",
+    "terminology": [
+      {
+        "term": "Like Terms",
+        "meaning": "Terms sharing the exact same exponent."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "(5x²+4x+2) + (5x+5)",
+        "description": "Result: 5x² + 9x + 7."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Term { int c, e; struct Term *next; } Term;\nTerm* new_term(int c, int e){ Term*t=malloc(sizeof(Term)); t->c=c; t->e=e; t->next=NULL; return t; }\nTerm* add_poly(Term *p, Term *q){\n    Term dummy={0,0,NULL}, *tail=&dummy;\n    while(p&&q){\n        if(p->e>q->e){ tail->next=new_term(p->c,p->e); p=p->next; tail=tail->next; }\n        else if(q->e>p->e){ tail->next=new_term(q->c,q->e); q=q->next; tail=tail->next; }\n        else { int s=p->c+q->c; if(s){ tail->next=new_term(s,p->e); tail=tail->next; } p=p->next; q=q->next; }\n    }\n    for(;p;p=p->next){ tail->next=new_term(p->c,p->e); tail=tail->next; }\n    for(;q;q=q->next){ tail->next=new_term(q->c,q->e); tail=tail->next; }\n    return dummy.next;\n}\nint main(void){ Term *p=new_term(5,2); p->next=new_term(2,0); Term *q=new_term(3,1); Term *r=add_poly(p,q); for(;r;r=r->next) printf(\"%dx^%d \",r->c,r->e); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nstruct Term { int c, e; };\nstd::vector<Term> addPoly(const std::vector<Term>& a, const std::vector<Term>& b){\n    std::vector<Term> r; size_t i=0,j=0;\n    while(i<a.size()&&j<b.size()){\n        if(a[i].e>b[j].e) r.push_back(a[i++]);\n        else if(b[j].e>a[i].e) r.push_back(b[j++]);\n        else { int s=a[i].c+b[j].c; if(s) r.push_back({s,a[i].e}); ++i; ++j; }\n    }\n    while(i<a.size()) r.push_back(a[i++]); while(j<b.size()) r.push_back(b[j++]); return r;\n}\nint main(){ for(auto t:addPoly({{5,2},{2,0}},{{3,1}})) std::cout<<t.c<<\"x^\"<<t.e<<\" \"; }",
+      "java": "import java.util.*;\npublic class PolyAdd {\n    static int[] t(int c, int e){ return new int[]{c,e}; }\n    public static List<int[]> add(List<int[]> a, List<int[]> b){\n        List<int[]> r=new ArrayList<>(); int i=0,j=0;\n        while(i<a.size()&&j<b.size()){\n            if(a.get(i)[1]>b.get(j)[1]) r.add(a.get(i++));\n            else if(b.get(j)[1]>a.get(i)[1]) r.add(b.get(j++));\n            else { int s=a.get(i)[0]+b.get(j)[0]; if(s!=0) r.add(t(s,a.get(i)[1])); i++; j++; }\n        }\n        while(i<a.size()) r.add(a.get(i++)); while(j<b.size()) r.add(b.get(j++)); return r;\n    }\n    public static void main(String[] args){ for(int[] x:add(Arrays.asList(t(5,2),t(2,0)),Arrays.asList(t(3,1)))) System.out.print(x[0]+\"x^\"+x[1]+\" \"); }\n}",
+      "python": "def add_poly(a, b):\n    res, i, j = [], 0, 0\n    while i < len(a) and j < len(b):\n        if a[i][1] > b[j][1]: res.append(a[i]); i += 1\n        elif b[j][1] > a[i][1]: res.append(b[j]); j += 1\n        else:\n            s = a[i][0] + b[j][0]\n            if s != 0: res.append((s, a[i][1]))\n            i += 1; j += 1\n    res.extend(a[i:]); res.extend(b[j:])\n    return res\n\nif __name__ == \"__main__\":\n    print(add_poly([(5,2),(2,0)], [(3,1)]))"
+    },
+    "complexity": {
+      "time_best": "O(m + n)",
+      "time_average": "O(m + n)",
+      "time_worst": "O(m + n)",
+      "space": "O(m + n) result",
+      "explanation": "Each term in both lists is inspected exactly once."
+    },
+    "advantages": [
+      "Linear time for arbitrary sparse polynomials."
+    ],
+    "disadvantages": [
+      "Polynomial multiplication takes O(m·n) plus combining terms."
+    ],
+    "applications": [
+      "Symbolic algebra software, signal processing filters."
+    ],
+    "common_mistakes": [
+      "Forgetting to omit terms whose summed coefficient cancels to 0."
+    ],
+    "faqs": [
+      {
+        "q": "How do you subtract polynomials?",
+        "a": "Identical merge pass, using `p.coeff - q.coeff` and negating remaining terms of `q`."
+      }
+    ],
+    "revision_summary": [
+      "Two-pointer merge sorted by descending exponent.",
+      "Time: O(m + n)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

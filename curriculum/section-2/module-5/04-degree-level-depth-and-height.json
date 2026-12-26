@@ -1,0 +1,109 @@
+{
+  "doc_id": "sec2-mod5-t04-degree-level-depth-and-height",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 4,
+  "slug": "degree-level-depth-and-height",
+  "title": "Degree, level, depth and height",
+  "syllabus_exact": "Degree, level, depth and height.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Calculate node degree, tree degree, level, depth, and height accurately."
+  ],
+  "tags": [
+    "tree",
+    "degree",
+    "level",
+    "depth",
+    "height"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t03-root-parent-child-sibling-and-leaf-nodes"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Performance of every tree algorithm—BST, AVL, Heap—depends directly on tree height.",
+    "definition": "Degree of a node is its number of children. Depth of a node is the number of edges from root down to that node (root depth = 0). Height of a node is the longest edge path down to a leaf (leaf height = 0). Level is depth + 1 (or depth in 0-indexed convention).",
+    "detailed_explanation": "Tree height = height of the root (note: empty tree height is -1 in edge-count convention). Tree degree = maximum node degree across the tree. Crucially, depth counts **down from root** while height counts **up from the deepest leaf**.",
+    "intuitive_explanation": "Depth is how deep a diver is below the surface (root). Height is how tall a ladder reaches up from the ground (deepest leaf).",
+    "working_principle": "Height(node) = 1 + max(Height(child)) with Height(NULL) = -1.",
+    "terminology": [
+      {
+        "term": "Edge-Count Convention",
+        "meaning": "Single node has height 0 and depth 0; empty tree has height -1."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Balanced Binary Tree with 7 nodes",
+        "description": "Edge height = 2, max depth = 2, tree degree = 2."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(n)",
+      "time_average": "O(n) to compute tree height",
+      "time_worst": "O(n)",
+      "space": "O(h) stack",
+      "explanation": "Every node must be visited to know the deepest leaf."
+    },
+    "advantages": [
+      "Directly predicts BST/AVL/Heap time complexity."
+    ],
+    "disadvantages": [
+      "Always check whether a textbook uses edge-count (leaf=0) or node-count (leaf=1) height!"
+    ],
+    "applications": [
+      "AVL balance factor = height(left) - height(right)."
+    ],
+    "common_mistakes": [
+      "Using node count for one side and edge count for another when computing balance factors."
+    ],
+    "faqs": [
+      {
+        "q": "What is the minimum height of a binary tree with n nodes?",
+        "a": "⌊log₂(n)⌋ edges (perfectly/completely filled levels)."
+      }
+    ],
+    "revision_summary": [
+      "Depth = edges from root DOWN.",
+      "Height = max edges to leaf UP.",
+      "AVL relies on height difference ≤ 1."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

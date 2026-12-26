@@ -1,0 +1,106 @@
+{
+  "doc_id": "sec2-mod4-t10-comparison-of-linked-list-types",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 10,
+  "slug": "comparison-of-linked-list-types",
+  "title": "Comparison of linked list types",
+  "syllabus_exact": "Comparison of linked list types.",
+  "topic_type": "comparison",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Compare Singly, Doubly, and Circular linked lists across memory, traversal, and mutation cost."
+  ],
+  "tags": [
+    "linked-list",
+    "comparison"
+  ],
+  "prerequisites": [
+    "sec2-mod4-t03-singly-linked-lists",
+    "sec2-mod4-t04-doubly-linked-lists",
+    "sec2-mod4-t05-circular-linked-lists"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Choosing between Singly, Doubly, and Circular linked lists comes down to pointer memory versus traversal flexibility.",
+    "definition": "Comparison of SLL (1 pointer, forward, NULL-ended), DLL (2 pointers, bidirectional, NULL-ended), and CLL (tail links to head, cyclic).",
+    "detailed_explanation": "SLL uses the least memory (1 pointer/node) and suits stacks and hash buckets. DLL adds `prev` so you can walk backward and delete any given node in O(1)—ideal for LRU caches and editors. CLL eliminates `NULL` ends so round-robin schedulers loop smoothly forever.",
+    "intuitive_explanation": "One-way street (SLL), two-way boulevard (DLL), or roundabout (CLL).",
+    "working_principle": "Match required navigation direction and deletion pattern to the minimal pointer count.",
+    "terminology": [
+      {
+        "term": "Pointer Overhead",
+        "meaning": "Extra bytes per node spent strictly on link addresses."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Hash Chaining",
+        "description": "SLL suffices because buckets are tiny and only scanned forward."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) head ops",
+      "time_average": "O(n) search for all three",
+      "time_worst": "O(n) search",
+      "space": "SLL: 1 ptr/node; DLL: 2 ptr/node; CLL: 1 or 2 ptr/node",
+      "explanation": "All share O(n) random access; they differ in pointer count and end connectivity."
+    },
+    "advantages": [
+      "Clear trade-off between simplicity, memory, and bidirectional/cyclic access."
+    ],
+    "disadvantages": [
+      "All suffer weaker cache locality than contiguous arrays."
+    ],
+    "applications": [
+      "Systems design, OS kernels, caches, schedulers."
+    ],
+    "common_mistakes": [
+      "Defaulting to DLL when forward-only SLL meets every requirement."
+    ],
+    "faqs": [
+      {
+        "q": "Which linked list can delete a given node pointer in O(1)?",
+        "a": "Doubly linked list directly (using `node->prev`)."
+      }
+    ],
+    "revision_summary": [
+      "SLL = leanest; DLL = bidirectional + O(1) delete; CLL = endless loop."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

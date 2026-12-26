@@ -1,0 +1,118 @@
+{
+  "doc_id": "sec1-mod2-t02-one-dimensional-arrays",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 2,
+  "slug": "one-dimensional-arrays",
+  "title": "One-dimensional arrays",
+  "syllabus_exact": "One-dimensional arrays.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Declare, initialize, and traverse 1D arrays across C, C++, Java, and Python.",
+    "Compute byte address of any element in a 1D array."
+  ],
+  "tags": [
+    "arrays",
+    "1d-array",
+    "indexing"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t01-introduction-to-arrays"
+  ],
+  "visualizer_id": "array-memory",
+  "content": {
+    "introduction": "A one-dimensional (1D) array is the simplest indexed collection—a single numbered row of values.",
+    "definition": "A one-dimensional array organizes elements along a single axis using one index `i`, mapping `A[i]` to address `Base + (i - LB) × Size` (where LB is the lower bound, usually 0).",
+    "detailed_explanation": "For 0-based indexing, `Address(A[i]) = Base + i × sizeof(element)`. If an `int` takes 4 bytes and `Base = 1000`, then `A[0]` is at 1000, `A[1]` at 1004, and `A[5]` at 1020. Traversing sequentially touches every element once in O(n) time with maximal cache efficiency.",
+    "intuitive_explanation": "A single shelf with numbered slots from 0 to n - 1.",
+    "working_principle": "Allocate `n` consecutive slots; read/write any slot directly using its offset.",
+    "terminology": [
+      {
+        "term": "Base Address",
+        "meaning": "Memory address of the very first element A[0]."
+      },
+      {
+        "term": "Element Size (w)",
+        "meaning": "Number of bytes occupied by a single element."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Address Calculation",
+        "description": "Base = 2000, w = 4 bytes, index i = 7 → 2000 + 7×4 = 2028."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint main(void) {\n    int a[5] = {10, 20, 30, 40, 50};\n    int sum = 0;\n    for (int i = 0; i < 5; i++) sum += a[i];\n    printf(\"Sum=%d\\n\", sum);\n    return 0;\n}",
+      "cpp": "#include <iostream>\nint main() {\n    int a[5] = {10, 20, 30, 40, 50};\n    int sum = 0;\n    for (int x : a) sum += x;\n    std::cout << \"Sum=\" << sum << \"\\n\";\n}",
+      "java": "public class OneDArray {\n    public static void main(String[] args) {\n        int[] a = {10, 20, 30, 40, 50};\n        int sum = 0;\n        for (int x : a) sum += x;\n        System.out.println(\"Sum=\" + sum);\n    }\n}",
+      "python": "a = [10, 20, 30, 40, 50]\nprint(\"Sum=\", sum(a))"
+    },
+    "complexity": {
+      "time_best": "O(1) access",
+      "time_average": "O(n) traversal",
+      "time_worst": "O(n) traversal",
+      "space": "O(n)",
+      "explanation": "One index formula handles access in constant time; summing all n items visits each once."
+    },
+    "advantages": [
+      "Simplest structure to allocate and traverse.",
+      "Direct O(1) index calculation."
+    ],
+    "disadvantages": [
+      "Single dimension cannot directly model grids without index arithmetic."
+    ],
+    "applications": [
+      "Storing scores, sensor readings, audio samples, and prefix sums."
+    ],
+    "common_mistakes": [
+      "Forgetting bounds checks in C/C++, causing undefined behavior."
+    ],
+    "faqs": [
+      {
+        "q": "How is Python's list different from a C array?",
+        "a": "Python's list is a dynamic array of object references, whereas a C array stores tightly packed values of one fixed type."
+      }
+    ],
+    "revision_summary": [
+      "1D address formula: Base + i × w (0-based).",
+      "Traversal is O(n); random access is O(1)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

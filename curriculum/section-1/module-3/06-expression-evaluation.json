@@ -1,0 +1,118 @@
+{
+  "doc_id": "sec1-mod3-t06-expression-evaluation",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 6,
+  "slug": "expression-evaluation",
+  "title": "Expression evaluation",
+  "syllabus_exact": "Expression evaluation.",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Evaluate postfix expressions accurately using a value stack."
+  ],
+  "tags": [
+    "stack",
+    "expression-evaluation",
+    "postfix"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t05-applications-of-stacks"
+  ],
+  "visualizer_id": "infix-postfix",
+  "content": {
+    "introduction": "Computers hate ambiguity in math formulas. Evaluating postfix expressions with a stack eliminates parentheses and precedence rules completely.",
+    "definition": "Expression evaluation computes the numerical value of an arithmetic formula. Postfix evaluation scans tokens left-to-right, pushing operands and popping two operands whenever an operator is seen.",
+    "detailed_explanation": "For non-commutative operators (`-`, `/`, `^`), **operand order is critical**: the first popped value is the RIGHT operand (`b`), and the second popped value is the LEFT operand (`a`), so compute `a op b`. After scanning all tokens, the stack holds exactly one value: the final answer.",
+    "intuitive_explanation": "Put numbers on a workbench; every time you see `+` or `*`, pick up the top two numbers, combine them, and put the answer right back on top.",
+    "working_principle": "Operand → push. Operator → pop `b`, pop `a`, push `a op b`.",
+    "terminology": [
+      {
+        "term": "Operand Order",
+        "meaning": "First pop is right operand `b`; second pop is left operand `a`."
+      }
+    ],
+    "pseudocode": "ALGORITHM EvalPostfix(tokens)\n  for token in tokens do\n    if token is number then push(token)\n    else b <- pop(); a <- pop(); push(apply(a, token, b))\n  return pop()",
+    "examples": [
+      {
+        "title": "Evaluate 5 3 - 2 *",
+        "description": "push 5, push 3, pop 3 & 5 → 5-3=2, push 2, push 2 → 2*2 = 4."
+      }
+    ],
+    "dry_run": [
+      "5→[5]",
+      "3→[5,3]",
+      "- → b=3,a=5, 5-3=2 → [2]",
+      "2→[2,2]",
+      "* → 2*2=4 → [4]"
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\nint eval_postfix(const char *tokens[], int n) {\n    int st[100], top = -1;\n    for (int i = 0; i < n; i++) {\n        const char *t = tokens[i];\n        if ((t[0]=='+'||t[0]=='-'||t[0]=='*'||t[0]=='/') && t[1]=='\\0') {\n            int b = st[top--], a = st[top--];\n            if (t[0]=='+') st[++top]=a+b; else if (t[0]=='-') st[++top]=a-b;\n            else if (t[0]=='*') st[++top]=a*b; else st[++top]=a/b;\n        } else st[++top] = atoi(t);\n    }\n    return st[top];\n}\nint main(void) { const char *tok[]={\"5\",\"3\",\"-\",\"2\",\"*\"}; printf(\"%d\\n\", eval_postfix(tok,5)); return 0; }",
+      "cpp": "#include <iostream>\n#include <stack>\n#include <string>\n#include <vector>\nint evalPostfix(const std::vector<std::string>& tok) {\n    std::stack<int> st;\n    for (const auto& t : tok) {\n        if (t==\"+\"||t==\"-\"||t==\"*\"||t==\"/\") {\n            int b=st.top(); st.pop(); int a=st.top(); st.pop();\n            st.push(t==\"+\"?a+b:t==\"-\"?a-b:t==\"*\"?a*b:a/b);\n        } else st.push(std::stoi(t));\n    }\n    return st.top();\n}\nint main() { std::cout << evalPostfix({\"5\",\"3\",\"-\",\"2\",\"*\"}) << \"\\n\"; }",
+      "java": "import java.util.*;\npublic class EvalPostfix {\n    public static int eval(String[] tok) {\n        Deque<Integer> st = new ArrayDeque<>();\n        for (String t : tok) {\n            if (\"+-*/\".contains(t) && t.length()==1) {\n                int b = st.pop(), a = st.pop();\n                st.push(t.equals(\"+\")?a+b:t.equals(\"-\")?a-b:t.equals(\"*\")?a*b:a/b);\n            } else st.push(Integer.parseInt(t));\n        }\n        return st.pop();\n    }\n    public static void main(String[] args) { System.out.println(eval(new String[]{\"5\",\"3\",\"-\",\"2\",\"*\"})); }\n}",
+      "python": "def eval_postfix(tokens):\n    st = []\n    for t in tokens:\n        if t in {\"+\", \"-\", \"*\", \"/\"}:\n            b, a = st.pop(), st.pop()\n            st.append(a+b if t==\"+\" else a-b if t==\"-\" else a*b if t==\"*\" else int(a/b))\n        else:\n            st.append(int(t))\n    return st[0]\n\nif __name__ == \"__main__\":\n    print(eval_postfix([\"5\", \"3\", \"-\", \"2\", \"*\"]))"
+    },
+    "complexity": {
+      "time_best": "O(n)",
+      "time_average": "O(n)",
+      "time_worst": "O(n)",
+      "space": "O(n)",
+      "explanation": "Each token is pushed or popped at most once in a single left-to-right pass."
+    },
+    "advantages": [
+      "Parenthesis-free, single-pass O(n) evaluation."
+    ],
+    "disadvantages": [
+      "Less intuitive for humans to read directly."
+    ],
+    "applications": [
+      "Calculators (HP RPN), JVM bytecode execution, Python VM stack machine."
+    ],
+    "common_mistakes": [
+      "Computing `b - a` instead of `a - b`."
+    ],
+    "faqs": [
+      {
+        "q": "What if more than one value remains on the stack at the end?",
+        "a": "The input postfix expression was malformed (too many operands)."
+      }
+    ],
+    "revision_summary": [
+      "First pop = right operand (b), second pop = left operand (a).",
+      "O(n) time, O(n) space."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "doc_id": "sec2-mod4-t01-introduction-to-linked-lists",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-4",
+  "module_title": "Module 4: Linked Lists",
+  "topic_number": 1,
+  "slug": "introduction-to-linked-lists",
+  "title": "Introduction to linked lists",
+  "syllabus_exact": "Introduction to linked lists.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Contrast contiguous arrays with pointer-linked nodes.",
+    "Explain when linked lists outperform arrays."
+  ],
+  "tags": [
+    "linked-list",
+    "dynamic",
+    "linear"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t06-static-and-dynamic-data-structures"
+  ],
+  "visualizer_id": "linked-list",
+  "content": {
+    "introduction": "When data grows unpredictably and frequent insertions/deletions occur at the front or middle, shifting arrays hurts—linked lists solve that by chaining nodes with pointers.",
+    "definition": "A linked list is a dynamic linear data structure made of nodes stored anywhere on the heap, where each node contains data and a pointer/reference to the next node.",
+    "detailed_explanation": "Unlike arrays, linked lists do NOT occupy contiguous memory. Insertion or deletion at a known node simply rewires one or two pointers in O(1) time with zero shifting. The trade-off: you lose O(1) random access (reaching index `i` requires walking `i` links in O(n)), pay extra memory per node for pointers, and get poorer CPU cache locality.",
+    "intuitive_explanation": "A treasure hunt where each clue holds a small prize (data) plus the address of the next clue (pointer).",
+    "working_principle": "Maintain a `head` pointer to the first node; follow `.next` links until reaching `NULL`/`None`.",
+    "terminology": [
+      {
+        "term": "Head",
+        "meaning": "Pointer to the first node in the list (NULL if empty)."
+      },
+      {
+        "term": "Pointer / Link",
+        "meaning": "Memory address connecting one node to the next."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "10 → 20 → 30 → NULL",
+        "description": "Three non-contiguous heap nodes linked sequentially."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) head insert/delete",
+      "time_average": "O(n) access/search",
+      "time_worst": "O(n) access/search",
+      "space": "O(n) + pointer overhead",
+      "explanation": "No contiguous layout means no address formula—traversal follows links one by one."
+    },
+    "advantages": [
+      "Dynamic sizing with no upfront capacity.",
+      "O(1) insert/delete at head or known node."
+    ],
+    "disadvantages": [
+      "O(n) random access.",
+      "Extra pointer memory per node; cache-unfriendly."
+    ],
+    "applications": [
+      "Stacks, queues, adjacency lists, hash chaining, LRU caches, memory allocators."
+    ],
+    "common_mistakes": [
+      "Losing the `head` pointer and leaking the entire list in C/C++."
+    ],
+    "faqs": [
+      {
+        "q": "Why do arrays often beat linked lists in benchmarks?",
+        "a": "Because contiguous array elements hit CPU L1/L2 cache lines while linked-list nodes trigger pointer-chasing cache misses."
+      }
+    ],
+    "revision_summary": [
+      "Dynamic, non-contiguous, pointer-chained nodes.",
+      "O(1) head edits; O(n) random access."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

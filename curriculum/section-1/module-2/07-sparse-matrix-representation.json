@@ -1,0 +1,124 @@
+{
+  "doc_id": "sec1-mod2-t07-sparse-matrix-representation",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 7,
+  "slug": "sparse-matrix-representation",
+  "title": "Sparse matrix representation",
+  "syllabus_exact": "Sparse matrix representation.",
+  "topic_type": "data_structure",
+  "difficulty": "intermediate",
+  "estimated_minutes": 14,
+  "learning_objectives": [
+    "Construct Triplet (COO) and CSR representations of a sparse matrix.",
+    "Convert between dense 2D array and triplet form."
+  ],
+  "tags": [
+    "sparse-matrix",
+    "triplet",
+    "coo",
+    "csr"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t06-sparse-matrices"
+  ],
+  "visualizer_id": "sparse-matrix",
+  "content": {
+    "introduction": "Once you know a matrix is sparse, you need a compact format to store its non-zero values cleanly.",
+    "definition": "The standard textbook sparse matrix representation is the Triplet (3-tuple / Coordinate List, COO) form, storing `(row, col, value)` for every non-zero element, preceded by a header `(total_rows, total_cols, non_zero_count)`.",
+    "detailed_explanation": "Triplet form is easy to construct and works well for matrices being edited. For fast matrix-vector multiplication, production libraries use Compressed Sparse Row (CSR), which replaces the full `row` array with a compact `row_ptr` offset array. Linked-list representations are another option when non-zero elements are inserted/deleted dynamically.",
+    "intuitive_explanation": "Think of an inventory sheet: instead of listing every empty shelf, write `(aisle, slot, item_count)` only for stocked shelves.",
+    "working_principle": "Scan the dense matrix row by row; whenever `M[i][j] != 0`, append `(i, j, M[i][j])` to the triplet table.",
+    "terminology": [
+      {
+        "term": "Triplet / COO",
+        "meaning": "List of (row, col, value) tuples for non-zero cells."
+      },
+      {
+        "term": "CSR (Compressed Sparse Row)",
+        "meaning": "Stores values, col_indices, and row_ptr offsets for fast row slicing."
+      }
+    ],
+    "pseudocode": "ALGORITHM ToTriplet(M, R, C)\n  triplets <- [(R, C, 0)]\n  for i <- 0 to R - 1 do\n    for j <- 0 to C - 1 do\n      if M[i][j] != 0 then\n        triplets.append((i, j, M[i][j]))\n  triplets[0].value <- len(triplets) - 1\n  return triplets",
+    "examples": [
+      {
+        "title": "3×3 Matrix [[0,0,5],[0,8,0],[3,0,0]]",
+        "description": "Triplets: (3,3,3), (0,2,5), (1,1,8), (2,0,3)."
+      }
+    ],
+    "dry_run": [
+      "(0,2)=5 → append.",
+      "(1,1)=8 → append.",
+      "(2,0)=3 → append.",
+      "Header updated to (3,3,3)."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\ntypedef struct { int r, c, val; } Triplet;\nint main(void) {\n    int m[3][3] = {{0,0,5},{0,8,0},{3,0,0}};\n    Triplet t[10]; int k = 1;\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 3; j++)\n            if (m[i][j] != 0) t[k++] = (Triplet){i, j, m[i][j]};\n    t[0] = (Triplet){3, 3, k - 1};\n    for (int i = 0; i < k; i++) printf(\"(%d,%d,%d)\\n\", t[i].r, t[i].c, t[i].val);\n    return 0;\n}",
+      "cpp": "#include <iostream>\n#include <tuple>\n#include <vector>\nint main() {\n    std::vector<std::vector<int>> m = {{0,0,5},{0,8,0},{3,0,0}};\n    std::vector<std::tuple<int,int,int>> t;\n    for (int i = 0; i < 3; ++i)\n        for (int j = 0; j < 3; ++j)\n            if (m[i][j] != 0) t.emplace_back(i, j, m[i][j]);\n    for (auto [r,c,v] : t) std::cout << \"(\" << r << \",\" << c << \",\" << v << \")\\n\";\n}",
+      "java": "import java.util.*;\npublic class SparseTriplet {\n    public static void main(String[] args) {\n        int[][] m = {{0,0,5},{0,8,0},{3,0,0}};\n        List<int[]> t = new ArrayList<>();\n        for (int i = 0; i < m.length; i++)\n            for (int j = 0; j < m[i].length; j++)\n                if (m[i][j] != 0) t.add(new int[]{i, j, m[i][j]});\n        for (int[] e : t) System.out.println(\"(\" + e[0] + \",\" + e[1] + \",\" + e[2] + \")\");\n    }\n}",
+      "python": "def to_triplets(matrix):\n    rows, cols = len(matrix), len(matrix[0]) if matrix else 0\n    items = [(r, c, val) for r, row in enumerate(matrix) for c, val in enumerate(row) if val != 0]\n    return {\"rows\": rows, \"cols\": cols, \"nnz\": len(items), \"triplets\": items}\n\nif __name__ == \"__main__\":\n    print(to_triplets([[0,0,5],[0,8,0],[3,0,0]]))"
+    },
+    "complexity": {
+      "time_best": "O(R × C) conversion",
+      "time_average": "O(R × C) conversion",
+      "time_worst": "O(R × C) conversion",
+      "space": "O(nnz)",
+      "explanation": "One dense scan finds all non-zeros; resulting storage scales linearly with nnz."
+    },
+    "advantages": [
+      "Simple, readable triplet format.",
+      "CSR powers high-speed scientific computing."
+    ],
+    "disadvantages": [
+      "Adding new non-zero entries in CSR is expensive compared to COO."
+    ],
+    "applications": [
+      "SciPy sparse matrices, graph adjacency compression, recommender ratings."
+    ],
+    "common_mistakes": [
+      "Forgetting the header metadata `(rows, cols, nnz)`, making reconstruction ambiguous."
+    ],
+    "faqs": [
+      {
+        "q": "Which is better for matrix multiplication: COO or CSR?",
+        "a": "CSR, because rows are already grouped contiguously in memory."
+      }
+    ],
+    "revision_summary": [
+      "Triplet = (row, col, value) + header (R, C, nnz).",
+      "CSR compresses row indices into an offset pointer array."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

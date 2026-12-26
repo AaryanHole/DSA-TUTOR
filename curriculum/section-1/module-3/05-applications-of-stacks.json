@@ -1,0 +1,113 @@
+{
+  "doc_id": "sec1-mod3-t05-applications-of-stacks",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-3",
+  "module_title": "Module 3: Stacks and Queues",
+  "topic_number": 5,
+  "slug": "applications-of-stacks",
+  "title": "Applications of stacks",
+  "syllabus_exact": "Applications of stacks.",
+  "topic_type": "application",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Match real software features to stack LIFO semantics.",
+    "Trace balanced parenthesis validation."
+  ],
+  "tags": [
+    "stack",
+    "applications",
+    "parentheses"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t03-push-pop-and-peek-operations"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Whenever a problem has nested pairs, undo histories, or reversal requirements, a stack is usually the exact right tool.",
+    "definition": "Classic stack applications include expression conversion/evaluation, balanced delimiter checking, string reversal, undo/redo mechanisms, browser history, function call management, and backtracking/DFS.",
+    "detailed_explanation": "Balanced parenthesis checking scans each character: push opening brackets `(`, `[`, `{`; on a closing bracket, pop and verify it matches the corresponding opener. If the stack is empty on a close bracket, mismatched on pop, or non-empty at the end, the expression is invalid.",
+    "intuitive_explanation": "Nested boxes: you must close the innermost box you opened most recently before closing an outer box.",
+    "working_principle": "Push pending context; pop to resolve the most recent open context.",
+    "terminology": [
+      {
+        "term": "Delimiter Matching",
+        "meaning": "Verifying every opening bracket closes in strict LIFO order."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "{[()]}",
+        "description": "Push {, [, (. Match ) with (, ] with [, } with {. Stack empty → Valid!"
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint is_balanced(const char *s) {\n    char st[100]; int top = -1;\n    for (int i = 0; s[i]; i++) {\n        char c = s[i];\n        if (c=='('||c=='['||c=='{') st[++top] = c;\n        else if (c==')'||c==']'||c=='}') {\n            if (top < 0) return 0;\n            char o = st[top--];\n            if ((c==')'&&o!='(')||(c==']'&&o!='[')||(c=='}'&&o!='{')) return 0;\n        }\n    }\n    return top == -1;\n}\nint main(void) { printf(\"%d\\n\", is_balanced(\"{[()]}\")); return 0; }",
+      "cpp": "#include <iostream>\n#include <stack>\n#include <string>\nbool isBalanced(const std::string& s) {\n    std::stack<char> st;\n    for (char c : s) {\n        if (c=='('||c=='['||c=='{') st.push(c);\n        else if (c==')'||c==']'||c=='}') {\n            if (st.empty()) return false;\n            char o = st.top(); st.pop();\n            if ((c==')'&&o!='(')||(c==']'&&o!='[')||(c=='}'&&o!='{')) return false;\n        }\n    }\n    return st.empty();\n}\nint main() { std::cout << isBalanced(\"{[()]}\") << \"\\n\"; }",
+      "java": "import java.util.*;\npublic class Balanced {\n    public static boolean isBalanced(String s) {\n        Deque<Character> st = new ArrayDeque<>();\n        for (char c : s.toCharArray()) {\n            if (c=='('||c=='['||c=='{') st.push(c);\n            else if (c==')'||c==']'||c=='}') {\n                if (st.isEmpty()) return false;\n                char o = st.pop();\n                if ((c==')'&&o!='(')||(c==']'&&o!='[')||(c=='}'&&o!='{')) return false;\n            }\n        }\n        return st.isEmpty();\n    }\n    public static void main(String[] args) { System.out.println(isBalanced(\"{[()]}\")); }\n}",
+      "python": "def is_balanced(s: str) -> bool:\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    st = []\n    for c in s:\n        if c in \"([{\": st.append(c)\n        elif c in pairs:\n            if not st or st.pop() != pairs[c]: return False\n    return not st\n\nif __name__ == \"__main__\":\n    print(is_balanced(\"{[()]}\"))"
+    },
+    "complexity": {
+      "time_best": "O(1) early mismatch",
+      "time_average": "O(n)",
+      "time_worst": "O(n)",
+      "space": "O(n)",
+      "explanation": "Single linear scan pushing at most n opening brackets."
+    },
+    "advantages": [
+      "Single-pass O(n) syntax verification."
+    ],
+    "disadvantages": [
+      "Handles nested structure, not arbitrary non-nested graphs."
+    ],
+    "applications": [
+      "Code editors, compilers, text undo stacks, DFS traversal."
+    ],
+    "common_mistakes": [
+      "Forgetting to verify the stack is empty at the end (missing `((` error)."
+    ],
+    "faqs": [
+      {
+        "q": "How does Undo/Redo use stacks?",
+        "a": "With two stacks: Undo pops from history stack and pushes to redo stack; Redo does the reverse."
+      }
+    ],
+    "revision_summary": [
+      "Parentheses matching runs in O(n) time and O(n) space.",
+      "Two stacks power Undo/Redo."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "doc_id": "sec1-mod2-t09-binary-search",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 9,
+  "slug": "binary-search",
+  "title": "Binary search",
+  "syllabus_exact": "Binary search.",
+  "topic_type": "algorithm",
+  "difficulty": "beginner",
+  "estimated_minutes": 15,
+  "learning_objectives": [
+    "Implement iterative and recursive binary search safely.",
+    "Prove why binary search runs in O(log n) time."
+  ],
+  "tags": [
+    "searching",
+    "binary-search",
+    "divide-and-conquer"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t08-linear-search"
+  ],
+  "visualizer_id": "search",
+  "content": {
+    "introduction": "Binary search cuts the remaining search space in half at every single comparison—searching 1 billion sorted items in at most 30 steps.",
+    "definition": "Binary search is a divide-and-conquer algorithm that locates a target value in a sorted array by repeatedly comparing it to the middle element and discarding the irrelevant half.",
+    "detailed_explanation": "Maintain search bounds `[low, high]`. Compute `mid = low + (high - low) / 2` (avoiding integer overflow of `(low + high) / 2` in C/C++/Java!). If `A[mid] == target`, return `mid`. If `target < A[mid]`, set `high = mid - 1`; otherwise set `low = mid + 1`. Repeat while `low <= high`. Each step halves `high - low + 1`, so at most `⌊log₂(n)⌋ + 1` comparisons are needed.",
+    "intuitive_explanation": "Guessing a number between 1 and 100 when told 'higher' or 'lower': always guess the midpoint (50, then 25 or 75, ...) to finish in at most 7 guesses.",
+    "working_principle": "Maintain the invariant that if `target` exists, it lies within `[low, high]`.",
+    "terminology": [
+      {
+        "term": "Midpoint Overflow Safe",
+        "meaning": "Formula `low + (high - low) / 2` prevents signed integer overflow."
+      },
+      {
+        "term": "Search Space",
+        "meaning": "Active slice `[low, high]` still possibly containing target."
+      }
+    ],
+    "pseudocode": "ALGORITHM BinarySearch(A[0..n-1], target)\n  low <- 0; high <- n - 1\n  while low <= high do\n    mid <- low + floor((high - low) / 2)\n    if A[mid] == target then return mid\n    else if target < A[mid] then high <- mid - 1\n    else low <- mid + 1\n  return -1",
+    "examples": [
+      {
+        "title": "Find 23 in [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]",
+        "description": "Finds 23 at index 5 in just 2 comparisons!"
+      }
+    ],
+    "dry_run": [
+      "low=0, high=9 → mid=4, A[4]=16 < 23 → low=5.",
+      "low=5, high=9 → mid=7, A[7]=56 > 23 → high=6.",
+      "low=5, high=6 → mid=5, A[5]=23 == 23 → return 5."
+    ],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint binary_search(const int a[], int n, int target) {\n    int low = 0, high = n - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (a[mid] == target) return mid;\n        if (target < a[mid]) high = mid - 1;\n        else low = mid + 1;\n    }\n    return -1;\n}\nint main(void) { int a[]={2,5,8,12,16,23,38,56,72,91}; printf(\"%d\\n\", binary_search(a,10,23)); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nint binarySearch(const std::vector<int>& a, int target) {\n    int low = 0, high = static_cast<int>(a.size()) - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (a[mid] == target) return mid;\n        if (target < a[mid]) high = mid - 1;\n        else low = mid + 1;\n    }\n    return -1;\n}\nint main() { std::cout << binarySearch({2,5,8,12,16,23,38,56,72,91}, 23) << \"\\n\"; }",
+      "java": "public class BinarySearch {\n    public static int binarySearch(int[] a, int target) {\n        int low = 0, high = a.length - 1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (a[mid] == target) return mid;\n            if (target < a[mid]) high = mid - 1;\n            else low = mid + 1;\n        }\n        return -1;\n    }\n    public static void main(String[] args) { System.out.println(binarySearch(new int[]{2,5,8,12,16,23,38,56,72,91}, 23)); }\n}",
+      "python": "def binary_search(arr, target):\n    low, high = 0, len(arr) - 1\n    while low <= high:\n        mid = low + (high - low) // 2\n        if arr[mid] == target:\n            return mid\n        if target < arr[mid]:\n            high = mid - 1\n        else:\n            low = mid + 1\n    return -1\n\nif __name__ == \"__main__\":\n    print(binary_search([2,5,8,12,16,23,38,56,72,91], 23))"
+    },
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(log n)",
+      "time_worst": "O(log n)",
+      "space": "O(1) iterative / O(log n) recursive",
+      "explanation": "Problem size halves each iteration: n / 2^k = 1 ⇒ k = log₂(n)."
+    },
+    "advantages": [
+      "Blazingly fast O(log n) lookup.",
+      "Iterative version uses O(1) space."
+    ],
+    "disadvantages": [
+      "Requires sorted data and O(1) random access (unsuitable for plain linked lists)."
+    ],
+    "applications": [
+      "Databases, git bisect, dictionary lookup, competitive programming."
+    ],
+    "common_mistakes": [
+      "Using `while (low < high)` and missing the final single-element check.",
+      "Forgetting to add/subtract 1 from `mid`, causing infinite loops.",
+      "Integer overflow in `(low + high) / 2`."
+    ],
+    "faqs": [
+      {
+        "q": "What if duplicates exist?",
+        "a": "Standard binary search returns any matching index; tweak bounds to find the first or last occurrence."
+      }
+    ],
+    "revision_summary": [
+      "Requires sorted array + random access.",
+      "Use `mid = low + (high - low) / 2`.",
+      "Best O(1), Avg/Worst O(log n), Iterative Space O(1)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

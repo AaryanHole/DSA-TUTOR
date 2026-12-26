@@ -1,0 +1,110 @@
+{
+  "doc_id": "sec2-mod6-t06-adjacency-list",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 6,
+  "slug": "adjacency-list",
+  "title": "Adjacency list",
+  "syllabus_exact": "Adjacency list.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Construct and traverse an adjacency list in O(V + E) space and time."
+  ],
+  "tags": [
+    "graph",
+    "adjacency-list"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t03-directed-and-undirected-graphs"
+  ],
+  "visualizer_id": "graph-repr",
+  "content": {
+    "introduction": "Most real-world graphs are extraordinarily sparse. An adjacency list stores *only* the edges that actually exist.",
+    "definition": "An adjacency list stores an array/map of `V` lists, where `adj[u]` holds only the actual neighbors (or `(neighbor, weight)` pairs) of vertex `u`.",
+    "detailed_explanation": "Space drops to **O(V + E)**. Iterating neighbors of `u` takes `O(deg(u))`, so full BFS/DFS traversal runs in optimal **O(V + E)** time.",
+    "intuitive_explanation": "A personal contact list—each person lists only their actual friends instead of every human on Earth.",
+    "working_principle": "Append `v` to `adj[u]` (and `u` to `adj[v]` if undirected).",
+    "terminology": [
+      {
+        "term": "Sparse Graph",
+        "meaning": "Graph where |E| ≪ V², where adjacency lists dramatically outperform matrices."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "3-vertex path 0-1-2",
+        "description": "0: [1], 1: [0, 2], 2: [1]."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint main(void){ int adj0[]={1}, adj1[]={0,2}, adj2[]={1}; printf(\"%d %d\\n\", adj1[0], adj1[1]); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nint main(){ std::vector<std::vector<int>> adj={{1},{0,2},{1}}; for(int v:adj[1]) std::cout<<v<<\" \"; }",
+      "java": "import java.util.*;\npublic class AdjList { public static void main(String[] args){ List<List<Integer>> adj = Arrays.asList(Arrays.asList(1),Arrays.asList(0,2),Arrays.asList(1)); System.out.println(adj.get(1)); } }",
+      "python": "adj = {0: [1], 1: [0, 2], 2: [1]}\nprint(adj[1])"
+    },
+    "complexity": {
+      "time_best": "O(1) add edge",
+      "time_average": "O(deg(u)) neighbor scan",
+      "time_worst": "O(V + E) full traversal",
+      "space": "O(V + E)",
+      "explanation": "One list entry per edge (2 per undirected edge)."
+    },
+    "advantages": [
+      "Optimal O(V + E) memory and traversal for sparse graphs."
+    ],
+    "disadvantages": [
+      "Checking if edge `(u, v)` exists takes O(deg(u)) unless using a hash set."
+    ],
+    "applications": [
+      "Social networks, road maps, BFS/DFS, Dijkstra, web graphs."
+    ],
+    "common_mistakes": [
+      "Forgetting isolated vertices with zero edges when initializing `adj`."
+    ],
+    "faqs": [
+      {
+        "q": "Which representation is the default choice in interviews and production?",
+        "a": "Adjacency list—most graphs are sparse."
+      }
+    ],
+    "revision_summary": [
+      "O(V + E) space, O(deg(u)) neighbor scan, optimal BFS/DFS."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

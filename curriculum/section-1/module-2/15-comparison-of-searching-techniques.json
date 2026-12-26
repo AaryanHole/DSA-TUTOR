@@ -1,0 +1,109 @@
+{
+  "doc_id": "sec1-mod2-t15-comparison-of-searching-techniques",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 15,
+  "slug": "comparison-of-searching-techniques",
+  "title": "Comparison of searching techniques",
+  "syllabus_exact": "Comparison of searching techniques.",
+  "topic_type": "comparison",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Compare linear, binary, BST, and hash-based searching.",
+    "Choose the optimal search method for a given workload."
+  ],
+  "tags": [
+    "searching",
+    "comparison",
+    "complexity"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t08-linear-search",
+    "sec1-mod2-t09-binary-search"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Selecting the right search algorithm depends on whether data is sorted, static or dynamic, and how often queries arrive.",
+    "definition": "A comparative evaluation of searching techniques weighs prerequisites (sortedness, random access), preprocessing cost, time complexity, and memory usage.",
+    "detailed_explanation": "Linear search needs zero preprocessing and works on linked lists, making it best for tiny or one-off unsorted searches. Binary search delivers O(log n) speed on sorted contiguous arrays, ideal when you sort once and query many times. BST search keeps data sorted under dynamic insertions/deletions (balanced: O(log n)). Hash tables achieve O(1) average lookup without order.",
+    "intuitive_explanation": "One-off look: flip through the stack (linear). Repeated lookups in a printed phonebook: open to the middle (binary). Instant contact dial by exact name: speed-dial slot (hash table).",
+    "working_principle": "Compare preprocessing overhead + query count × per-query time.",
+    "terminology": [
+      {
+        "term": "Preprocessing Cost",
+        "meaning": "Upfront time (such as sorting) required before queries become fast."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "100,000 queries on 1M items",
+        "description": "Sorting once + binary search vastly beats running 100,000 linear scans."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) for all",
+      "time_average": "Linear O(n) vs Binary O(log n) vs Hash O(1)",
+      "time_worst": "Linear O(n), Binary O(log n), Hash O(n) worst",
+      "space": "O(1) linear/binary; O(n) hash/BST",
+      "explanation": "Order requirements and access frequency govern the best choice."
+    },
+    "advantages": [
+      "Clear decision framework for real engineering queries."
+    ],
+    "disadvantages": [
+      "No single search dominates every scenario (e.g., hash tables cannot do range queries cleanly)."
+    ],
+    "applications": [
+      "Databases, search indexes, routing tables."
+    ],
+    "common_mistakes": [
+      "Sorting an array just to run a single binary search (O(n log n) > O(n) linear scan!)."
+    ],
+    "faqs": [
+      {
+        "q": "Which supports range queries like 'find all scores between 70 and 90'?",
+        "a": "Binary search on a sorted array or balanced BSTs—not hash tables."
+      }
+    ],
+    "revision_summary": [
+      "Unsorted once → Linear.",
+      "Sorted & static → Binary.",
+      "Dynamic exact match → Hash Table."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

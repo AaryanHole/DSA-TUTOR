@@ -1,0 +1,118 @@
+{
+  "doc_id": "sec2-mod5-t03-root-parent-child-sibling-and-leaf-nodes",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 3,
+  "slug": "root-parent-child-sibling-and-leaf-nodes",
+  "title": "Root, parent, child, sibling and leaf nodes",
+  "syllabus_exact": "Root, parent, child, sibling and leaf nodes.",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Identify root, parent, child, sibling, and leaf nodes on any drawn tree."
+  ],
+  "tags": [
+    "tree",
+    "root",
+    "parent",
+    "child",
+    "sibling",
+    "leaf"
+  ],
+  "prerequisites": [
+    "sec2-mod5-t01-introduction-to-trees"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "These five core node labels describe every local relationship inside a tree.",
+    "definition": "Root is the unique topmost node with no parent; Parent is a node directly above another; Child is directly below a parent; Siblings share the same parent; Leaf has no children.",
+    "detailed_explanation": "Every tree has exactly one root (unless empty). Every non-root node has exactly one parent and zero or more children. Two nodes at the same depth are siblings ONLY if they share the exact same parent (not merely the same level!).",
+    "intuitive_explanation": "A corporate org chart: CEO = root, manager = parent, direct reports = children, teammates under the same manager = siblings, individual contributors with no reports = leaves.",
+    "working_principle": "Classify each node by checking its incoming edge (0 = root) and outgoing edges (0 = leaf).",
+    "terminology": [
+      {
+        "term": "Root",
+        "meaning": "Topmost node; no parent."
+      },
+      {
+        "term": "Sibling",
+        "meaning": "Nodes sharing the same immediate parent."
+      },
+      {
+        "term": "Leaf",
+        "meaning": "Terminal node with zero children."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "A → {B, C}, B → {D}",
+        "description": "Root=A; Parent of D=B; B and C are siblings; Leaves=D and C."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1) local check",
+      "time_worst": "O(1)",
+      "space": "O(1)",
+      "explanation": "Node roles depend only on immediate parent/child links."
+    },
+    "advantages": [
+      "Instant mental parsing of tree diagrams."
+    ],
+    "disadvantages": [
+      "None—fundamental vocabulary."
+    ],
+    "applications": [
+      "Recursive base cases almost always stop at `node == NULL` or leaf nodes."
+    ],
+    "common_mistakes": [
+      "Calling cousins at the same level 'siblings'."
+    ],
+    "faqs": [
+      {
+        "q": "How many parents can a node have in a tree?",
+        "a": "Zero (for root) or exactly one (for every other node)."
+      }
+    ],
+    "revision_summary": [
+      "Root: no parent.",
+      "Leaf: no children.",
+      "Siblings: same immediate parent."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

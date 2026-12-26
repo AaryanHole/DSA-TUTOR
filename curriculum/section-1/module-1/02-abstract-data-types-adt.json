@@ -1,0 +1,131 @@
+{
+  "doc_id": "sec1-mod1-t02-abstract-data-types-adt",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 2,
+  "slug": "abstract-data-types-adt",
+  "title": "Abstract Data Types (ADT)",
+  "syllabus_exact": "Abstract Data Types (ADT).",
+  "topic_type": "theory",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Explain the difference between an Abstract Data Type and its concrete implementation.",
+    "Specify operations, preconditions, and postconditions for common ADTs."
+  ],
+  "tags": [
+    "adt",
+    "abstraction",
+    "encapsulation",
+    "interfaces"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t01-introduction-to-data-structures"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "When you use a stack or a queue, you usually care about what operations it supports—not whether it is backed by an array or a linked list. That separation of contract from implementation is the Abstract Data Type (ADT).",
+    "definition": "An Abstract Data Type (ADT) is a mathematical or logical specification of a data type defined strictly by its behavior (the values it can hold and the operations permitted on them), independent of how it is implemented in memory.",
+    "detailed_explanation": "An ADT acts as an interface boundary. For instance, the List ADT declares operations like `get(i)`, `insert(i, x)`, `remove(i)`, and `size()`. Beneath that interface, one implementation might use a dynamic array (giving O(1) random access) while another uses a doubly linked list (giving O(1) insertion at a known node). Because client code interacts only with the ADT contract, you can swap implementations without rewriting calling logic.",
+    "intuitive_explanation": "Think of a car's steering wheel and pedals. Every driver uses the same interface (accelerate, brake, steer) regardless of whether the engine is electric, hybrid, or gasoline. An ADT is that driving interface for data.",
+    "working_principle": "An ADT specifies: (1) the domain of values, (2) operation signatures, and (3) behavioral axioms/constraints (such as LIFO for a Stack ADT). Concrete data structures implement those operations using actual variables, arrays, or pointers.",
+    "terminology": [
+      {
+        "term": "Encapsulation",
+        "meaning": "Hiding internal representation details behind a public interface."
+      },
+      {
+        "term": "Precondition",
+        "meaning": "A condition that must hold before calling an operation (e.g., stack must be non-empty before pop)."
+      },
+      {
+        "term": "Postcondition",
+        "meaning": "A guarantee that holds after the operation finishes successfully."
+      },
+      {
+        "term": "Implementation Independence",
+        "meaning": "Changing internal storage does not break code that relies only on the ADT contract."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Stack ADT",
+        "description": "Operations: push(x), pop(), peek(), isEmpty(). Can be implemented with either an array or a singly linked list."
+      },
+      {
+        "title": "Queue ADT",
+        "description": "Operations: enqueue(x), dequeue(), front(), isEmpty(). Can use a circular array or linked list with head/tail pointers."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "Implementation-dependent",
+      "time_average": "Implementation-dependent",
+      "time_worst": "Implementation-dependent",
+      "space": "Implementation-dependent",
+      "explanation": "An ADT defines behavior, not runtime cost. Concrete backing structures determine Big-O complexity."
+    },
+    "advantages": [
+      "Reduces complexity via abstraction and clean modularity.",
+      "Allows swapping backing data structures to optimize performance later.",
+      "Simplifies unit testing against a well-defined contract."
+    ],
+    "disadvantages": [
+      "Indirection through interfaces can add slight runtime overhead in low-level systems.",
+      "Hiding cost differences can mislead developers who assume all implementations perform identically."
+    ],
+    "applications": [
+      "Java Collections Framework (`List`, `Set`, `Map`, `Queue` interfaces).",
+      "C++ Standard Template Library containers and Python abstract base classes.",
+      "Designing modular APIs in large-scale software engineering."
+    ],
+    "common_mistakes": [
+      "Confusing an ADT (the specification, e.g., Map) with a concrete structure (e.g., HashMap or TreeMap).",
+      "Forgetting to document error conditions like underflow or missing keys."
+    ],
+    "faqs": [
+      {
+        "q": "Is a class always an ADT?",
+        "a": "Not always. A class becomes a concrete implementation of an ADT when it encapsulates private fields and exposes only the ADT's public operations."
+      }
+    ],
+    "revision_summary": [
+      "ADTs describe WHAT operations exist and their rules, not HOW they are coded.",
+      "Common ADTs include List, Stack, Queue, Deque, Priority Queue, Set, and Map.",
+      "Data structures provide concrete memory layouts that implement ADTs."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

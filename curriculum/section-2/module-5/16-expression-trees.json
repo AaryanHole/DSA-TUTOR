@@ -1,0 +1,108 @@
+{
+  "doc_id": "sec2-mod5-t16-expression-trees",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-5",
+  "module_title": "Module 5: Trees",
+  "topic_number": 16,
+  "slug": "expression-trees",
+  "title": "Expression trees",
+  "syllabus_exact": "Expression trees.",
+  "topic_type": "application",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Construct an expression tree from postfix tokens and evaluate it via postorder."
+  ],
+  "tags": [
+    "tree",
+    "expression-tree",
+    "postfix",
+    "compilers"
+  ],
+  "prerequisites": [
+    "sec1-mod3-t08-postfix-expressions",
+    "sec2-mod5-t13-postorder-traversal"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "Expression trees turn flat arithmetic formulas into crisp binary trees that compilers optimize and evaluate.",
+    "definition": "An expression tree is a binary tree in which every leaf holds an operand (number/variable) and every internal node holds an operator.",
+    "detailed_explanation": "To build from postfix: scan tokens left-to-right; push leaf nodes for operands; for an operator, pop `right` then pop `left`, attach as children of the operator node, and push back. Traversals map directly: Inorder → Infix, Preorder → Prefix, Postorder → Postfix!",
+    "intuitive_explanation": "A math hierarchy diagram showing which operations combine first at the bottom before feeding into the root.",
+    "working_principle": "Evaluate bottom-up using postorder recursion.",
+    "terminology": [
+      {
+        "term": "AST (Abstract Syntax Tree)",
+        "meaning": "General compiler tree generalizing expression trees to full programming languages."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "(3 + 5) * 2",
+        "description": "Root `*` with left `+` (children 3, 5) and right `2`."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(n)",
+      "time_average": "O(n) build & eval",
+      "time_worst": "O(n)",
+      "space": "O(n)",
+      "explanation": "Each token creates one node visited once during evaluation."
+    },
+    "advantages": [
+      "Eliminates parentheses; unifies prefix/infix/postfix views."
+    ],
+    "disadvantages": [
+      "More memory than flat postfix token arrays."
+    ],
+    "applications": [
+      "Compilers, spreadsheet formula engines, symbolic differentiation."
+    ],
+    "common_mistakes": [
+      "Popping `left` before `right` when building from postfix (flips subtraction and division!)."
+    ],
+    "faqs": [
+      {
+        "q": "Which traversal prints RPN?",
+        "a": "Postorder traversal."
+      }
+    ],
+    "revision_summary": [
+      "Leaves = operands, internal = operators.",
+      "Inorder=Infix, Preorder=Prefix, Postorder=Postfix."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

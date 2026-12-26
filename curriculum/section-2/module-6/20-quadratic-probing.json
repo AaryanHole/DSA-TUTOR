@@ -1,0 +1,113 @@
+{
+  "doc_id": "sec2-mod6-t20-quadratic-probing",
+  "section_id": "section-2",
+  "section_title": "Section 2: Dynamic Structures, Trees, Graphs & Hashing",
+  "module_id": "module-6",
+  "module_title": "Module 6: Graphs and Hashing",
+  "topic_number": 20,
+  "slug": "quadratic-probing",
+  "title": "Quadratic probing",
+  "syllabus_exact": "Quadratic probing.",
+  "topic_type": "algorithm",
+  "difficulty": "intermediate",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Apply quadratic probing `(h(k) + i²) % m` and explain secondary clustering."
+  ],
+  "tags": [
+    "hashing",
+    "quadratic-probing",
+    "open-addressing"
+  ],
+  "prerequisites": [
+    "sec2-mod6-t19-linear-probing"
+  ],
+  "visualizer_id": "hash-collision",
+  "content": {
+    "introduction": "Quadratic probing breaks up primary clusters by jumping progressively further: `+1, +4, +9, +16, ...`!",
+    "definition": "Quadratic probing resolves collisions using `(h(k) + i²) % m` (or generalized `c₁·i + c₂·i²`) for `i = 0, 1, 2, ...`.",
+    "detailed_explanation": "It eliminates primary clustering, though two keys with the *exact same initial hash* `h(k)` still follow the identical probe sequence (**secondary clustering**). If table size `m` is prime and `α ≤ 0.5`, quadratic probing is mathematically guaranteed to find an empty slot!",
+    "intuitive_explanation": "Jumping 1, 4, then 9 spots away instead of checking neighboring spaces one by one.",
+    "working_principle": "Offset grows quadratically with attempt count `i`.",
+    "terminology": [
+      {
+        "term": "Secondary Clustering",
+        "meaning": "Keys sharing the same initial hash follow the exact same probe trajectory."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "m=7, h(k)=3",
+        "description": "Probes: 3, (3+1)%7=4, (3+4)%7=0, (3+9)%7=5."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {
+      "c": "#include <stdio.h>\nint main(void){ int t[7]={-1,-1,-1,-1,-1,-1,-1}, keys[]={10,17,24}; for(int k=0;k<3;k++){ int h=keys[k]%7, i=0; while(t[(h+i*i)%7]!=-1) i++; t[(h+i*i)%7]=keys[k]; } for(int i=0;i<7;i++) printf(\"%d \",t[i]); return 0; }",
+      "cpp": "#include <iostream>\n#include <vector>\nint main(){ std::vector<int> t(7,-1); for(int k:{10,17,24}){ int h=k%7,i=0; while(t[(h+i*i)%7]!=-1)++i; t[(h+i*i)%7]=k; } for(int x:t) std::cout<<x<<\" \"; }",
+      "java": "import java.util.*;\npublic class QuadProbe { public static void main(String[] args){ int[] t=new int[7]; Arrays.fill(t,-1); for(int k:new int[]{10,17,24}){ int h=k%7,i=0; while(t[(h+i*i)%7]!=-1)i++; t[(h+i*i)%7]=k; } System.out.println(Arrays.toString(t)); } }",
+      "python": "def insert_quadratic(keys, m=7):\n    t = [None] * m\n    for k in keys:\n        h, i = k % m, 0\n        while t[(h + i * i) % m] is not None: i += 1\n        t[(h + i * i) % m] = k\n    return t\nprint(insert_quadratic([10, 17, 24]))"
+    },
+    "complexity": {
+      "time_best": "O(1)",
+      "time_average": "O(1) at α ≤ 0.5",
+      "time_worst": "O(n)",
+      "space": "O(m)",
+      "explanation": "Prime m + α ≤ 0.5 guarantees insertion success."
+    },
+    "advantages": [
+      "Eliminates primary clustering."
+    ],
+    "disadvantages": [
+      "Mild secondary clustering.",
+      "May fail to visit all slots if m is composite or α > 0.5."
+    ],
+    "applications": [
+      "Classic open-addressing hash tables."
+    ],
+    "common_mistakes": [
+      "Updating `idx = (idx + i*i) % m` instead of `idx = (base_h + i*i) % m`!"
+    ],
+    "faqs": [
+      {
+        "q": "Why keep α ≤ 0.5 with prime m?",
+        "a": "To guarantee the first ⌈m/2⌉ quadratic probes hit distinct slots."
+      }
+    ],
+    "revision_summary": [
+      "Probe: `(h(k) + i²) % m`.",
+      "Eliminates primary clustering; keeps mild secondary clustering."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "pseudocode_and_implementations",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "verified",
+    "validation_status": "verified"
+  }
+}

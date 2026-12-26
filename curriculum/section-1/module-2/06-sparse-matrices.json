@@ -1,0 +1,112 @@
+{
+  "doc_id": "sec1-mod2-t06-sparse-matrices",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-2",
+  "module_title": "Module 2: Arrays, Searching and Sorting",
+  "topic_number": 6,
+  "slug": "sparse-matrices",
+  "title": "Sparse matrices",
+  "syllabus_exact": "Sparse matrices.",
+  "topic_type": "data_structure",
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "learning_objectives": [
+    "Define a sparse matrix vs a dense matrix.",
+    "Calculate sparsity ratio."
+  ],
+  "tags": [
+    "sparse-matrix",
+    "matrices",
+    "compression"
+  ],
+  "prerequisites": [
+    "sec1-mod2-t03-two-dimensional-arrays"
+  ],
+  "visualizer_id": "sparse-matrix",
+  "content": {
+    "introduction": "In real-world graphs, NLP word matrices, and scientific simulations, 95% to 99.9% of matrix cells are often zero. Storing all those zeros wastes massive memory and CPU time.",
+    "definition": "A sparse matrix is a matrix in which the vast majority of elements are zero. Conversely, a matrix with mostly non-zero entries is called dense.",
+    "detailed_explanation": "Sparsity is measured as `(number of zero elements) / (total elements)`. Storing a 10,000 × 10,000 dense matrix of 8-byte doubles consumes 800 MB even if only 5,000 entries are non-zero. Skipping zeros saves both storage and pointless multiplications (`0 × x = 0`).",
+    "intuitive_explanation": "Instead of writing 'empty' 990 times on a seating chart for a nearly empty stadium, just list the 10 seats that actually have people sitting in them.",
+    "working_principle": "Identify non-zero coordinates and store only those entries plus metadata (dimensions and count).",
+    "terminology": [
+      {
+        "term": "Sparsity",
+        "meaning": "Fraction of zero entries in a matrix."
+      },
+      {
+        "term": "Density",
+        "meaning": "Fraction of non-zero entries (1 - sparsity)."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "4×5 Matrix with 4 Non-Zeros",
+        "description": "Sparsity = 16/20 = 80% — ideal candidate for sparse representation."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(nnz) to scan non-zeros",
+      "time_average": "O(nnz)",
+      "time_worst": "O(R × C) if actually dense",
+      "space": "O(nnz) instead of O(R × C)",
+      "explanation": "Here `nnz` is the number of non-zero elements."
+    },
+    "advantages": [
+      "Dramatic memory savings when nnz << R × C.",
+      "Skips trivial zero operations."
+    ],
+    "disadvantages": [
+      "Slightly slower random lookup for arbitrary `(i, j)`."
+    ],
+    "applications": [
+      "Web link graphs, recommender systems, finite-element physics simulations, TF-IDF NLP vectors."
+    ],
+    "common_mistakes": [
+      "Using sparse storage for dense matrices—triplet overhead makes it larger than a 2D array!"
+    ],
+    "faqs": [
+      {
+        "q": "When is sparse triplet representation smaller than a dense 2D array?",
+        "a": "When `3 × (nnz + 1) < R × C` (roughly when fewer than one-third of entries are non-zero)."
+      }
+    ],
+    "revision_summary": [
+      "Sparse = mostly zeros; store only non-zero entries.",
+      "Memory drops from O(R·C) to O(nnz)."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

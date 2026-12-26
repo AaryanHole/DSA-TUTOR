@@ -1,0 +1,124 @@
+{
+  "doc_id": "sec1-mod1-t05-linear-and-non-linear-data-structures",
+  "section_id": "section-1",
+  "section_title": "Section 1: Foundations, Linear Structures & Algorithms",
+  "module_id": "module-1",
+  "module_title": "Module 1: Introduction to Data Structures and Complexity",
+  "topic_number": 5,
+  "slug": "linear-and-non-linear-data-structures",
+  "title": "Linear and non-linear data structures",
+  "syllabus_exact": "Linear and non-linear data structures.",
+  "topic_type": "comparison",
+  "difficulty": "beginner",
+  "estimated_minutes": 12,
+  "learning_objectives": [
+    "Compare linear and non-linear structures across organization, traversal, and memory usage.",
+    "Select the appropriate category for sequential vs hierarchical/networked problems."
+  ],
+  "tags": [
+    "linear",
+    "non-linear",
+    "comparison"
+  ],
+  "prerequisites": [
+    "sec1-mod1-t04-classification-of-data-structures"
+  ],
+  "visualizer_id": null,
+  "content": {
+    "introduction": "The single most important structural distinction in DSA is whether elements sit in a single sequence or branch into multiple paths.",
+    "definition": "In linear data structures, elements are arranged sequentially on a single level with at most one predecessor and one successor. In non-linear data structures, elements can connect to multiple elements across hierarchies or networks.",
+    "detailed_explanation": "Linear structures (arrays, linked lists, stacks, queues) are traversed in a single run from start to end and are simple to implement and reason about. However, they struggle to represent hierarchical data (like folder systems) or networked relationships (like friendships or road maps). Non-linear structures (trees, heaps, graphs) mirror those natural relationships directly and often enable logarithmic search and priority operations at the cost of trickier pointer management and traversal algorithms (recursion, BFS, DFS).",
+    "intuitive_explanation": "A train with linked carriages is linear—you walk straight from car 1 to car 5. A family tree or a city subway map is non-linear—each station or person can connect to several others.",
+    "working_principle": "Linear structures preserve a 1D order index or next-pointer chain. Non-linear structures maintain parent/child pointers, left/right links, or adjacency matrices/lists.",
+    "terminology": [
+      {
+        "term": "Single-level",
+        "meaning": "All elements conceptually lie along one sequential axis."
+      },
+      {
+        "term": "Multi-level / Hierarchical",
+        "meaning": "Elements form parent-child levels such as root, internal nodes, and leaves."
+      },
+      {
+        "term": "Traversal",
+        "meaning": "Visiting every element systematically (single pass vs recursive/graph traversal)."
+      }
+    ],
+    "pseudocode": null,
+    "examples": [
+      {
+        "title": "Linear Example",
+        "description": "Print job queue where documents print sequentially in arrival order."
+      },
+      {
+        "title": "Non-Linear Example",
+        "description": "File system directory tree where one folder contains many subfolders and files."
+      }
+    ],
+    "dry_run": [],
+    "code_implementations": {},
+    "complexity": {
+      "time_best": "O(1) access/update at known position",
+      "time_average": "O(n) linear traversal; O(log n) search in balanced trees",
+      "time_worst": "O(n) for linear & unbalanced trees; O(V+E) for graph traversal",
+      "space": "O(n) typically; non-linear structures add extra link/edge storage",
+      "explanation": "Branching allows balanced trees to eliminate half the search space per step, achieving logarithmic height."
+    },
+    "advantages": [
+      "Linear: simple implementation, cache-friendly (for arrays), single-pass traversal.",
+      "Non-linear: naturally models hierarchies/networks, enables O(log n) balanced search."
+    ],
+    "disadvantages": [
+      "Linear: poor fit for multi-branch relationships; linear search on unsorted data.",
+      "Non-linear: higher pointer overhead, more complex invariants and algorithms."
+    ],
+    "applications": [
+      "Linear: undo buffers, CPU task queues, logs, streaming buffers.",
+      "Non-linear: DOM trees, database indexes, social graphs, GPS shortest-path routing."
+    ],
+    "common_mistakes": [
+      "Assuming non-linear structures always use more time than linear ones.",
+      "Ignoring that trees are actually a restricted acyclic subset of graphs."
+    ],
+    "faqs": [
+      {
+        "q": "Can a non-linear structure be stored in a linear array?",
+        "a": "Yes! Binary heaps and complete binary trees are stored compactly in 1D arrays using index arithmetic (2i+1 and 2i+2)."
+      }
+    ],
+    "revision_summary": [
+      "Linear = sequential, single-level, one-pass traversal.",
+      "Non-linear = hierarchical/networked, multi-level, branching traversal.",
+      "Choose based on whether your problem is a sequence, hierarchy, or network."
+    ]
+  },
+  "references": [
+    {
+      "title": "Introduction to Algorithms (4th ed.) — Reference Concepts",
+      "author": "Cormen, Leiserson, Rivest, Stein",
+      "source": "MIT Press (standard academic terminology & complexity definitions)",
+      "license": "Reference citation only — original educational prose"
+    },
+    {
+      "title": "OpenDSA: Data Structures and Algorithms",
+      "author": "OpenDSA Project",
+      "source": "https://opendsa-server.cs.vt.edu/",
+      "license": "CC BY-SA 4.0 (referenced for topic verification; original prose)"
+    }
+  ],
+  "chunk_boundaries": [
+    "overview_and_definition",
+    "explanation_and_intuition",
+    "working_principle_and_terminology",
+    "examples_and_dry_run",
+    "complexity_analysis",
+    "advantages_disadvantages_applications",
+    "common_mistakes_and_faqs",
+    "revision_summary"
+  ],
+  "status": {
+    "content_status": "complete",
+    "implementation_status": "not_applicable",
+    "validation_status": "verified"
+  }
+}

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { BookOpen, Home, Layers, FlaskConical, Table2, Search, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { BookOpen, Home, Layers, FlaskConical, Table2, Search, ChevronRight, CheckCircle2, Bot } from 'lucide-react';
 import type { ProgressState, SectionData } from '../types/curriculum';
 
 interface SidebarProps {
@@ -36,6 +36,7 @@ export function Sidebar({ sections, progress, onOpenSearch, onNavigate }: Sideba
         <div className="space-y-1">
           {[
             { to: '/', label: 'Dashboard', icon: Home },
+            { to: '/tutor', label: 'AI DSA Tutor', icon: Bot },
             { to: '/visual-lab', label: 'Visual Lab (15)', icon: FlaskConical },
             { to: '/complexity', label: 'Complexity Hub', icon: Table2 },
           ].map((item) => {

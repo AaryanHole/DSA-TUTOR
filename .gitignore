@@ -11,6 +11,7 @@ env/
 *.db
 *.sqlite3
 *.sqlite3-journal
+backend/rag_index.json
 
 # Node / Frontend
 node_modules/

@@ -10,6 +10,7 @@ import {
   BookOpen,
   Clock,
   HelpCircle,
+  Bot,
 } from 'lucide-react';
 import { api } from '../api/client';
 import type { ProgressState, TopicDetail } from '../types/curriculum';
@@ -67,7 +68,13 @@ export function TopicLesson({
             <span>/</span>
             <span className="font-mono">Topic {topic.navigation.index} of {topic.navigation.total}</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <Link
+              to={`/tutor?topic=${encodeURIComponent(topic.doc_id)}`}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-cyan-500/40 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25 transition"
+            >
+              <Bot className="w-3.5 h-3.5" /> Ask AI Tutor
+            </Link>
             <button
               disabled={saving}
               onClick={() => toggle({ bookmarked: !isBookmarked })}

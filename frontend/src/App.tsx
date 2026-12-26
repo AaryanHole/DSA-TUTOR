@@ -8,6 +8,7 @@ import { ModuleExplorer } from './pages/ModuleExplorer';
 import { TopicLesson } from './pages/TopicLesson';
 import { ComplexityHub } from './pages/ComplexityHub';
 import { VisualLab } from './pages/VisualLab';
+import { AiTutor } from './pages/AiTutor';
 
 export function App() {
   const [sections, setSections] = useState<SectionData[]>([]);
@@ -35,6 +36,7 @@ export function App() {
           <Route path="/" element={<Dashboard summary={summary} sections={sections} progress={progress} ragChunks={ragChunks} />} />
           <Route path="/module/:moduleId" element={<ModuleExplorer sections={sections} progress={progress} />} />
           <Route path="/topic/:docId" element={<TopicLesson progress={progress} onProgressChange={loadProgress} />} />
+          <Route path="/tutor" element={<AiTutor sections={sections} />} />
           <Route path="/complexity" element={<ComplexityHub />} />
           <Route path="/visual-lab" element={<VisualLab />} />
         </Routes>

@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import CORS_ORIGINS
 from app.database import init_db
-from app.routers import curriculum, progress, rag
+from app.routers import chat, curriculum, progress, rag
 
 
 @asynccontextmanager
@@ -37,6 +37,7 @@ app.add_middleware(
 app.include_router(curriculum.router)
 app.include_router(progress.router)
 app.include_router(rag.router)
+app.include_router(chat.router)
 
 
 @app.get("/api/health")

@@ -96,6 +96,50 @@ npm run build
 
 ---
 
+## Phase 1.5 — AI DSA Tutor Chatbot
+
+The existing application now includes a **curriculum-grounded AI DSA Tutor** at **`/tutor`** (and context-aware **"Ask AI Tutor"** buttons on every lesson page):
+
+- **Hybrid RAG Engine (`backend/app/rag_service.py`)**: Dynamically indexes all 110 Phase 1 topic JSON files into **904 semantic chunks** (`3,906` vocabulary terms) with BM25 + exact-title + metadata + active-topic boosting and SHA-256 change detection (`POST /api/chat/reindex`).
+- **Provider-Independent AI Layer (`backend/app/llm_service.py`)**:
+  - **Gemini API** (when `GEMINI_API_KEY` is set in `.env`)
+  - **Ollama** local LLM (when `OLLAMA_HOST` is set in `.env`)
+  - **Local Curriculum-Grounded Synthesis Engine** (zero-key offline fallback using retrieved Phase 1 chunks directly)
+- **Strict Phase 1 Topic Boundary**: Politely refuses out-of-scope topics (e.g., Dynamic Programming, Segment Trees, Dijkstra, Red-Black Trees) and unrelated queries without fabricating references.
+- **Persistent SQLite Memory**: Conversations, context topic, difficulty level, preferred code language, and message history stored in `backend/dsa_mentor.db` with a controlled sliding context window.
+- **Capabilities**: Concept explanation (Beginner / Intermediate / Advanced), algorithm dry runs, C/C++/Java/Python code generation, complexity analysis, side-by-side comparison tables, MCQs/practice questions with explanations, regenerate, copy, clear chat, and clickable source links back to lessons.
+
+### AI Provider Configuration (Optional)
+
+Copy `.env.example` to `.env` in the repository root and configure your preferred provider (API keys remain strictly on the backend and are never exposed to React):
+
+```powershell
+Copy-Item .env.example .env
+```
+
+```env
+AI_PROVIDER=auto
+GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-2.0-flash
+OLLAMA_HOST=
+OLLAMA_MODEL=llama3.2
+CHAT_RATE_LIMIT_PER_MIN=30
+CHAT_CONTEXT_WINDOW_MESSAGES=6
+```
+
+### Chatbot Evaluation & Tests
+
+```powershell
+# Run all backend & chatbot tests (13 pytest cases)
+$env:PYTHONPATH="backend"
+.\backend\.venv\Scripts\python.exe -m pytest backend/tests/ -v
+
+# Run 23-case chatbot RAG & boundary evaluation across all 6 modules
+.\backend\.venv\Scripts\python.exe scripts/evaluate_chatbot.py
+```
+
+---
+
 ## Project Structure
 
 ```text

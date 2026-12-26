@@ -128,3 +128,48 @@ export interface ComplexityTables {
   data_structures: Record<string, string>[];
   graph_representations: Record<string, string>[];
 }
+
+export interface ChatSource {
+  doc_id: string;
+  title: string;
+  module_title: string;
+  section_id: string;
+  score: number;
+}
+
+export interface ChatMessage {
+  id: string;
+  conversation_id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  sources: ChatSource[];
+  provider: string;
+  is_out_of_scope: boolean;
+  created_at: string;
+}
+
+export interface ChatConversation {
+  id: string;
+  title: string;
+  context_doc_id: string | null;
+  difficulty_level: 'beginner' | 'intermediate' | 'advanced';
+  preferred_language: 'python' | 'cpp' | 'java' | 'c';
+  message_count?: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ChatStatus {
+  ai_provider: { provider: string; model: string; live_llm: boolean };
+  rag_index: {
+    index_version: string;
+    retrieval_engine: string;
+    total_documents: number;
+    total_chunks: number;
+    vocabulary_size: number;
+    fingerprint: string;
+    indexed_at: string;
+  };
+  rate_limit_per_min: number;
+  context_window_messages: number;
+}

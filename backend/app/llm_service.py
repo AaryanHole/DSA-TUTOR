@@ -260,6 +260,7 @@ def generate_answer(
     context_doc_id: Optional[str],
     difficulty: str = "intermediate",
     preferred_language: str = "python",
+    intent: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     active = get_active_provider()
     provider_name = active["provider"]
@@ -276,8 +277,25 @@ def generate_answer(
         t = topics_by_id[context_doc_id]
         active_topic_line = f"Active Lesson Context: {t['section_title']} > {t['module_title']} > {t['title']}\n"
 
+    intent_instructions = ""
+    if intent:
+        intent_instructions = (
+            f"Primary Intent: {intent.get('primary_intent')}\n"
+            f"Secondary Intents: {', '.join(intent.get('secondary_intents') or []) or 'none'}\n"
+            f"Detail Level: {intent.get('detail_level')}\n"
+            f"Explicit Constraints: {', '.join(intent.get('explicit_constraints') or []) or 'none'}\n"
+            f"ONLY include what directly answers the intent. Do NOT add unrequested intros, diagrams, pros/cons, applications, or multi-language code.\n"
+        )
+        if intent.get("only_code"):
+            intent_instructions += "STRICT: Return ONLY the requested source code block, with zero surrounding explanation.\n"
+        if intent.get("only_pseudocode"):
+            intent_instructions += "STRICT: Return ONLY the pseudocode.\n"
+        if not intent.get("include_answers", True):
+            intent_instructions += "STRICT: Do NOT include answers or explanations for the quiz/MCQ questions.\n"
+
     full_prompt = (
         f"{active_topic_line}"
+        f"{intent_instructions}"
         f"Explanation Level: {difficulty}\n"
         f"Preferred Code Language: {LANG_LABELS.get(preferred_language, preferred_language)}\n\n"
         f"Retrieved Phase 1 Curriculum Context:\n{context_block}\n\n"

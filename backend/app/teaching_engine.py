@@ -1,53 +1,30 @@
-"""Intelligent educational intent classifier, structured block builder & validated diagram specs."""
+"""Intent-Aware Adaptive Response Strategy Engine & Validated Diagram Selector."""
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
+from app.intent_engine import INTENT_TO_MODE, analyze_intent
 
-MODE_LABELS = {
-    "explain": "Explain",
-    "illustrate": "Illustrate",
-    "demonstrate": "Demonstrate",
-    "compare": "Compare / Differentiate",
-    "describe": "Describe / Discuss",
-    "analyse": "Analyse",
-    "how_it_works": "How It Works",
-    "practice": "Practice / MCQ",
-    "follow_up": "Follow-Up Clarification",
-}
+LANG_LABELS = {"python": "Python", "cpp": "C++", "java": "Java", "c": "C"}
 
 
 def classify_question_mode(question: str, has_history: bool = False) -> str:
-    """Classifies student question into the most effective pedagogical mode."""
-    q = question.lower().strip()
-
-    if has_history and re.search(
-        r"\bstep\s*\d+\b|\bthat\s+step\b|\bagain\b|\bwhy\s+did\b|\bwhat\s+about\s+the\s+(next|previous|second|first)\b",
-        q,
-    ):
-        return "follow_up"
-
-    if re.search(r"\bmcq\b|\bquiz\b|\bpractice\b|\btest\s+me\b|\bmultiple\s+choice\b|\bhint\b", q):
-        return "practice"
-    if re.search(r"\bdifferentiate\b|\bcompare\b|\bcomparison\b|\bdifference\s+between\b|\bvs\.?\b|\bversus\b", q):
-        return "compare"
-    if re.search(r"\bdemonstrate\b|\bdry\s*run\b|\btrace\b|\bwalk\s*through\b|\bstep[-\s]*by[-\s]*step\b", q):
-        return "demonstrate"
-    if re.search(r"\billustrate\b|\bdiagrams?\b|\bvisuali[sz]e\b|\bdraw\b|\bshow\s+visually\b", q):
-        return "illustrate"
-    if re.search(r"\banaly[sz]e\b|\bderive\b|\bprove\b|\bcomplexity\s+analysis\b|\btime\s+and\s+space\b", q):
-        return "analyse"
-    if re.search(r"\bhow\s+does\b|\bworking\s+principle\b|\bhow\s+it\s+works\b|\bmechanism\b", q):
-        return "how_it_works"
-    if re.search(r"\bdescribe\b|\bdiscuss\b|\boverview\b", q):
-        return "describe"
-    return "explain"
+    """Backward-compatible wrapper returning the concise UI mode label."""
+    info = analyze_intent(question, has_history=has_history)
+    return INTENT_TO_MODE.get(info["primary_intent"], "explain")
 
 
 def select_visual_data(query: str, doc_id: str, title: str, mode: str) -> Optional[Dict[str, Any]]:
-    """Selects a mathematically accurate, validated native SVG diagram specification."""
+    """Selects a mathematically accurate, validated native SVG diagram spec."""
     q = f"{query} {title} {doc_id}".lower()
+
+    if mode == "flowchart":
+        return {
+            "kind": "flowchart",
+            "caption": f"Flowchart for {title}: Start → Input → Decision/Process Loop → Output → End.",
+            "nodes": ["START", f"Input ({title})", "Check Condition / Guard", "Core Step / Update", "OUTPUT", "END"],
+        }
 
     if any(k in q for k in ("big-o", "big o", "big-omega", "big omega", "big-theta", "big theta", "asymptotic")):
         return {
@@ -94,6 +71,17 @@ def select_visual_data(query: str, doc_id: str, title: str, mode: str) -> Option
             ],
         }
 
+    if "selection sort" in q:
+        return {
+            "kind": "bubble_sort_trace",
+            "caption": "Selection Sort on [64, 25, 12, 22]: selects the minimum from unsorted suffix each pass.",
+            "passes": [
+                {"label": "Pass 1", "arr": [12, 25, 64, 22], "active": [0, 2], "note": "min=12 swapped to index 0"},
+                {"label": "Pass 2", "arr": [12, 22, 64, 25], "active": [1, 3], "note": "min=22 swapped to index 1"},
+                {"label": "Pass 3", "arr": [12, 22, 25, 64], "active": [2, 3], "note": "min=25 swapped to index 2"},
+            ],
+        }
+
     if "infix" in q or "postfix" in q or "shunting" in q:
         return {
             "kind": "infix_postfix_flow",
@@ -122,12 +110,12 @@ def select_visual_data(query: str, doc_id: str, title: str, mode: str) -> Option
     if "doubly linked" in q or ("singly" in q and "doubly" in q):
         return {
             "kind": "linked_list_diagram",
-            "variant": "both" if "singly" in q and "doubly" in q else "doubly",
+            "variant": "both" if ("singly" in q and "doubly" in q) else "doubly",
             "caption": "Pointer comparison: Singly Linked List (next only) vs Doubly Linked List (prev + next).",
             "values": [10, 20, 30],
         }
 
-    if "linked list" in q or "insertion" in q and "deletion" in q and "list" in q:
+    if "linked list" in q:
         return {
             "kind": "linked_list_diagram",
             "variant": "singly",
@@ -144,7 +132,7 @@ def select_visual_data(query: str, doc_id: str, title: str, mode: str) -> Option
     if any(k in q for k in ("inorder", "preorder", "postorder", "tree traversal")):
         return {
             "kind": "tree_traversal_diagram",
-            "caption": "Binary Tree traversal orders on the same tree: Inorder (L-R-R), Preorder (R-L-R), Postorder (L-R-Root).",
+            "caption": "Binary Tree traversal orders on the same tree: Inorder (L-Root-R), Preorder (Root-L-R), Postorder (L-R-Root).",
         }
 
     if "adjacency matrix" in q or "adjacency list" in q or ("graph" in q and "representation" in q):
@@ -181,14 +169,42 @@ def select_visual_data(query: str, doc_id: str, title: str, mode: str) -> Option
             "stride": 4,
         }
 
-    if mode in ("how_it_works", "demonstrate"):
+    if mode in ("illustrate", "demonstrate"):
         return {
             "kind": "flowchart",
-            "caption": f"Sequential conceptual flow for {title}",
-            "nodes": ["Input / State", "Validate Guard", "Core Operation", "Update Structure", "Output / Result"],
+            "caption": f"Sequential execution flow for {title}.",
+            "nodes": ["Input / State", "Validate Guard", "Core Operation", "Update State", "Output"],
         }
 
     return None
+
+
+def _build_mcq_block(doc: Dict[str, Any], count: int, include_answers: bool) -> str:
+    c = doc["content"]
+    t = doc["title"]
+    bank = [
+        (f"What best defines **{t}**?", [c["definition"], "Always O(n²) extra memory.", "Ignores all structural invariants.", "Outside Phase 1 DSA."], "A", c["intuitive_explanation"]),
+        (f"What is the **average-case time complexity** of {t}?", [c["complexity"]["time_average"], "O(n!)", "O(2^n) always", "O(n³) always"], "A", c["complexity"]["explanation"]),
+        (f"What is the **space complexity** of {t}?", [c["complexity"]["space"], "O(n!) stack", "Always infinite", "O(2^n) heap"], "A", c["complexity"]["explanation"]),
+        (f"Which is a valid **practical application** of {t}?", [c["applications"][0], "Replacing CPU power supplies", "Compiling images into MP3", "None of the above"], "A", f"Common use case: {c['applications'][0]}"),
+        (f"What is the **worst-case time complexity** of {t}?", [c["complexity"]["time_worst"], "Always O(0)", "O(n!) always", "Constant independent of problem"], "A", c["complexity"]["explanation"]),
+        (f"Which **advantage** applies to {t}?", [c["advantages"][0], "Zero memory ever needed", "Solves NP-hard problems in O(1)", "No preconditions ever"], "A", c["advantages"][0]),
+        (f"Which **limitation** applies to {t}?", [c["disadvantages"][0], "Cannot run on 64-bit CPUs", "Works only in COBOL", "None exist"], "A", c["disadvantages"][0]),
+        (f"What is a **common mistake** when using {t}?", [c["common_mistakes"][0], "Using clear variable names", "Testing edge cases", "Checking bounds"], "A", c["common_mistakes"][0]),
+        (f"What is the **best-case time complexity** of {t}?", [c["complexity"]["time_best"], "O(n³)", "O(2^n)", "O(n!)"], "A", c["complexity"]["explanation"]),
+        (f"Which statement matches the **core takeaway** of {t}?", [c["revision_summary"][0], "Never analyze complexity", "Always avoid data structures", "None of the above"], "A", c["revision_summary"][0]),
+    ]
+    n = min(max(count, 1), len(bank))
+    lines = []
+    for idx in range(n):
+        q_text, opts, ans, expl = bank[idx]
+        lines.append(f"**Q{idx + 1}.** {q_text}")
+        for oi, letter in enumerate(("A", "B", "C", "D")):
+            lines.append(f"- **{letter}.** {opts[oi]}")
+        if include_answers:
+            lines.append(f"  - *Answer: {ans}* — {expl}")
+        lines.append("")
+    return "\n".join(lines).strip()
 
 
 def build_structured_blocks(
@@ -200,17 +216,16 @@ def build_structured_blocks(
     preferred_lang: str,
     sources: List[Dict[str, Any]],
     answer_markdown: str,
+    intent: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
-    """Builds validated, typed educational blocks synced with the active Phase 1 topic."""
+    """Builds ONLY the blocks justified by the student's intent & explicit constraints."""
     if not retrieved_chunks:
-        return [
-            {
-                "block_type": "explanation",
-                "ordering": 1,
-                "title": "Answer",
-                "content": answer_markdown,
-            }
-        ]
+        return [{"block_type": "explanation", "ordering": 1, "title": "Answer", "content": answer_markdown}]
+
+    info = intent or analyze_intent(question)
+    primary = info["primary_intent"]
+    secondary = info.get("secondary_intents", [])
+    lang = info.get("programming_language") or preferred_lang or "python"
 
     primary_meta = retrieved_chunks[0]["metadata"]
     doc = topics_by_id[primary_meta["doc_id"]]
@@ -220,17 +235,38 @@ def build_structured_blocks(
 
     def push(block_type: str, title: str, content: str, **extra: Any) -> None:
         nonlocal order
-        b: Dict[str, Any] = {
-            "block_type": block_type,
-            "ordering": order,
-            "title": title,
-            "content": content,
-        }
+        b: Dict[str, Any] = {"block_type": block_type, "ordering": order, "title": title, "content": content}
         b.update(extra)
         blocks.append(b)
         order += 1
 
-    # Unique docs for compare mode
+    def find_code_doc() -> Tuple[Dict[str, Any], Dict[str, str]]:
+        if c.get("code_implementations"):
+            return doc, c["code_implementations"]
+        for ch in retrieved_chunks[1:]:
+            d = topics_by_id.get(ch["metadata"]["doc_id"])
+            if d and d["content"].get("code_implementations"):
+                return d, d["content"]["code_implementations"]
+        return doc, {}
+
+    # 1. HARD OVERRIDES — Highest Priority
+    if info.get("only_code"):
+        cdoc, cmap = find_code_doc()
+        code = cmap.get(lang) or next(iter(cmap.values()), "# No code snippet stored for this conceptual topic.")
+        push("code", f"{cdoc['title']} ({LANG_LABELS.get(lang, lang)})", code, code_language=lang)
+        return blocks
+
+    if info.get("only_pseudocode"):
+        pseudo = c.get("pseudocode") or f"ALGORITHM {doc['slug'].replace('-', '_').title()}(input)\n  // {c['working_principle']}"
+        push("code", f"Pseudocode — {doc['title']}", pseudo, code_language="text")
+        return blocks
+
+    if info.get("only_final_answer"):
+        first_line = c["revision_summary"][0] if c.get("revision_summary") else c["definition"]
+        push("explanation", "Final Answer", first_line)
+        return blocks
+
+    # Unique docs for comparisons
     unique_docs: List[Dict[str, Any]] = []
     seen = set()
     for ch in retrieved_chunks:
@@ -239,125 +275,218 @@ def build_structured_blocks(
             seen.add(did)
             unique_docs.append(topics_by_id[did])
 
-    # Mode-adaptive teaching layout
-    if mode == "compare" and len(unique_docs) >= 2:
+    # 2. INTENT-SPECIFIC ADAPTIVE STRATEGIES
+    if primary == "PROGRAMMING_REQUEST":
+        cdoc, cmap = find_code_doc()
+        code = cmap.get(lang) or cmap.get("python") or "# Implementation not stored for this conceptual topic."
+        push("code", f"{cdoc['title']} — {LANG_LABELS.get(lang, lang)} Program", code, code_language=lang)
+        if "no_explanation" not in info["explicit_constraints"]:
+            push("explanation", "Key Logic", c["working_principle"])
+        if info["include_complexity"]:
+            comp = c["complexity"]
+            push(
+                "complexity_table",
+                "Time & Space Complexity",
+                comp["explanation"],
+                table_data={
+                    "headers": ["Metric", "Bound"],
+                    "rows": [
+                        ["Best Time", comp["time_best"]],
+                        ["Average Time", comp["time_average"]],
+                        ["Worst Time", comp["time_worst"]],
+                        ["Space", comp["space"]],
+                    ],
+                },
+            )
+        if info["include_diagram"]:
+            viz = select_visual_data(question, doc["doc_id"], doc["title"], mode)
+            if viz:
+                push("diagram", f"Visual: {doc['title']}", viz["caption"], visual_data=viz)
+        return blocks
+
+    if primary == "DEFINITION_REQUEST":
+        push("definition", f"Definition — {doc['title']}", c["definition"])
+        if info["include_example"] and c.get("examples"):
+            ex = c["examples"][0]
+            push("example", f"Example — {ex['title']}", ex["description"])
+        return blocks
+
+    if primary == "COMPLEXITY_ANALYSIS_REQUEST":
+        comp = c["complexity"]
+        push(
+            "complexity_table",
+            f"Complexity Analysis — {doc['title']}",
+            comp["explanation"],
+            table_data={
+                "headers": ["Metric", "Asymptotic Bound"],
+                "rows": [
+                    ["Best-Case Time", comp["time_best"]],
+                    ["Average-Case Time", comp["time_average"]],
+                    ["Worst-Case Time", comp["time_worst"]],
+                    ["Auxiliary Space", comp["space"]],
+                ],
+            },
+        )
+        if info["include_diagram"]:
+            viz = select_visual_data(question, doc["doc_id"], doc["title"], mode)
+            if viz:
+                push("diagram", f"Visual: {doc['title']}", viz["caption"], visual_data=viz)
+        return blocks
+
+    if primary == "APPLICATIONS_REQUEST":
+        limit = info.get("requested_count") or len(c["applications"])
+        apps = c["applications"][:limit]
+        push("components", f"Applications of {doc['title']}", "", steps_data=[f"- {a}" for a in apps])
+        return blocks
+
+    if primary == "ADVANTAGES_DISADVANTAGES_REQUEST":
+        push(
+            "explanation",
+            f"Advantages & Disadvantages — {doc['title']}",
+            "**Advantages:**\n" + "\n".join(f"- {a}" for a in c["advantages"])
+            + "\n\n**Disadvantages:**\n" + "\n".join(f"- {d}" for d in c["disadvantages"]),
+        )
+        return blocks
+
+    if primary == "SUMMARY_REQUEST":
+        push("takeaway", f"Summary — {doc['title']}", "\n".join(f"- {r}" for r in c["revision_summary"]))
+        return blocks
+
+    if primary in ("MCQ_REQUEST", "QUIZ_REQUEST"):
+        count = info.get("requested_count") or 5
+        title = f"{count} MCQ{'s' if count > 1 else ''} — {doc['title']}" + ("" if info["include_answers"] else " (Questions Only)")
+        push("practice", title, _build_mcq_block(doc, count, info["include_answers"]))
+        return blocks
+
+    if primary == "PSEUDOCODE_REQUEST":
+        pseudo = c.get("pseudocode") or f"ALGORITHM {doc['title']}(input)\n  // {c['working_principle']}"
+        push("code", f"Pseudocode — {doc['title']}", pseudo, code_language="text")
+        return blocks
+
+    if primary == "ALGORITHM_REQUEST":
+        if c.get("pseudocode"):
+            push("code", f"Algorithm / Pseudocode — {doc['title']}", c["pseudocode"], code_language="text")
+        steps = c.get("dry_run") or [c["working_principle"]]
+        push("steps", "Algorithm Steps", "", steps_data=steps)
+        comp = c["complexity"]
+        push(
+            "complexity_table",
+            "Complexity",
+            comp["explanation"],
+            table_data={
+                "headers": ["Metric", "Bound"],
+                "rows": [["Best", comp["time_best"]], ["Average", comp["time_average"]], ["Worst", comp["time_worst"]], ["Space", comp["space"]]],
+            },
+        )
+        return blocks
+
+    if primary in ("COMPARISON_REQUEST", "DIFFERENTIATION_REQUEST") and len(unique_docs) >= 2:
         a, b = unique_docs[0], unique_docs[1]
         ac, bc = a["content"], b["content"]
-        push("intro", f"Comparing {a['title']} & {b['title']}", f"{a['content']['introduction']} In contrast, {b['content']['introduction']}")
         push(
             "comparison_table",
-            f"Comparison Table: {a['title']} vs {b['title']}",
+            f"{a['title']} vs {b['title']}",
             "",
             table_data={
                 "headers": ["Aspect", a["title"], b["title"]],
                 "rows": [
                     ["Definition", ac["definition"], bc["definition"]],
-                    ["Working Principle", ac["working_principle"], bc["working_principle"]],
+                    ["Working", ac["working_principle"], bc["working_principle"]],
                     ["Best Time", ac["complexity"]["time_best"], bc["complexity"]["time_best"]],
                     ["Average Time", ac["complexity"]["time_average"], bc["complexity"]["time_average"]],
                     ["Worst Time", ac["complexity"]["time_worst"], bc["complexity"]["time_worst"]],
                     ["Space", ac["complexity"]["space"], bc["complexity"]["space"]],
-                    ["Key Advantage", ac["advantages"][0], bc["advantages"][0]],
-                    ["Main Limitation", ac["disadvantages"][0], bc["disadvantages"][0]],
+                    ["Key Strength", ac["advantages"][0], bc["advantages"][0]],
                 ],
             },
         )
-        viz = select_visual_data(question, doc["doc_id"], doc["title"], mode)
+        if "PSEUDOCODE_REQUEST" in secondary:
+            for d in (a, b):
+                if d["content"].get("pseudocode"):
+                    push("code", f"Pseudocode — {d['title']}", d["content"]["pseudocode"], code_language="text")
+        if info["include_diagram"]:
+            viz = select_visual_data(question, doc["doc_id"], doc["title"], mode)
+            if viz:
+                push("diagram", f"Visual Comparison — {doc['title']}", viz["caption"], visual_data=viz)
+        push("takeaway", "Conclusion", f"- Use **{a['title']}** for: {ac['applications'][0]}.\n- Use **{b['title']}** for: {bc['applications'][0]}.")
+        return blocks
+
+    if primary == "ILLUSTRATION_REQUEST" or primary == "FLOWCHART_REQUEST":
+        viz = select_visual_data(question, doc["doc_id"], doc["title"], "flowchart" if primary == "FLOWCHART_REQUEST" else "illustrate")
         if viz:
-            push("diagram", f"Visual Comparison — {doc['title']}", viz["caption"], visual_data=viz)
-        push(
-            "takeaway",
-            "When to Choose Which?",
-            f"- Choose **{a['title']}** for: {'; '.join(ac['applications'][:2])}.\n- Choose **{b['title']}** for: {'; '.join(bc['applications'][:2])}.",
-        )
+            push("diagram", f"Illustration — {doc['title']}", viz["caption"], visual_data=viz)
+        if c.get("terminology") and primary == "ILLUSTRATION_REQUEST":
+            push("components", "Component Breakdown", "", steps_data=[f"**{t['term']}** — {t['meaning']}" for t in c["terminology"][:4]])
         return blocks
 
-    if mode == "practice":
-        push("practice", f"Practice Question — {doc['title']}", answer_markdown)
-        return blocks
-
-    if mode == "follow_up":
-        push("explanation", f"Clarification — {doc['title']}", answer_markdown)
-        viz = select_visual_data(question, doc["doc_id"], doc["title"], mode)
+    if primary == "DEMONSTRATION_REQUEST":
+        viz = select_visual_data(question, doc["doc_id"], doc["title"], "demonstrate") if info["include_diagram"] else None
         if viz:
-            push("diagram", f"Reference Diagram — {doc['title']}", viz["caption"], visual_data=viz)
-        return blocks
-
-    # Core educational flow tailored to Explain / Illustrate / Demonstrate / Describe / Analyse / How It Works
-    push("intro", f"{MODE_LABELS.get(mode, 'Lesson')} · {doc['title']}", c["introduction"])
-
-    if mode in ("explain", "describe", "analyse"):
-        push("definition", "Formal Definition", c["definition"])
-        push("intuition", "Beginner Intuition", c["intuitive_explanation"])
-
-    # Always include an accurate visual diagram when one matches the concept
-    viz = select_visual_data(question, doc["doc_id"], doc["title"], mode)
-    if viz:
-        push("diagram", f"Visual Diagram: {doc['title']}", viz["caption"], visual_data=viz)
-
-    if mode in ("illustrate", "describe", "how_it_works") and c.get("terminology"):
-        push(
-            "components",
-            "Key Components & Terminology",
-            "",
-            steps_data=[f"**{t['term']}** — {t['meaning']}" for t in c["terminology"]],
-        )
-
-    if mode == "demonstrate":
-        if c.get("pseudocode"):
-            push("code", "Pseudocode", c["pseudocode"], code_language="text")
+            push("diagram", f"Visual Trace — {doc['title']}", viz["caption"], visual_data=viz)
         steps = c.get("dry_run") or [f"{e['title']}: {e['description']}" for e in c.get("examples", [])]
         if steps:
-            push("steps", "Step-by-Step Execution & Intermediate States", "", steps_data=steps)
-        push("explanation", "Why the Result Is Correct", c["working_principle"])
-    else:
-        push("explanation", "Detailed Explanation & Working Principle", f"{c['detailed_explanation']}\n\n**Working:** {c['working_principle']}")
-        if c.get("dry_run"):
-            push("steps", "Step-by-Step Execution Trace", "", steps_data=c["dry_run"])
+            push("steps", "Step-by-Step Execution", "", steps_data=steps)
+        if info["include_complexity"]:
+            comp = c["complexity"]
+            push(
+                "complexity_table",
+                "Complexity",
+                comp["explanation"],
+                table_data={
+                    "headers": ["Metric", "Bound"],
+                    "rows": [["Best", comp["time_best"]], ["Average", comp["time_average"]], ["Worst", comp["time_worst"]], ["Space", comp["space"]]],
+                },
+            )
+        return blocks
 
-    if c.get("examples"):
+    if primary == "EXAMPLE_REQUEST":
+        if c.get("examples"):
+            for ex in c["examples"][: info.get("requested_count") or 2]:
+                push("example", f"Example — {ex['title']}", ex["description"])
+        return blocks
+
+    if primary in ("CODE_TRACE_REQUEST", "DEBUGGING_REQUEST", "FOLLOW_UP_REQUEST"):
+        push("explanation", f"{'Trace' if primary == 'CODE_TRACE_REQUEST' else 'Debug Analysis' if primary == 'DEBUGGING_REQUEST' else 'Follow-Up'} — {doc['title']}", answer_markdown)
+        if info["include_diagram"]:
+            viz = select_visual_data(question, doc["doc_id"], doc["title"], mode)
+            if viz:
+                push("diagram", f"Reference Diagram — {doc['title']}", viz["caption"], visual_data=viz)
+        return blocks
+
+    if primary == "LIST_REQUEST":
+        limit = info.get("requested_count") or 5
+        items = c["applications"][:limit] or c["revision_summary"][:limit]
+        push("components", f"Key Items — {doc['title']}", "", steps_data=[f"- {i}" for i in items])
+        return blocks
+
+    # Default: EXPLANATION_REQUEST / DESCRIPTION_REQUEST / GENERAL_DSA_QUERY
+    push("definition", f"Definition — {doc['title']}", c["definition"])
+    push("intuition", "Intuition", c["intuitive_explanation"])
+    push("explanation", "Explanation & Working Principle", f"{c['detailed_explanation']}\n\n**Working:** {c['working_principle']}")
+    if info["include_diagram"]:
+        viz = select_visual_data(question, doc["doc_id"], doc["title"], mode)
+        if viz:
+            push("diagram", f"Visual Diagram — {doc['title']}", viz["caption"], visual_data=viz)
+    if info["include_example"] and c.get("examples"):
         ex = c["examples"][0]
-        push("example", f"Worked Example — {ex['title']}", ex["description"])
-
-    # Code block only if relevant to the topic and requested or in demonstrate/explain mode
-    code_map = c.get("code_implementations") or {}
-    wants_code = any(k in question.lower() for k in ("code", "implement", "program", "python", "java", "c++", "cpp", " in c"))
-    if code_map.get(preferred_lang) and (wants_code or mode in ("demonstrate", "explain")):
+        push("example", f"Example — {ex['title']}", ex["description"])
+    if info["include_step_by_step"] and c.get("dry_run"):
+        push("steps", "Step-by-Step Trace", "", steps_data=c["dry_run"])
+    if "PROGRAMMING_REQUEST" in secondary:
+        _, cmap = find_code_doc()
+        if cmap.get(lang):
+            push("code", f"{LANG_LABELS.get(lang, lang)} Implementation", cmap[lang], code_language=lang)
+    if info["include_complexity"]:
+        comp = c["complexity"]
         push(
-            "code",
-            f"Reference Implementation ({preferred_lang.upper()})",
-            code_map[preferred_lang],
-            code_language=preferred_lang,
+            "complexity_table",
+            "Time & Space Complexity",
+            comp["explanation"],
+            table_data={
+                "headers": ["Metric", "Bound"],
+                "rows": [["Best", comp["time_best"]], ["Average", comp["time_average"]], ["Worst", comp["time_worst"]], ["Space", comp["space"]]],
+            },
         )
-
-    # Complexity table
-    comp = c["complexity"]
-    push(
-        "complexity_table",
-        "Time & Space Complexity Analysis",
-        comp["explanation"],
-        table_data={
-            "headers": ["Metric", "Asymptotic Bound"],
-            "rows": [
-                ["Best-Case Time", comp["time_best"]],
-                ["Average-Case Time", comp["time_average"]],
-                ["Worst-Case Time", comp["time_worst"]],
-                ["Auxiliary Space", comp["space"]],
-            ],
-        },
-    )
-
-    if c.get("common_mistakes") and mode in ("explain", "analyse", "demonstrate"):
-        push("note", "Common Mistake to Avoid", c["common_mistakes"][0])
-
-    # If Gemini/Ollama produced a rich custom answer, append a tutor insight block
-    if answer_markdown and not answer_markdown.startswith("### "):
-        push("explanation", "Tutor Notes", answer_markdown)
-
-    push(
-        "takeaway",
-        "Key Takeaways",
-        "\n".join(f"- {r}" for r in c["revision_summary"]),
-        source_references=sources[:3],
-    )
+    if info["detail_level"] != "concise":
+        push("takeaway", "Key Takeaway", "\n".join(f"- {r}" for r in c["revision_summary"]))
     return blocks

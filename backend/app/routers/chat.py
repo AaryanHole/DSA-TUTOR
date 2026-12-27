@@ -19,9 +19,10 @@ from app.database import (
     list_conversations,
     update_conversation_meta,
 )
+from app.intent_engine import INTENT_TO_MODE, analyze_intent
 from app.llm_service import generate_answer, get_active_provider
 from app.rag_service import get_rag_service
-from app.teaching_engine import build_structured_blocks, classify_question_mode
+from app.teaching_engine import build_structured_blocks
 
 router = APIRouter(prefix="/api/chat", tags=["ai-tutor"])
 
@@ -188,6 +189,21 @@ def ask_tutor(payload: ChatRequest, request: Request):
             }
         )
 
+    last_topic_title = None
+    if context_doc_id and context_doc_id in rag.topics_by_id:
+        last_topic_title = rag.topics_by_id[context_doc_id]["title"]
+    intent_info = analyze_intent(
+        payload.message,
+        has_history=bool(history_before),
+        last_topic_title=last_topic_title,
+    )
+    if retrieved:
+        intent_info["topic"] = retrieved[0]["metadata"]["title"]
+    response_mode = INTENT_TO_MODE.get(intent_info["primary_intent"], "explain")
+
+    # Respect user-detected language in request over default dropdown
+    effective_lang = intent_info.get("programming_language") or payload.preferred_language
+
     result = generate_answer(
         question=payload.message,
         retrieved_chunks=retrieved,
@@ -195,18 +211,19 @@ def ask_tutor(payload: ChatRequest, request: Request):
         history=history_before,
         context_doc_id=context_doc_id,
         difficulty=payload.difficulty_level,
-        preferred_language=payload.preferred_language,
+        preferred_language=effective_lang,
+        intent=intent_info,
     )
 
-    response_mode = classify_question_mode(payload.message, has_history=bool(history_before))
     blocks = build_structured_blocks(
         question=payload.message,
         mode=response_mode,
         retrieved_chunks=retrieved,
         topics_by_id=rag.topics_by_id,
-        preferred_lang=payload.preferred_language,
+        preferred_lang=effective_lang,
         sources=sources[:4],
         answer_markdown=result["answer"],
+        intent=intent_info,
     )
 
     assistant_msg = add_message(
@@ -226,6 +243,7 @@ def ask_tutor(payload: ChatRequest, request: Request):
         "assistant_message": assistant_msg,
         "out_of_scope": False,
         "response_mode": response_mode,
+        "intent": intent_info,
         "model": result["model"],
     }
 

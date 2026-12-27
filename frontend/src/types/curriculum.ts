@@ -137,12 +137,41 @@ export interface ChatSource {
   score: number;
 }
 
+export interface ResponseBlock {
+  block_type:
+    | 'intro'
+    | 'definition'
+    | 'intuition'
+    | 'explanation'
+    | 'components'
+    | 'steps'
+    | 'example'
+    | 'code'
+    | 'comparison_table'
+    | 'complexity_table'
+    | 'takeaway'
+    | 'note'
+    | 'diagram'
+    | 'flowchart'
+    | 'practice';
+  ordering: number;
+  title: string;
+  content: string;
+  code_language?: string;
+  visual_data?: Record<string, unknown>;
+  table_data?: { headers: string[]; rows: string[][] };
+  steps_data?: string[];
+  source_references?: ChatSource[];
+}
+
 export interface ChatMessage {
   id: string;
   conversation_id: string;
   role: 'user' | 'assistant';
   content: string;
   sources: ChatSource[];
+  blocks?: ResponseBlock[];
+  response_mode?: string;
   provider: string;
   is_out_of_scope: boolean;
   created_at: string;

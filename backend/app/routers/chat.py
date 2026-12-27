@@ -21,6 +21,7 @@ from app.database import (
 )
 from app.llm_service import generate_answer, get_active_provider
 from app.rag_service import get_rag_service
+from app.teaching_engine import build_structured_blocks, classify_question_mode
 
 router = APIRouter(prefix="/api/chat", tags=["ai-tutor"])
 
@@ -197,11 +198,24 @@ def ask_tutor(payload: ChatRequest, request: Request):
         preferred_language=payload.preferred_language,
     )
 
+    response_mode = classify_question_mode(payload.message, has_history=bool(history_before))
+    blocks = build_structured_blocks(
+        question=payload.message,
+        mode=response_mode,
+        retrieved_chunks=retrieved,
+        topics_by_id=rag.topics_by_id,
+        preferred_lang=payload.preferred_language,
+        sources=sources[:4],
+        answer_markdown=result["answer"],
+    )
+
     assistant_msg = add_message(
         conv_id,
         role="assistant",
         content=result["answer"],
         sources=sources[:4],
+        blocks=blocks,
+        response_mode=response_mode,
         provider=result["provider"],
         is_out_of_scope=False,
     )
@@ -211,6 +225,7 @@ def ask_tutor(payload: ChatRequest, request: Request):
         "user_message": user_msg,
         "assistant_message": assistant_msg,
         "out_of_scope": False,
+        "response_mode": response_mode,
         "model": result["model"],
     }
 

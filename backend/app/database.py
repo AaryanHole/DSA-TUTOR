@@ -48,6 +48,8 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 role TEXT NOT NULL,
                 content TEXT NOT NULL,
                 sources_json TEXT NOT NULL DEFAULT '[]',
+                blocks_json TEXT NOT NULL DEFAULT '[]',
+                response_mode TEXT NOT NULL DEFAULT 'explain',
                 provider TEXT NOT NULL DEFAULT 'local',
                 is_out_of_scope INTEGER NOT NULL DEFAULT 0,
                 created_at TEXT NOT NULL,
@@ -55,6 +57,12 @@ def init_db(db_path: Path = DB_PATH) -> None:
             );
             """
         )
+        # Safe additive migration for existing Phase 1.5 databases
+        existing_cols = {r[1] for r in conn.execute("PRAGMA table_info(chat_messages)").fetchall()}
+        if "blocks_json" not in existing_cols:
+            conn.execute("ALTER TABLE chat_messages ADD COLUMN blocks_json TEXT NOT NULL DEFAULT '[]'")
+        if "response_mode" not in existing_cols:
+            conn.execute("ALTER TABLE chat_messages ADD COLUMN response_mode TEXT NOT NULL DEFAULT 'explain'")
         conn.commit()
 
 
@@ -182,6 +190,8 @@ def add_message(
     role: str,
     content: str,
     sources: Optional[List[Dict[str, Any]]] = None,
+    blocks: Optional[List[Dict[str, Any]]] = None,
+    response_mode: str = "explain",
     provider: str = "local",
     is_out_of_scope: bool = False,
     db_path: Path = DB_PATH,
@@ -189,13 +199,25 @@ def add_message(
     now = datetime.now(timezone.utc).isoformat()
     msg_id = str(uuid.uuid4())
     sources_list = sources or []
+    blocks_list = blocks or []
     with get_connection(db_path) as conn:
         conn.execute(
             """
-            INSERT INTO chat_messages (id, conversation_id, role, content, sources_json, provider, is_out_of_scope, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO chat_messages (id, conversation_id, role, content, sources_json, blocks_json, response_mode, provider, is_out_of_scope, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            (msg_id, conversation_id, role, content, json.dumps(sources_list, ensure_ascii=False), provider, int(is_out_of_scope), now),
+            (
+                msg_id,
+                conversation_id,
+                role,
+                content,
+                json.dumps(sources_list, ensure_ascii=False),
+                json.dumps(blocks_list, ensure_ascii=False),
+                response_mode,
+                provider,
+                int(is_out_of_scope),
+                now,
+            ),
         )
         conn.execute("UPDATE chat_conversations SET updated_at = ? WHERE id = ?", (now, conversation_id))
         conn.commit()
@@ -205,6 +227,8 @@ def add_message(
         "role": role,
         "content": content,
         "sources": sources_list,
+        "blocks": blocks_list,
+        "response_mode": response_mode,
         "provider": provider,
         "is_out_of_scope": is_out_of_scope,
         "created_at": now,
@@ -221,6 +245,8 @@ def get_messages(conversation_id: str, db_path: Path = DB_PATH) -> List[Dict[str
         for r in rows:
             d = dict(r)
             d["sources"] = json.loads(d.pop("sources_json") or "[]")
+            d["blocks"] = json.loads(d.pop("blocks_json", "[]") or "[]")
+            d["response_mode"] = d.get("response_mode") or "explain"
             d["is_out_of_scope"] = bool(d["is_out_of_scope"])
             out.append(d)
         return out

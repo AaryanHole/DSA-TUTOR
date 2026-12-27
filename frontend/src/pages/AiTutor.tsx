@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import { useSearchParams } from 'react-router-dom';
 import {
   Bot,
   Send,
@@ -11,13 +9,13 @@ import {
   Check,
   RotateCcw,
   Eraser,
-  BookOpen,
   Sparkles,
   AlertCircle,
   MessageSquare,
 } from 'lucide-react';
 import { api } from '../api/client';
 import type { ChatConversation, ChatMessage, ChatStatus, SectionData } from '../types/curriculum';
+import { StructuredResponseRenderer } from '../components/tutor/StructuredResponseRenderer';
 
 const SUGGESTED_PROMPTS = [
   'Explain Binary Search with a dry run',
@@ -304,26 +302,16 @@ export function AiTutor({ sections }: { sections: SectionData[] }) {
                 >
                   {m.role === 'assistant' ? (
                     <div className="space-y-3">
-                      <div className="prose prose-invert prose-sm max-w-none prose-pre:bg-[#0b1120] prose-pre:border prose-pre:border-slate-800 prose-pre:rounded-xl prose-table:text-xs prose-th:text-indigo-200 prose-td:border-slate-800">
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
-                      </div>
-
-                      {m.sources.length > 0 && (
-                        <div className="pt-2 border-t border-slate-800/80 flex flex-wrap gap-1.5 items-center">
-                          <span className="text-[10px] uppercase tracking-wider text-slate-500 flex items-center gap-1 mr-1">
-                            <BookOpen className="w-3 h-3" /> Sources:
-                          </span>
-                          {m.sources.map((s) => (
-                            <Link
-                              key={s.doc_id}
-                              to={`/topic/${s.doc_id}`}
-                              className="text-[11px] px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700 text-indigo-300 hover:border-indigo-400 transition"
-                            >
-                              {s.title}
-                            </Link>
-                          ))}
+                      {m.response_mode && !m.is_out_of_scope && (
+                        <div className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300">
+                          Mode: {m.response_mode.replace('_', ' ')}
                         </div>
                       )}
+                      <StructuredResponseRenderer
+                        blocks={m.is_out_of_scope ? undefined : m.blocks}
+                        fallbackMarkdown={m.content}
+                        sources={m.sources}
+                      />
 
                       <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1">
                         <span>via {m.provider}</span>

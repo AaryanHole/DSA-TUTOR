@@ -84,7 +84,10 @@ export const api = {
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: `HTTP ${res.status}` }));
-      throw new Error(err.detail || `Chat error (${res.status})`);
+      const msg = typeof err.detail === 'object' && err.detail?.message
+        ? `${err.detail.error_category || 'error'}: ${err.detail.message}`
+        : (err.detail || `Chat error (${res.status})`);
+      throw new Error(msg);
     }
     return res.json() as Promise<{
       conversation_id: string;
@@ -92,6 +95,12 @@ export const api = {
       assistant_message: ChatMessage;
       out_of_scope: boolean;
       model?: string;
+      generation_mode?: string;
+      request_id?: string;
+      latency_ms?: number;
+      input_tokens?: number | null;
+      output_tokens?: number | null;
+      fallback_reason?: string | null;
     }>;
   },
   regenerateLast: async (convId: string) => {

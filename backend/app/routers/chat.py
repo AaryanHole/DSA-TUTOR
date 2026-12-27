@@ -215,6 +215,18 @@ def ask_tutor(payload: ChatRequest, request: Request):
         intent=intent_info,
     )
 
+    if result.get("generation_mode") == "failed":
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "error_category": result.get("error_category"),
+                "message": result.get("error_message") or "Gemini API unavailable.",
+                "provider": result.get("provider"),
+                "model": result.get("model"),
+                "request_id": result.get("request_id"),
+            },
+        )
+
     is_live_llm = result["provider"] in ("gemini", "ollama")
     blocks = build_structured_blocks(
         question=payload.message,
@@ -254,6 +266,12 @@ def ask_tutor(payload: ChatRequest, request: Request):
         "response_mode": response_mode,
         "intent": intent_info,
         "model": result["model"],
+        "generation_mode": result.get("generation_mode"),
+        "request_id": result.get("request_id"),
+        "latency_ms": result.get("latency_ms"),
+        "input_tokens": result.get("input_tokens"),
+        "output_tokens": result.get("output_tokens"),
+        "fallback_reason": result.get("error_category"),
     }
 
 

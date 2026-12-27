@@ -31,10 +31,14 @@ def _load_dotenv_if_present() -> None:
 _load_dotenv_if_present()
 
 AI_PROVIDER = os.getenv("AI_PROVIDER", "auto").strip().lower()
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash").strip()
+# Support both GEMINI_API_KEY and GOOGLE_API_KEY without ever logging their values
+GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "").strip().rstrip("/")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2").strip()
+# Explicit fallback control: default True only when no live key is configured, or when opted in via env
+_fallback_env = os.getenv("ALLOW_LOCAL_FALLBACK", "").strip().lower()
+ALLOW_LOCAL_FALLBACK = (_fallback_env == "true") if _fallback_env else (not bool(GEMINI_API_KEY or OLLAMA_HOST))
 CHAT_RATE_LIMIT_PER_MIN = int(os.getenv("CHAT_RATE_LIMIT_PER_MIN", "30"))
 CHAT_CONTEXT_WINDOW_MESSAGES = int(os.getenv("CHAT_CONTEXT_WINDOW_MESSAGES", "6"))
 

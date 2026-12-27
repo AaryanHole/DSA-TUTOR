@@ -222,11 +222,17 @@ export function AiTutor({ sections }: { sections: SectionData[] }) {
         {/* Top Bar */}
         <header className="px-4 py-3 border-b border-slate-800 bg-slate-950/70 flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <Bot className="w-5 h-5 text-indigo-400 shrink-0" />
               <h1 className="font-bold text-white text-sm sm:text-base">DSA Mentor AI Tutor</h1>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono">
-                {status?.ai_provider.provider ?? 'loading'}
+              <span
+                className={`text-[10px] px-2 py-0.5 rounded-full border font-mono ${
+                  status?.ai_provider.provider === 'gemini' && status?.ai_provider.live_llm
+                    ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+                    : 'bg-amber-500/15 border-amber-400/40 text-amber-300'
+                }`}
+              >
+                {status?.ai_provider.provider ?? 'loading'} · {status?.ai_provider.model ?? ''} · {status?.ai_provider.live_llm ? 'Live API' : 'Local'}
               </span>
             </div>
             {activeTopic ? (

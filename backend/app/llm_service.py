@@ -1,83 +1,257 @@
-"""Provider-independent AI answer generator (Gemini API, Ollama, and Local Curriculum Synthesis)."""
+"""Provider-independent AI answer generator with strict observability, explicit fallback, and zero secret leaks."""
 from __future__ import annotations
 
+import logging
 import re
-from typing import Any, Dict, List, Optional
+import time
+import uuid
+from collections import deque
+from datetime import datetime, timezone
+from typing import Any, Deque, Dict, List, Optional, Tuple
 
 import httpx
 
-from app.config import (
-    AI_PROVIDER,
-    GEMINI_API_KEY,
-    GEMINI_MODEL,
-    OLLAMA_HOST,
-    OLLAMA_MODEL,
-)
+from app import config
+
+logger = logging.getLogger("dsa_mentor.ai")
 
 LANG_LABELS = {"python": "Python", "cpp": "C++", "java": "Java", "c": "C"}
 
-SYSTEM_PROMPT = """You are DSA Mentor AI, a strict, accurate computer science tutor grounded EXCLUSIVELY in the Phase 1 DSA syllabus:
+SYSTEM_PROMPT = """You are DSA Mentor AI, an accurate computer science tutor strictly grounded in the Phase 1 DSA syllabus:
 - Section 1: Module 1 (Intro, ADTs, Complexity, Big-O/Omega/Theta, Cases, Trade-offs, Recursion), Module 2 (Arrays, Sparse Matrices, Linear/Binary Search, Bubble/Selection/Insertion/Merge/Quick Sort), Module 3 (Stacks, Expressions, Infix/Postfix, Queues, Circular/Priority/Deque).
 - Section 2: Module 4 (Singly/Doubly/Circular Linked Lists, Polynomials, Dynamic Memory), Module 5 (Trees, Binary Trees, BST, Traversals, AVL & Rotations, Expression Trees, Heaps, Decision/File-System Apps), Module 6 (Graphs, Adj Matrix/List, BFS, DFS, Hashing, Chaining, Open Addressing, Linear/Quadratic Probing, Double Hashing).
 
-Rules:
-1. Answer accurately using the provided curriculum context.
-2. Never fabricate references or claim unsupported topics (like DP, Segment Trees, Dijkstra, Red-Black Trees) are in Phase 1.
-3. If a question is outside Phase 1, respond exactly: "This topic is currently outside the implemented Phase 1 DSA curriculum. I can help you with the concepts covered in Section 1 and Section 2."
-4. Use crisp Markdown, tables for comparisons, and properly fenced code blocks with explanatory comments.
-5. State exact time (best/avg/worst) and space complexity when discussing algorithms.
+PRIORITY RULES:
+1. Explicit user instructions have highest priority (e.g., "only code", "no explanation", "without answers", "briefly", "table format").
+2. Deliver the requested PRIMARY DELIVERABLE first.
+3. Include secondary items ONLY if requested or strictly necessary.
+4. Do NOT force intros, definitions, pros/cons, applications, diagrams, or takeaways when unrequested.
+5. For unsupported topics (DP, Segment Trees, Dijkstra, Red-Black Trees, etc.), reply strictly:
+   "This topic is currently outside the implemented Phase 1 DSA curriculum. I can help you with the concepts covered in Section 1 and Section 2."
 """
+
+# Safe in-memory observability state (NEVER stores API keys or full prompts!)
+_CALL_LOGS: Deque[Dict[str, Any]] = deque(maxlen=25)
+_STATE: Dict[str, Any] = {
+    "last_success_at": None,
+    "last_error_category": None,
+    "last_error_message": None,
+    "connectivity_status": "not_tested",
+    "last_model_version": None,
+}
+
+
+def _record_log(entry: Dict[str, Any]) -> None:
+    _CALL_LOGS.appendleft(entry)
+    logger.info(
+        "ai_call request_id=%s provider=%s model=%s invoked=%s status=%s latency_ms=%s in_tok=%s out_tok=%s err=%s",
+        entry.get("request_id"),
+        entry.get("provider"),
+        entry.get("model"),
+        entry.get("gemini_invoked"),
+        entry.get("status"),
+        entry.get("latency_ms"),
+        entry.get("input_tokens"),
+        entry.get("output_tokens"),
+        entry.get("error_category"),
+    )
 
 
 def get_active_provider() -> Dict[str, Any]:
-    if AI_PROVIDER == "gemini" and GEMINI_API_KEY:
-        return {"provider": "gemini", "model": GEMINI_MODEL, "live_llm": True}
-    if AI_PROVIDER == "ollama" and OLLAMA_HOST:
-        return {"provider": "ollama", "model": OLLAMA_MODEL, "live_llm": True}
-    if AI_PROVIDER == "auto":
-        if GEMINI_API_KEY:
-            return {"provider": "gemini", "model": GEMINI_MODEL, "live_llm": True}
-        if OLLAMA_HOST:
-            return {"provider": "ollama", "model": OLLAMA_MODEL, "live_llm": True}
+    if config.AI_PROVIDER == "gemini":
+        return {
+            "provider": "gemini",
+            "model": config.GEMINI_MODEL,
+            "live_llm": bool(config.GEMINI_API_KEY),
+            "allow_local_fallback": config.ALLOW_LOCAL_FALLBACK,
+        }
+    if config.AI_PROVIDER == "ollama" and config.OLLAMA_HOST:
+        return {
+            "provider": "ollama",
+            "model": config.OLLAMA_MODEL,
+            "live_llm": True,
+            "allow_local_fallback": config.ALLOW_LOCAL_FALLBACK,
+        }
+    if config.AI_PROVIDER == "auto":
+        if config.GEMINI_API_KEY:
+            return {
+                "provider": "gemini",
+                "model": config.GEMINI_MODEL,
+                "live_llm": True,
+                "allow_local_fallback": config.ALLOW_LOCAL_FALLBACK,
+            }
+        if config.OLLAMA_HOST:
+            return {
+                "provider": "ollama",
+                "model": config.OLLAMA_MODEL,
+                "live_llm": True,
+                "allow_local_fallback": config.ALLOW_LOCAL_FALLBACK,
+            }
     return {
         "provider": "local-rag",
         "model": "Curriculum-Grounded Synthesis Engine",
         "live_llm": False,
+        "allow_local_fallback": True,
     }
 
 
-def _call_gemini(prompt: str) -> Optional[str]:
-    if not GEMINI_API_KEY:
-        return None
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+def get_provider_diagnostics() -> Dict[str, Any]:
+    active = get_active_provider()
+    key_loaded = bool(config.GEMINI_API_KEY)
+    return {
+        "provider_name": active["provider"],
+        "provider_initialized": active["provider"] in ("gemini", "ollama") and active["live_llm"] or active["provider"] == "local-rag",
+        "configured_model": active["model"],
+        "api_interface": "generativelanguage.googleapis.com/v1beta/models:generateContent" if active["provider"] == "gemini" else active["provider"],
+        "api_key_configured": key_loaded,
+        "api_key_loaded": key_loaded,
+        "allow_local_fallback": config.ALLOW_LOCAL_FALLBACK,
+        "connectivity_status": _STATE["connectivity_status"],
+        "last_success_at": _STATE["last_success_at"],
+        "last_model_version": _STATE["last_model_version"],
+        "last_error_category": _STATE["last_error_category"],
+        "last_error_message": _STATE["last_error_message"],
+        "recent_logs": list(_CALL_LOGS)[:10],
+    }
+
+
+def _classify_http_error(status_code: int) -> str:
+    if status_code in (401, 403):
+        return "auth"
+    if status_code == 404:
+        return "bad_model"
+    if status_code == 429:
+        return "quota"
+    if status_code in (500, 502, 503, 504):
+        return "overloaded"
+    return "api_error"
+
+
+def _call_gemini(prompt: str, request_id: str, max_tokens: int = 1400) -> Tuple[Optional[str], Dict[str, Any]]:
+    """Calls Gemini generateContent using x-goog-api-key header (never in URL logs)."""
+    meta: Dict[str, Any] = {
+        "request_id": request_id,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "provider": "gemini",
+        "model": config.GEMINI_MODEL,
+        "gemini_invoked": False,
+        "status": "error",
+        "latency_ms": 0.0,
+        "input_tokens": None,
+        "output_tokens": None,
+        "error_category": None,
+        "error_message": None,
+        "model_version": None,
+    }
+    if not config.GEMINI_API_KEY:
+        meta["error_category"] = "missing_key"
+        meta["error_message"] = "GEMINI_API_KEY / GOOGLE_API_KEY is not configured."
+        _STATE["last_error_category"] = "missing_key"
+        _STATE["last_error_message"] = meta["error_message"]
+        _STATE["connectivity_status"] = "failed"
+        _record_log(meta)
+        return None, meta
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODEL}:generateContent"
+    headers = {"x-goog-api-key": config.GEMINI_API_KEY, "Content-Type": "application/json"}
     payload = {
         "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 1400},
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
     }
+
+    t0 = time.perf_counter()
+    meta["gemini_invoked"] = True
     try:
         with httpx.Client(timeout=25.0) as client:
-            resp = client.post(url, params={"key": GEMINI_API_KEY}, json=payload)
-            if resp.status_code != 200:
-                return None
-            data = resp.json()
-            candidates = data.get("candidates") or []
-            if not candidates:
-                return None
-            parts = candidates[0].get("content", {}).get("parts") or []
-            return "".join(p.get("text", "") for p in parts).strip() or None
-    except Exception:
-        return None
+            resp = client.post(url, headers=headers, json=payload)
+        meta["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+        if resp.status_code != 200:
+            cat = _classify_http_error(resp.status_code)
+            err_msg = f"Gemini HTTP {resp.status_code}"
+            try:
+                api_msg = resp.json().get("error", {}).get("message", "")
+                if api_msg:
+                    err_msg = f"{err_msg}: {api_msg[:140]}"
+            except Exception:
+                pass
+            meta["error_category"] = cat
+            meta["error_message"] = err_msg
+            _STATE["last_error_category"] = cat
+            _STATE["last_error_message"] = err_msg
+            _STATE["connectivity_status"] = "failed"
+            _record_log(meta)
+            return None, meta
+
+        data = resp.json()
+        candidates = data.get("candidates") or []
+        if not candidates:
+            meta["error_category"] = "empty_response"
+            meta["error_message"] = "Gemini returned no candidates."
+            _record_log(meta)
+            return None, meta
+
+        parts = candidates[0].get("content", {}).get("parts") or []
+        text = "".join(p.get("text", "") for p in parts).strip()
+        usage = data.get("usageMetadata") or {}
+        meta["status"] = "ok"
+        meta["input_tokens"] = usage.get("promptTokenCount")
+        meta["output_tokens"] = usage.get("candidatesTokenCount")
+        meta["model_version"] = data.get("modelVersion") or config.GEMINI_MODEL
+        _STATE["last_success_at"] = meta["timestamp"]
+        _STATE["last_model_version"] = meta["model_version"]
+        _STATE["last_error_category"] = None
+        _STATE["last_error_message"] = None
+        _STATE["connectivity_status"] = "verified"
+        _record_log(meta)
+        return text or None, meta
+
+    except httpx.TimeoutException:
+        meta["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+        meta["error_category"] = "timeout"
+        meta["error_message"] = "Gemini API request timed out."
+        _STATE["last_error_category"] = "timeout"
+        _STATE["last_error_message"] = meta["error_message"]
+        _STATE["connectivity_status"] = "failed"
+        _record_log(meta)
+        return None, meta
+    except httpx.RequestError as exc:
+        meta["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+        meta["error_category"] = "network"
+        meta["error_message"] = f"Network error contacting Gemini API ({type(exc).__name__})."
+        _STATE["last_error_category"] = "network"
+        _STATE["last_error_message"] = meta["error_message"]
+        _STATE["connectivity_status"] = "failed"
+        _record_log(meta)
+        return None, meta
+
+
+def run_connectivity_test() -> Dict[str, Any]:
+    """Performs a minimal live Gemini API check without logging credentials."""
+    req_id = f"ping-{uuid.uuid4().hex[:8]}"
+    text, meta = _call_gemini("Reply with exactly: GEMINI_LIVE_OK", request_id=req_id, max_tokens=20)
+    return {
+        "ok": text is not None,
+        "provider": meta["provider"],
+        "configured_model": meta["model"],
+        "model_version": meta["model_version"],
+        "latency_ms": meta["latency_ms"],
+        "input_tokens": meta["input_tokens"],
+        "output_tokens": meta["output_tokens"],
+        "error_category": meta["error_category"],
+        "error_message": meta["error_message"],
+        "sample_reply": (text[:40] if text else None),
+    }
 
 
 def _call_ollama(prompt: str) -> Optional[str]:
-    if not OLLAMA_HOST:
+    if not config.OLLAMA_HOST:
         return None
     try:
         with httpx.Client(timeout=30.0) as client:
             resp = client.post(
-                f"{OLLAMA_HOST}/api/generate",
-                json={"model": OLLAMA_MODEL, "system": SYSTEM_PROMPT, "prompt": prompt, "stream": False},
+                f"{config.OLLAMA_HOST}/api/generate",
+                json={"model": config.OLLAMA_MODEL, "system": SYSTEM_PROMPT, "prompt": prompt, "stream": False},
             )
             if resp.status_code != 200:
                 return None
@@ -135,22 +309,18 @@ def _build_local_synthesis(
     primary_doc = topics_by_id[primary_meta["doc_id"]]
     pc = primary_doc["content"]
 
-    # Hard priority override: ONLY CODE
     if (intent or {}).get("only_code"):
         code_map = pc.get("code_implementations") or {}
         code = code_map.get(lang) or next(iter(code_map.values()), "// No code stored for this topic.")
         return f"```{lang}\n{code}\n```"
 
-    # Hard priority override: ONLY PSEUDOCODE
     if (intent or {}).get("only_pseudocode"):
         pseudo = pc.get("pseudocode") or f"ALGORITHM {primary_doc['title']}(input)\n  // {pc['working_principle']}"
         return f"```text\n{pseudo}\n```"
 
-    # Hard priority override: ONLY FINAL ANSWER
     if (intent or {}).get("only_final_answer"):
         return pc["revision_summary"][0] if pc.get("revision_summary") else pc["definition"]
 
-    # Collect unique docs for comparison
     unique_docs: List[Dict[str, Any]] = []
     seen = set()
     for ch in retrieved_chunks:
@@ -159,7 +329,6 @@ def _build_local_synthesis(
             seen.add(did)
             unique_docs.append(topics_by_id[did])
 
-    # Intent-strict local synthesis (NO unrequested theory/intros/takeaways!)
     if primary_intent == "APPLICATIONS_REQUEST":
         limit = (intent or {}).get("requested_count") or len(pc["applications"])
         return "\n".join(f"- {a}" for a in pc["applications"][:limit])
@@ -188,113 +357,49 @@ def _build_local_synthesis(
     elif primary_intent in ("MCQ_REQUEST", "QUIZ_REQUEST"):
         intent_kind = "practice"
 
-    intent = intent_kind
-
     parts: List[str] = []
-
-    if intent == "compare" and len(unique_docs) >= 2:
+    if intent_kind == "compare" and len(unique_docs) >= 2:
         a, b = unique_docs[0], unique_docs[1]
         ac, bc = a["content"], b["content"]
-        parts.append(f"### Comparison: {a['title']} vs {b['title']}\n")
-        parts.append(
-            f"| Aspect | {a['title']} | {b['title']} |\n"
-            f"|---|---|---|\n"
+        return (
+            f"### {a['title']} vs {b['title']}\n\n"
+            f"| Aspect | {a['title']} | {b['title']} |\n|---|---|---|\n"
             f"| **Definition** | {ac['definition']} | {bc['definition']} |\n"
             f"| **Best Time** | `{ac['complexity']['time_best']}` | `{bc['complexity']['time_best']}` |\n"
             f"| **Average Time** | `{ac['complexity']['time_average']}` | `{bc['complexity']['time_average']}` |\n"
             f"| **Worst Time** | `{ac['complexity']['time_worst']}` | `{bc['complexity']['time_worst']}` |\n"
             f"| **Space** | `{ac['complexity']['space']}` | `{bc['complexity']['space']}` |\n"
-            f"| **Best For** | {'; '.join(ac['applications'][:2])} | {'; '.join(bc['applications'][:2])} |\n"
         )
-        parts.append(f"\n**Key Intuition**\n- **{a['title']}**: {ac['intuitive_explanation']}\n- **{b['title']}**: {bc['intuitive_explanation']}")
-        return "\n".join(parts)
 
-    if intent == "practice":
-        parts.append(f"### Practice & Quiz — {primary_doc['title']}\n")
-        parts.append(f"**Question:** Which statement best describes **{primary_doc['title']}**?\n")
-        parts.append(f"- **A.** {pc['definition']}")
-        parts.append("- **B.** It always requires O(n²) extra memory regardless of input size.")
-        parts.append("- **C.** It ignores all structural invariants during operations.")
-        parts.append("- **D.** It is strictly unrelated to Section 1 and Section 2 data structures.\n")
-        parts.append(f"**Answer:** **A** — {pc['intuitive_explanation']}\n")
-        if pc.get("faqs"):
-            faq = pc["faqs"][0]
-            parts.append(f"**Follow-up Check:** {faq['q']}\n> **Explanation:** {faq['a']}\n")
-        parts.append(f"**Hint for Mastery:** {pc['revision_summary'][0]}")
-        return "\n".join(parts)
-
-    if intent == "code":
+    if intent_kind == "code":
         code_map = pc.get("code_implementations") or {}
         if not code_map:
-            # Find another retrieved doc with code if primary is purely theoretical
             for d in unique_docs[1:]:
                 if d["content"].get("code_implementations"):
-                    primary_doc = d
-                    pc = d["content"]
-                    code_map = pc["code_implementations"]
+                    primary_doc, pc, code_map = d, d["content"], d["content"]["code_implementations"]
                     break
-        parts.append(f"### {primary_doc['title']} — {LANG_LABELS.get(lang, lang)} Implementation\n")
-        parts.append(f"{pc['definition']}\n")
-        if code_map.get(lang):
-            parts.append(f"```{lang}\n{code_map[lang]}\n```\n")
-        else:
-            parts.append(f"_{primary_doc['title']} is primarily a conceptual topic with no standalone code snippet in the Phase 1 curriculum._\n")
-        parts.append(
-            f"**Complexity**\n"
-            f"- Best: `{pc['complexity']['time_best']}` | Average: `{pc['complexity']['time_average']}` | Worst: `{pc['complexity']['time_worst']}` | Space: `{pc['complexity']['space']}`\n"
-            f"- {pc['complexity']['explanation']}"
-        )
-        if pc.get("common_mistakes"):
-            parts.append("\n**Common Mistake to Watch:** " + pc["common_mistakes"][0])
+        parts.append(f"```{lang}\n{code_map.get(lang, '// No code stored for this topic.')}\n```")
+        parts.append(f"\n**Complexity:** Best `{pc['complexity']['time_best']}` · Avg `{pc['complexity']['time_average']}` · Worst `{pc['complexity']['time_worst']}` · Space `{pc['complexity']['space']}`")
         return "\n".join(parts)
 
-    if intent == "complexity":
-        parts.append(f"### Complexity Analysis — {primary_doc['title']}\n")
-        parts.append(
-            "| Metric | Bound |\n|---|---|\n"
+    if intent_kind == "complexity":
+        return (
+            f"| Metric | Bound |\n|---|---|\n"
             f"| **Best-Case Time** | `{pc['complexity']['time_best']}` |\n"
             f"| **Average-Case Time** | `{pc['complexity']['time_average']}` |\n"
             f"| **Worst-Case Time** | `{pc['complexity']['time_worst']}` |\n"
-            f"| **Space Complexity** | `{pc['complexity']['space']}` |\n"
+            f"| **Space Complexity** | `{pc['complexity']['space']}` |\n\n"
+            f"**Why:** {pc['complexity']['explanation']}"
         )
-        parts.append(f"\n**Why these bounds hold:** {pc['complexity']['explanation']}\n")
-        if pc.get("revision_summary"):
-            parts.append("**Quick Revision:** " + " · ".join(pc["revision_summary"]))
-        return "\n".join(parts)
 
-    if intent == "dry_run":
-        parts.append(f"### Step-by-Step Dry Run — {primary_doc['title']}\n")
-        if pc.get("pseudocode"):
-            parts.append(f"**Pseudocode**\n```text\n{pc['pseudocode']}\n```\n")
-        if pc.get("dry_run"):
-            parts.append("**Trace**\n" + "\n".join(f"{i+1}. {s}" for i, s in enumerate(pc["dry_run"])) + "\n")
-        elif pc.get("examples"):
-            parts.append("**Worked Examples**\n" + "\n".join(f"- **{e['title']}:** {e['description']}" for e in pc["examples"]) + "\n")
-        parts.append(f"**Working Principle:** {pc['working_principle']}")
-        return "\n".join(parts)
+    if intent_kind == "dry_run" and pc.get("dry_run"):
+        return "\n".join(f"{i+1}. {s}" for i, s in enumerate(pc["dry_run"]))
 
-    # Default: Concept / Algorithm explanation tailored by difficulty
-    parts.append(f"### {primary_doc['title']}\n")
-    parts.append(f"**Definition:** {pc['definition']}\n")
-    parts.append(f"**Intuition:** {pc['intuitive_explanation']}\n")
-    if difficulty in ("intermediate", "advanced"):
-        parts.append(f"**Detailed Explanation:** {pc['detailed_explanation']}\n")
-        parts.append(f"**Working Principle:** {pc['working_principle']}\n")
-    if pc.get("pseudocode") and difficulty in ("intermediate", "advanced"):
-        parts.append(f"**Pseudocode**\n```text\n{pc['pseudocode']}\n```\n")
+    parts.append(f"**{primary_doc['title']}:** {pc['definition']}\n")
+    parts.append(pc["intuitive_explanation"])
     if pc.get("examples"):
         ex = pc["examples"][0]
-        parts.append(f"**Example — {ex['title']}:** {ex['description']}\n")
-    parts.append(
-        f"**Complexity:** Best `{pc['complexity']['time_best']}` · Avg `{pc['complexity']['time_average']}` · "
-        f"Worst `{pc['complexity']['time_worst']}` · Space `{pc['complexity']['space']}`\n"
-    )
-    if difficulty == "advanced":
-        parts.append(f"**Why:** {pc['complexity']['explanation']}\n")
-        if pc.get("common_mistakes"):
-            parts.append("**Common Pitfalls:** " + "; ".join(pc["common_mistakes"]) + "\n")
-    parts.append("**Applications:** " + "; ".join(pc["applications"][:3]))
-    parts.append("\n**Summary:** " + " | ".join(pc["revision_summary"]))
+        parts.append(f"\n**Example — {ex['title']}:** {ex['description']}")
     return "\n".join(parts)
 
 
@@ -311,14 +416,13 @@ def generate_answer(
 ) -> Dict[str, Any]:
     active = get_active_provider()
     provider_name = active["provider"]
+    req_id = f"chat-{uuid.uuid4().hex[:8]}"
 
     context_block = "\n\n---\n\n".join(
         f"[SOURCE: {ch['metadata']['doc_id']} | {ch['metadata']['module_title']} | {ch['metadata']['title']}]\n{ch['text']}"
         for ch in retrieved_chunks
     )
-    history_block = "\n".join(
-        f"{m['role'].upper()}: {m['content'][:400]}" for m in history[-6:]
-    )
+    history_block = "\n".join(f"{m['role'].upper()}: {m['content'][:400]}" for m in history[-6:])
     active_topic_line = ""
     if context_doc_id and context_doc_id in topics_by_id:
         t = topics_by_id[context_doc_id]
@@ -327,18 +431,19 @@ def generate_answer(
     intent_instructions = ""
     if intent:
         intent_instructions = (
+            f"Primary Deliverable: {intent.get('primary_deliverable')}\n"
             f"Primary Intent: {intent.get('primary_intent')}\n"
             f"Secondary Intents: {', '.join(intent.get('secondary_intents') or []) or 'none'}\n"
+            f"Excluded Components: {', '.join(intent.get('excluded_components') or []) or 'none'}\n"
             f"Detail Level: {intent.get('detail_level')}\n"
             f"Explicit Constraints: {', '.join(intent.get('explicit_constraints') or []) or 'none'}\n"
-            f"ONLY include what directly answers the intent. Do NOT add unrequested intros, diagrams, pros/cons, applications, or multi-language code.\n"
         )
         if intent.get("only_code"):
-            intent_instructions += "STRICT: Return ONLY the requested source code block, with zero surrounding explanation.\n"
+            intent_instructions += "STRICT: Return ONLY the requested code block. No intro, no explanation, no complexity.\n"
         if intent.get("only_pseudocode"):
             intent_instructions += "STRICT: Return ONLY the pseudocode.\n"
         if not intent.get("include_answers", True):
-            intent_instructions += "STRICT: Do NOT include answers or explanations for the quiz/MCQ questions.\n"
+            intent_instructions += "STRICT: Do NOT reveal answers or explanations for quiz/MCQ questions.\n"
 
     full_prompt = (
         f"{active_topic_line}"
@@ -350,15 +455,35 @@ def generate_answer(
         f"Student Question: {question}"
     )
 
-    answer: Optional[str] = None
     if provider_name == "gemini":
-        answer = _call_gemini(full_prompt)
-    elif provider_name == "ollama":
-        answer = _call_ollama(full_prompt)
-
-    if not answer:
-        provider_name = "local-rag"
-        answer = _build_local_synthesis(
+        answer, meta = _call_gemini(full_prompt, request_id=req_id)
+        if answer is not None:
+            return {
+                "answer": answer,
+                "provider": "gemini",
+                "model": meta["model_version"] or config.GEMINI_MODEL,
+                "generation_mode": "live",
+                "request_id": req_id,
+                "latency_ms": meta["latency_ms"],
+                "input_tokens": meta["input_tokens"],
+                "output_tokens": meta["output_tokens"],
+                "error_category": None,
+                "error_message": None,
+            }
+        if not config.ALLOW_LOCAL_FALLBACK:
+            return {
+                "answer": "",
+                "provider": "gemini",
+                "model": config.GEMINI_MODEL,
+                "generation_mode": "failed",
+                "request_id": req_id,
+                "latency_ms": meta["latency_ms"],
+                "input_tokens": None,
+                "output_tokens": None,
+                "error_category": meta["error_category"],
+                "error_message": meta["error_message"],
+            }
+        fallback_answer = _build_local_synthesis(
             question=question,
             retrieved_chunks=retrieved_chunks,
             topics_by_id=topics_by_id,
@@ -366,5 +491,52 @@ def generate_answer(
             preferred_lang=preferred_language,
             intent=intent,
         )
+        return {
+            "answer": fallback_answer,
+            "provider": "local-rag",
+            "model": "Curriculum-Grounded Synthesis Engine",
+            "generation_mode": "fallback",
+            "request_id": req_id,
+            "latency_ms": meta["latency_ms"],
+            "input_tokens": None,
+            "output_tokens": None,
+            "error_category": meta["error_category"],
+            "error_message": meta["error_message"],
+        }
 
-    return {"answer": answer, "provider": provider_name, "model": active["model"] if provider_name != "local-rag" else "Curriculum-Grounded Synthesis Engine"}
+    if provider_name == "ollama":
+        answer = _call_ollama(full_prompt)
+        if answer:
+            return {
+                "answer": answer,
+                "provider": "ollama",
+                "model": config.OLLAMA_MODEL,
+                "generation_mode": "live",
+                "request_id": req_id,
+                "latency_ms": 0.0,
+                "input_tokens": None,
+                "output_tokens": None,
+                "error_category": None,
+                "error_message": None,
+            }
+
+    local_answer = _build_local_synthesis(
+        question=question,
+        retrieved_chunks=retrieved_chunks,
+        topics_by_id=topics_by_id,
+        difficulty=difficulty,
+        preferred_lang=preferred_language,
+        intent=intent,
+    )
+    return {
+        "answer": local_answer,
+        "provider": "local-rag",
+        "model": "Curriculum-Grounded Synthesis Engine",
+        "generation_mode": "fallback" if config.GEMINI_API_KEY else "local",
+        "request_id": req_id,
+        "latency_ms": 0.0,
+        "input_tokens": None,
+        "output_tokens": None,
+        "error_category": None,
+        "error_message": None,
+    }

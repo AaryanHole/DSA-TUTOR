@@ -207,6 +207,18 @@ def _build_mcq_block(doc: Dict[str, Any], count: int, include_answers: bool) -> 
     return "\n".join(lines).strip()
 
 
+def validate_and_prune_blocks(blocks: List[Dict[str, Any]], intent: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Deterministic backend enforcement: strips any block excluded by the Priority Controller."""
+    excluded = set(intent.get("excluded_components") or [])
+    if intent.get("only_code") or intent.get("only_pseudocode"):
+        code_only = [b for b in blocks if b.get("block_type") == "code"]
+        return code_only[:1] if code_only else blocks[:1]
+    if intent.get("only_final_answer"):
+        return blocks[:1]
+    pruned = [b for b in blocks if b.get("block_type") not in excluded]
+    return pruned if pruned else blocks[:1]
+
+
 def build_structured_blocks(
     *,
     question: str,
@@ -217,12 +229,37 @@ def build_structured_blocks(
     sources: List[Dict[str, Any]],
     answer_markdown: str,
     intent: Optional[Dict[str, Any]] = None,
+    is_live_llm: bool = False,
 ) -> List[Dict[str, Any]]:
-    """Builds ONLY the blocks justified by the student's intent & explicit constraints."""
+    """Builds ONLY the blocks justified by the student's intent & explicit constraints.
+
+    CRITICAL: When is_live_llm=True (Gemini/Ollama), preserves the live model's tailored
+    response directly instead of discarding it and replacing it with static JSON templates!
+    """
+    info = intent or analyze_intent(question)
+
+    if is_live_llm and answer_markdown.strip():
+        live_blocks: List[Dict[str, Any]] = []
+        order = 1
+        title = info.get("primary_deliverable") or "Answer"
+        if info.get("only_code") or info.get("only_pseudocode"):
+            code_match = re.search(r"```(\w*)\n([\s\S]*?)```", answer_markdown)
+            if code_match:
+                return [{"block_type": "code", "ordering": 1, "title": title, "content": code_match.group(2).strip(), "code_language": code_match.group(1) or info.get("programming_language") or preferred_lang}]
+            return [{"block_type": "code", "ordering": 1, "title": title, "content": answer_markdown.strip(), "code_language": info.get("programming_language") or preferred_lang}]
+
+        live_blocks.append({"block_type": "explanation", "ordering": order, "title": title, "content": answer_markdown.strip()})
+        order += 1
+
+        if info.get("include_diagram") and retrieved_chunks:
+            pm = retrieved_chunks[0]["metadata"]
+            viz = select_visual_data(question, pm["doc_id"], pm["title"], mode)
+            if viz:
+                live_blocks.append({"block_type": "diagram", "ordering": order, "title": f"Visual — {pm['title']}", "content": viz["caption"], "visual_data": viz})
+        return validate_and_prune_blocks(live_blocks, info)
+
     if not retrieved_chunks:
         return [{"block_type": "explanation", "ordering": 1, "title": "Answer", "content": answer_markdown}]
-
-    info = intent or analyze_intent(question)
     primary = info["primary_intent"]
     secondary = info.get("secondary_intents", [])
     lang = info.get("programming_language") or preferred_lang or "python"
@@ -489,4 +526,4 @@ def build_structured_blocks(
         )
     if info["detail_level"] != "concise":
         push("takeaway", "Key Takeaway", "\n".join(f"- {r}" for r in c["revision_summary"]))
-    return blocks
+    return validate_and_prune_blocks(blocks, info)

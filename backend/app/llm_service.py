@@ -120,6 +120,7 @@ def _build_local_synthesis(
     topics_by_id: Dict[str, Dict[str, Any]],
     difficulty: str,
     preferred_lang: str,
+    intent: Optional[Dict[str, Any]] = None,
 ) -> str:
     if not retrieved_chunks:
         return (
@@ -128,11 +129,26 @@ def _build_local_synthesis(
             "Linked Lists, Trees, BST, AVL, Heaps, Graphs (BFS/DFS), or Hashing."
         )
 
-    intent = _detect_intent(question)
-    lang = _detect_requested_language(question, preferred_lang)
+    primary_intent = (intent or {}).get("primary_intent")
+    lang = (intent or {}).get("programming_language") or _detect_requested_language(question, preferred_lang)
     primary_meta = retrieved_chunks[0]["metadata"]
     primary_doc = topics_by_id[primary_meta["doc_id"]]
     pc = primary_doc["content"]
+
+    # Hard priority override: ONLY CODE
+    if (intent or {}).get("only_code"):
+        code_map = pc.get("code_implementations") or {}
+        code = code_map.get(lang) or next(iter(code_map.values()), "// No code stored for this topic.")
+        return f"```{lang}\n{code}\n```"
+
+    # Hard priority override: ONLY PSEUDOCODE
+    if (intent or {}).get("only_pseudocode"):
+        pseudo = pc.get("pseudocode") or f"ALGORITHM {primary_doc['title']}(input)\n  // {pc['working_principle']}"
+        return f"```text\n{pseudo}\n```"
+
+    # Hard priority override: ONLY FINAL ANSWER
+    if (intent or {}).get("only_final_answer"):
+        return pc["revision_summary"][0] if pc.get("revision_summary") else pc["definition"]
 
     # Collect unique docs for comparison
     unique_docs: List[Dict[str, Any]] = []
@@ -142,6 +158,37 @@ def _build_local_synthesis(
         if did not in seen and did in topics_by_id:
             seen.add(did)
             unique_docs.append(topics_by_id[did])
+
+    # Intent-strict local synthesis (NO unrequested theory/intros/takeaways!)
+    if primary_intent == "APPLICATIONS_REQUEST":
+        limit = (intent or {}).get("requested_count") or len(pc["applications"])
+        return "\n".join(f"- {a}" for a in pc["applications"][:limit])
+
+    if primary_intent == "ADVANTAGES_DISADVANTAGES_REQUEST":
+        return (
+            "**Advantages**\n" + "\n".join(f"- {a}" for a in pc["advantages"])
+            + "\n\n**Disadvantages**\n" + "\n".join(f"- {d}" for d in pc["disadvantages"])
+        )
+
+    if primary_intent == "SUMMARY_REQUEST":
+        return "\n".join(f"- {r}" for r in pc["revision_summary"])
+
+    if primary_intent == "DEFINITION_REQUEST":
+        return f"**{primary_doc['title']}:** {pc['definition']}"
+
+    intent_kind = _detect_intent(question)
+    if primary_intent in ("COMPARISON_REQUEST", "DIFFERENTIATION_REQUEST"):
+        intent_kind = "compare"
+    elif primary_intent == "PROGRAMMING_REQUEST":
+        intent_kind = "code"
+    elif primary_intent == "COMPLEXITY_ANALYSIS_REQUEST":
+        intent_kind = "complexity"
+    elif primary_intent == "DEMONSTRATION_REQUEST":
+        intent_kind = "dry_run"
+    elif primary_intent in ("MCQ_REQUEST", "QUIZ_REQUEST"):
+        intent_kind = "practice"
+
+    intent = intent_kind
 
     parts: List[str] = []
 
@@ -317,6 +364,7 @@ def generate_answer(
             topics_by_id=topics_by_id,
             difficulty=difficulty,
             preferred_lang=preferred_language,
+            intent=intent,
         )
 
     return {"answer": answer, "provider": provider_name, "model": active["model"] if provider_name != "local-rag" else "Curriculum-Grounded Synthesis Engine"}

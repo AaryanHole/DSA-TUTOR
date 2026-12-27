@@ -321,6 +321,37 @@ class RAGService:
             elif any(tok in title_l for tok in q_tokens if len(tok) >= 3):
                 score += 3.0
 
+            # Demote generic module-1 "time/space complexity" overview when a specific DS/algorithm is named
+            if meta["doc_id"] in ("sec1-mod1-t09-time-complexity", "sec1-mod1-t10-space-complexity"):
+                if any(t not in ("time", "space", "complexity", "big", "notation", "algorithm", "analysis", "find", "what", "explain") for t in q_tokens):
+                    score *= 0.45
+
+            # Boost exact topic noun matches for comparison queries (e.g., "stack and queue")
+            if re.search(r"\b(differentiate|compare|vs\.?|versus|difference\s+between)\b", q_lower):
+                if meta["doc_id"] in ("sec1-mod3-t01-introduction-to-stacks", "sec1-mod3-t11-introduction-to-queues"):
+                    if "stack" in q_lower and "queue" in q_lower:
+                        score += 12.0
+                if "linear" in q_lower and "binary" in q_lower and meta["doc_id"] in ("sec1-mod2-t08-linear-search", "sec1-mod2-t09-binary-search"):
+                    score += 12.0
+                if "adjacency matrix" in q_lower and "adjacency list" in q_lower and meta["doc_id"] in ("sec2-mod6-t05-adjacency-matrix", "sec2-mod6-t06-adjacency-list"):
+                    score += 12.0
+                if "merge sort" in q_lower and "quick sort" in q_lower and meta["doc_id"] in ("sec1-mod2-t13-merge-sort", "sec1-mod2-t14-quick-sort"):
+                    score += 12.0
+                if "bfs" in q_lower and "dfs" in q_lower and meta["doc_id"] in ("sec2-mod6-t08-breadth-first-search-bfs", "sec2-mod6-t09-depth-first-search-dfs"):
+                    score += 12.0
+
+            # Boost "linked list insertion" -> linked-list insertion topic directly
+            if "linked" in q_lower and "insertion" in q_lower and meta["doc_id"] == "sec2-mod4-t06-insertion-operations":
+                score += 15.0
+            if "linked" in q_lower and "deletion" in q_lower and meta["doc_id"] == "sec2-mod4-t07-deletion-operations":
+                score += 15.0
+            if "applications" in q_lower and "stack" in q_lower and meta["doc_id"] == "sec1-mod3-t05-applications-of-stacks":
+                score += 15.0
+            if "applications" in q_lower and "queue" in q_lower and meta["doc_id"] == "sec1-mod3-t18-real-world-applications-of-queues":
+                score += 15.0
+            if "avl" in q_lower and "rotation" in q_lower and meta["doc_id"] == "sec2-mod5-t15-avl-rotations":
+                score += 15.0
+
             if context_doc_id and meta["doc_id"] == context_doc_id:
                 score += 6.5
 

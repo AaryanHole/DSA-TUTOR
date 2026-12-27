@@ -192,7 +192,7 @@ def analyze_intent(
     if re.search(r"\bpseudocode\b|\bpseudo[-\s]*code\b", q) and "PSEUDOCODE_REQUEST" not in matched:
         add("PSEUDOCODE_REQUEST")
 
-    if re.search(r"\b(time|space)\s+complexity\b|\bcomplexity\s+of\b|\bfind\s+(the\s+)?complexity\b|\bbig[-\s]*(o|omega|theta)\s+of\b|\bderive\s+.*complexity\b|\banaly[sz]e\s+.*complexity\b", q):
+    if re.search(r"\b(time|space)\s+complexity\b|\bcomplexity\s+of\b|\bits\s+complexity\b|\bfind\s+(the\s+)?complexity\b|\bbig[-\s]*(o|omega|theta)\s+of\b|\bderive\s+.*complexity\b|\banaly[sz]e\s+.*complexity\b", q):
         add("COMPLEXITY_ANALYSIS_REQUEST")
 
     if re.search(r"\badvantages?\b|\bdisadvantages?\b|\bpros\s+and\s+cons\b|\bmerits\b|\blimitations?\b", q):
@@ -339,9 +339,70 @@ def analyze_intent(
         include_diagram = False
         include_complexity = False
 
+    # Build strict Priority Controller contract
+    if only_code:
+        primary_deliverable = f"{(lang or 'requested').upper()} code only"
+        required_components = ["code"]
+        excluded_components = ["intro", "definition", "intuition", "explanation", "components", "steps", "example", "complexity_table", "comparison_table", "diagram", "note", "takeaway"]
+    elif only_pseudo:
+        primary_deliverable = "Pseudocode only"
+        required_components = ["code"]
+        excluded_components = ["intro", "definition", "intuition", "explanation", "components", "steps", "example", "complexity_table", "comparison_table", "diagram", "note", "takeaway"]
+    elif only_final:
+        primary_deliverable = "Final answer only"
+        required_components = ["explanation"]
+        excluded_components = ["intro", "definition", "intuition", "components", "steps", "example", "code", "complexity_table", "comparison_table", "diagram", "note", "takeaway"]
+    elif primary == "PROGRAMMING_REQUEST":
+        primary_deliverable = f"Complete {(lang or 'requested').upper()} program"
+        required_components = ["code"] + (["complexity_table"] if include_complexity else [])
+        excluded_components = ["intro", "definition", "intuition", "comparison_table", "takeaway"] + ([] if include_diagram else ["diagram"])
+    elif primary in ("COMPARISON_REQUEST", "DIFFERENTIATION_REQUEST"):
+        primary_deliverable = "Direct side-by-side comparison table"
+        required_components = ["comparison_table"]
+        excluded_components = ["intro", "definition", "intuition", "code"] + ([] if include_diagram else ["diagram"])
+    elif primary == "COMPLEXITY_ANALYSIS_REQUEST":
+        primary_deliverable = "Time and space complexity analysis"
+        required_components = ["complexity_table"]
+        excluded_components = ["intro", "definition", "intuition", "code", "comparison_table", "takeaway"] + ([] if include_diagram else ["diagram"])
+    elif primary == "APPLICATIONS_REQUEST":
+        primary_deliverable = f"{count or 'Key'} practical applications"
+        required_components = ["components"]
+        excluded_components = ["intro", "definition", "intuition", "code", "complexity_table", "comparison_table", "diagram", "takeaway"]
+    elif primary == "ADVANTAGES_DISADVANTAGES_REQUEST":
+        primary_deliverable = "Advantages and disadvantages"
+        required_components = ["explanation"]
+        excluded_components = ["intro", "definition", "intuition", "code", "complexity_table", "comparison_table", "diagram", "takeaway"]
+    elif primary == "DEFINITION_REQUEST":
+        primary_deliverable = "Direct definition"
+        required_components = ["definition"]
+        excluded_components = ["intro", "intuition", "code", "complexity_table", "comparison_table", "diagram", "takeaway"]
+    elif primary == "SUMMARY_REQUEST":
+        primary_deliverable = "Concise summary"
+        required_components = ["takeaway"]
+        excluded_components = ["intro", "definition", "intuition", "code", "complexity_table", "comparison_table", "diagram"]
+    elif primary in ("MCQ_REQUEST", "QUIZ_REQUEST"):
+        primary_deliverable = f"{count or 5} quiz questions" + ("" if include_answers else " (no answers)")
+        required_components = ["practice"]
+        excluded_components = ["intro", "definition", "intuition", "code", "complexity_table", "comparison_table", "diagram", "takeaway"]
+    elif primary in ("ILLUSTRATION_REQUEST", "FLOWCHART_REQUEST"):
+        primary_deliverable = "Labelled diagram / flowchart"
+        required_components = ["diagram"]
+        excluded_components = ["intro", "definition", "intuition", "code", "complexity_table", "takeaway"]
+    elif primary == "DEMONSTRATION_REQUEST":
+        primary_deliverable = "Step-by-step demonstration"
+        required_components = ["steps"] + (["diagram"] if include_diagram else [])
+        excluded_components = ["intro", "definition", "intuition", "code", "takeaway"]
+    else:
+        primary_deliverable = "Clear educational explanation"
+        required_components = ["explanation"]
+        excluded_components = [] if include_diagram else ["diagram"]
+
     return {
         "primary_intent": primary,
         "secondary_intents": secondary,
+        "primary_deliverable": primary_deliverable,
+        "required_components": required_components,
+        "excluded_components": excluded_components,
         "topic": None,  # Populated after RAG retrieval
         "programming_language": lang,
         "output_format": output_format,

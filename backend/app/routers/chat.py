@@ -215,6 +215,7 @@ def ask_tutor(payload: ChatRequest, request: Request):
         intent=intent_info,
     )
 
+    is_live_llm = result["provider"] in ("gemini", "ollama")
     blocks = build_structured_blocks(
         question=payload.message,
         mode=response_mode,
@@ -224,13 +225,21 @@ def ask_tutor(payload: ChatRequest, request: Request):
         sources=sources[:4],
         answer_markdown=result["answer"],
         intent=intent_info,
+        is_live_llm=is_live_llm,
     )
+
+    show_sources = not (
+        intent_info.get("only_code")
+        or intent_info.get("only_pseudocode")
+        or intent_info.get("only_final_answer")
+    )
+    final_sources = sources[:4] if show_sources else []
 
     assistant_msg = add_message(
         conv_id,
         role="assistant",
         content=result["answer"],
-        sources=sources[:4],
+        sources=final_sources,
         blocks=blocks,
         response_mode=response_mode,
         provider=result["provider"],

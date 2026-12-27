@@ -302,7 +302,7 @@ export function AiTutor({ sections }: { sections: SectionData[] }) {
                 >
                   {m.role === 'assistant' ? (
                     <div className="space-y-3">
-                      {m.response_mode && !m.is_out_of_scope && (
+                      {m.response_mode && !m.is_out_of_scope && m.blocks?.length !== 1 && (
                         <div className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300">
                           Mode: {m.response_mode.replace('_', ' ')}
                         </div>

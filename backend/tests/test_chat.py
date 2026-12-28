@@ -12,7 +12,8 @@ def test_chat_status_and_rag_index():
     r = client.get("/api/chat/status")
     assert r.status_code == 200
     data = r.json()
-    assert data["rag_index"]["total_documents"] == 110
+    assert data["rag_index"]["sources_summary"]["curriculum_docs"] == 110
+    assert data["rag_index"]["total_documents"] >= 110
     assert data["rag_index"]["total_chunks"] > 800
     assert "provider" in data["ai_provider"]
 
@@ -81,7 +82,9 @@ def test_code_generation_and_comparison():
     assert "|" in r_cmp.json()["assistant_message"]["content"]
 
 
-def test_strict_topic_boundaries():
+def test_strict_topic_boundaries(monkeypatch):
+    from app import config
+    monkeypatch.setattr(config, "KNOWLEDGE_SCOPE", "phase1_strict")
     for oos_q in [
         "Explain Dynamic Programming with memoization",
         "How does a Segment Tree work?",
@@ -105,7 +108,9 @@ def test_reindex_endpoint():
     r = client.post("/api/chat/reindex")
     assert r.status_code == 200
     assert r.json()["status"] == "reindexed"
-    assert r.json()["rag_index"]["total_documents"] == 110
+    idx = r.json()["rag_index"]
+    assert idx["sources_summary"]["curriculum_docs"] == 110
+    assert idx["total_documents"] >= 110
 
 
 def test_validation_error_empty_message():

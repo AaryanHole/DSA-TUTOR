@@ -11,6 +11,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+from app import config
 from app.config import CHAT_CONTEXT_WINDOW_MESSAGES, CHAT_RATE_LIMIT_PER_MIN
 from app.database import (
     add_message,
@@ -62,6 +63,7 @@ def chat_status():
     return {
         "ai_provider": get_active_provider(),
         "rag_index": get_rag_service().get_stats(),
+        "knowledge_scope": config.KNOWLEDGE_SCOPE,
         "rate_limit_per_min": CHAT_RATE_LIMIT_PER_MIN,
         "context_window_messages": CHAT_CONTEXT_WINDOW_MESSAGES,
     }

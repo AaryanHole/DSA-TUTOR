@@ -89,7 +89,9 @@ def test_stream_error_never_persists_partial_assistant_message(monkeypatch):
     client.delete(f"/api/chat/conversations/{conv_id}")
 
 
-def test_stream_out_of_scope_boundary():
+def test_stream_out_of_scope_boundary(monkeypatch):
+    from app import config
+    monkeypatch.setattr(config, "KNOWLEDGE_SCOPE", "phase1_strict")
     r = client.post("/api/chat/stream", json={"message": "Explain Dynamic Programming knapsack."})
     evts = _parse_sse(r.text)
     names = [e[0] for e in evts]

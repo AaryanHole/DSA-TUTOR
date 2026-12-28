@@ -5,12 +5,15 @@ import hashlib
 import json
 import math
 import re
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from functools import lru_cache
 from typing import Any, Dict, List, Optional, Tuple
 
-from app.config import CURRICULUM_DIR, RAG_INDEX_PATH
+from app import config
+from app.config import CURRICULUM_DIR, EXPANDED_KB_DIR, RAG_INDEX_PATH, ROOT_DIR
+from app.ingestion import ingest_directory, sha256_text
 
 STOP_WORDS = {
     "a", "an", "the", "is", "are", "was", "were", "be", "been", "being",
@@ -26,9 +29,9 @@ STOP_WORDS = {
 
 OUT_OF_SCOPE_PATTERNS: List[Tuple[str, str]] = [
     (r"\bdynamic\s+programming\b|\bdp\s+table\b|\bknapsack\b|\blongest\s+common\s+subsequence\b|\blcs\b|\blis\b|\bcoin\s+change\b", "Dynamic Programming"),
-    (r"\bsegment\s+tree\b", "Segment Trees"),
+    (r"\bsegment\s+trees?\b", "Segment Trees"),
     (r"\bfenwick\b|\bbinary\s+indexed\s+tree\b", "Fenwick / Binary Indexed Trees"),
-    (r"\bred[-\s]?black\s+tree\b", "Red-Black Trees"),
+    (r"\bred[-\s]?black\s+trees?\b", "Red-Black Trees"),
     (r"\bb\+\s*tree\b|\bb[-\s]?tree\b", "B-Trees / B+ Trees"),
     (r"\btrie\b|\bprefix\s+tree\b|\bsuffix\s+(tree|array)\b", "Tries / Suffix Structures"),
     (r"\bdijkstra\b", "Dijkstra's Algorithm"),
@@ -61,9 +64,8 @@ BOUNDARY_REFUSAL = (
 )
 
 UNRELATED_REFUSAL = (
-    "I am a specialised DSA Mentor AI assistant focused exclusively on the Phase 1 "
-    "Data Structures and Algorithms syllabus (Section 1: Complexity, Recursion, Arrays, "
-    "Searching, Sorting, Stacks & Queues; Section 2: Linked Lists, Trees, Graphs & Hashing)."
+    "I am a specialised DSA Mentor AI assistant focused on Data Structures and Algorithms. "
+    "Please ask a question related to data structures, algorithms, complexity analysis, or programming implementations."
 )
 
 # Synonym expansion for high-recall retrieval
@@ -89,6 +91,57 @@ SYNONYMS: Dict[str, List[str]] = {
     "avl": ["avl", "rotation", "balance", "factor"],
     "heap": ["heap", "min", "max", "priority", "queue"],
     "polynomial": ["polynomial", "linked", "list", "addition"],
+    # Expanded DSA domain aliases
+    "dp": ["dynamic", "programming", "memoization", "tabulation"],
+    "dsu": ["disjoint", "set", "union", "find"],
+    "union-find": ["disjoint", "set", "union", "dsu"],
+    "mst": ["minimum", "spanning", "tree", "prim", "kruskal"],
+    "lca": ["lowest", "common", "ancestor", "binary", "lifting"],
+    "scc": ["strongly", "connected", "components", "kosaraju", "tarjan"],
+    "kmp": ["knuth", "morris", "pratt", "lps", "pattern", "matching"],
+    "rbt": ["red", "black", "tree"],
+    "red-black": ["red", "black", "tree", "rbt"],
+    "fenwick": ["fenwick", "binary", "indexed", "tree", "bit"],
+    "bit": ["fenwick", "binary", "indexed", "tree", "bitmask"],
+    "segtree": ["segment", "tree", "range", "query"],
+    "topo": ["topological", "sort", "kahn", "dag"],
+    "topological": ["topological", "sort", "kahn", "dag"],
+    "knapsack": ["knapsack", "dynamic", "programming", "dp"],
+    "lcs": ["longest", "common", "subsequence", "dynamic", "programming"],
+    "lis": ["longest", "increasing", "subsequence", "dynamic", "programming"],
+    "kadane": ["kadane", "maximum", "subarray"],
+    "trie": ["trie", "prefix", "tree"],
+    "b-tree": ["b-tree", "b+", "disk", "multiway"],
+    "dijkstra": ["dijkstra", "shortest", "path", "priority", "queue"],
+    "bellman-ford": ["bellman", "ford", "negative", "cycle", "shortest"],
+    "floyd-warshall": ["floyd", "warshall", "all", "pairs", "shortest"],
+    "prim": ["prim", "minimum", "spanning", "tree", "mst"],
+    "kruskal": ["kruskal", "minimum", "spanning", "tree", "mst", "dsu"],
+    "backtracking": ["backtracking", "state", "space", "pruning"],
+    "greedy": ["greedy", "optimal", "choice"],
+    "amortized": ["amortized", "aggregate", "accounting", "potential"],
+    "monotonic": ["monotonic", "stack", "queue", "deque"],
+    "rabin-karp": ["rabin", "karp", "rolling", "hash"],
+    # Supplementary Divide & Conquer, Greedy, DP, and Software Engineering Algorithms aliases
+    "karatsuba": ["karatsuba", "fast", "multiplication", "divide", "conquer"],
+    "strassen": ["strassen", "matrix", "multiplication", "divide", "conquer"],
+    "fft": ["cooley", "tukey", "fast", "fourier", "transform", "dft"],
+    "dft": ["fourier", "transform", "fft"],
+    "closest-pair": ["closest", "pair", "points", "strip"],
+    "memoization": ["memoization", "top-down", "dynamic", "programming", "cache"],
+    "tabulation": ["tabulation", "bottom-up", "dynamic", "programming", "table"],
+    "ast": ["abstract", "syntax", "tree", "code", "graph"],
+    "cfg": ["control", "flow", "graph", "basic", "block"],
+    "pdg": ["program", "dependence", "graph", "data", "control"],
+    "cpg": ["code", "property", "graph", "ast", "cfg", "pdg"],
+    "gnn": ["graph", "neural", "network", "defect", "vulnerability"],
+    "smt": ["satisfiability", "modulo", "theories", "z3", "cvc5", "formal", "verification"],
+    "sat": ["boolean", "satisfiability", "smt", "cdcl"],
+    "z3": ["z3", "smt", "solver", "microsoft", "verification"],
+    "cvc5": ["cvc5", "smt", "solver", "verification", "proof"],
+    "sonarlint": ["sonarlint", "sonarqube", "ide", "static", "analysis"],
+    "sonarqube": ["sonarqube", "sonarlint", "ide", "static", "analysis", "connected", "mode"],
+    "taint": ["taint", "analysis", "source", "sink", "sanitizer"],
 }
 
 
@@ -106,13 +159,21 @@ def tokenize(text: str) -> List[str]:
     return out
 
 
-def compute_curriculum_fingerprint() -> str:
+def compute_curriculum_fingerprint(include_expanded: bool = True) -> str:
     h = hashlib.sha256()
     for p in sorted(CURRICULUM_DIR.glob("section-*/module-*/*.json")):
         stat = p.stat()
         h.update(p.relative_to(CURRICULUM_DIR).as_posix().encode("utf-8"))
         h.update(str(stat.st_size).encode("utf-8"))
         h.update(str(int(stat.st_mtime)).encode("utf-8"))
+    if include_expanded and EXPANDED_KB_DIR.is_dir():
+        for p in sorted(EXPANDED_KB_DIR.rglob("*")):
+            if not p.is_file():
+                continue
+            stat = p.stat()
+            h.update(p.relative_to(ROOT_DIR).as_posix().encode("utf-8"))
+            h.update(str(stat.st_size).encode("utf-8"))
+            h.update(str(int(stat.st_mtime)).encode("utf-8"))
     return h.hexdigest()
 
 
@@ -126,11 +187,14 @@ class RAGService:
         self.avg_dl: float = 1.0
         self.fingerprint: str = ""
         self.indexed_at: str = ""
-        self.index_version: str = "1.5.0"
+        self.index_version: str = "2.0.0"
+        self.sources_summary: Dict[str, int] = {"curriculum_docs": 0, "expanded_docs": 0, "curriculum_chunks": 0, "expanded_chunks": 0}
+        self.last_ingestion_report: Dict[str, Any] = {}
+        self.last_latency_ms: float = 0.0
         self.load_or_build()
 
     def load_or_build(self, force: bool = False) -> Dict[str, Any]:
-        current_fp = compute_curriculum_fingerprint()
+        current_fp = compute_curriculum_fingerprint(include_expanded=True)
         if not force and RAG_INDEX_PATH.is_file():
             try:
                 saved = json.loads(RAG_INDEX_PATH.read_text(encoding="utf-8"))
@@ -139,7 +203,7 @@ class RAGService:
                     return self.get_stats()
             except Exception:
                 pass
-        return self.build_index(current_fp)
+        return self.build_index(current_fp, include_expanded=True)
 
     def _hydrate_from_saved(self, saved: Dict[str, Any]) -> None:
         self.chunks = saved["chunks"]
@@ -148,19 +212,31 @@ class RAGService:
         self.avg_dl = saved["avg_dl"]
         self.fingerprint = saved["fingerprint"]
         self.indexed_at = saved["indexed_at"]
+        self.sources_summary = saved.get("sources_summary") or self.sources_summary
 
-    def build_index(self, fingerprint: Optional[str] = None) -> Dict[str, Any]:
-        fp = fingerprint or compute_curriculum_fingerprint()
+    def build_index(
+        self,
+        fingerprint: Optional[str] = None,
+        *,
+        include_expanded: bool = True,
+        persist: bool = True,
+    ) -> Dict[str, Any]:
+        fp = fingerprint or compute_curriculum_fingerprint(include_expanded=include_expanded)
         chunks: List[Dict[str, Any]] = []
         topics_by_id: Dict[str, Dict[str, Any]] = {}
         df: Counter[str] = Counter()
         total_len = 0
+        curriculum_docs = 0
+        curriculum_chunks = 0
+        expanded_docs = 0
+        expanded_chunks = 0
 
         files = sorted(CURRICULUM_DIR.glob("section-*/module-*/*.json"))
         for path in files:
             doc = json.loads(path.read_text(encoding="utf-8"))
             doc_id = doc["doc_id"]
             topics_by_id[doc_id] = doc
+            curriculum_docs += 1
             c = doc["content"]
 
             base_meta = {
@@ -171,6 +247,8 @@ class RAGService:
                 "module_title": doc["module_title"],
                 "topic_number": doc["topic_number"],
                 "title": doc["title"],
+                "domain": doc["module_title"],
+                "source_type": "curriculum",
                 "syllabus_exact": doc["syllabus_exact"],
                 "difficulty": doc["difficulty"],
                 "topic_type": doc["topic_type"],
@@ -241,10 +319,51 @@ class RAGService:
                         "segment": seg_name,
                         "text": text,
                         "metadata": base_meta,
+                        "content_hash": sha256_text(text),
                         "tf": dict(tf),
                         "dl": len(toks),
                     }
                 )
+                curriculum_chunks += 1
+
+        # Ingest curated expanded DSA knowledge docs (separate from Phase 1 curriculum files)
+        if include_expanded and EXPANDED_KB_DIR.is_dir():
+            ing = ingest_directory(EXPANDED_KB_DIR, root_dir=ROOT_DIR, default_source_type="expanded")
+            self.last_ingestion_report = ing["report"]
+            for doc_id, meta in ing["docs_by_id"].items():
+                expanded_docs += 1
+                topics_by_id[doc_id] = {
+                    "doc_id": doc_id,
+                    "section_id": meta["section_id"],
+                    "section_title": meta["section_title"],
+                    "module_id": meta["module_id"],
+                    "module_title": meta["module_title"],
+                    "title": meta["title"],
+                    "domain": meta["domain"],
+                    "source_type": meta["source_type"],
+                    "tags": meta["tags"],
+                    "file_path": meta["file_path"],
+                }
+            for ch in ing["chunks"]:
+                meta = ch["metadata"]
+                search_text = f"{meta['title']} {meta.get('section_heading', '')} {' '.join(meta.get('tags', []))} {meta['domain']} {ch['text']}"
+                toks = tokenize(search_text)
+                tf = Counter(toks)
+                total_len += len(toks)
+                for term in tf:
+                    df[term] += 1
+                chunks.append(
+                    {
+                        "chunk_id": ch["chunk_id"],
+                        "segment": ch["segment"],
+                        "text": ch["text"],
+                        "metadata": meta,
+                        "content_hash": ch["content_hash"],
+                        "tf": dict(tf),
+                        "dl": len(toks),
+                    }
+                )
+                expanded_chunks += 1
 
         n_docs = max(len(chunks), 1)
         self.idf = {term: math.log((n_docs - freq + 0.5) / (freq + 0.5) + 1.0) for term, freq in df.items()}
@@ -253,42 +372,73 @@ class RAGService:
         self.topics_by_id = topics_by_id
         self.fingerprint = fp
         self.indexed_at = datetime.now(timezone.utc).isoformat()
-
-        RAG_INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
-            "index_version": self.index_version,
-            "fingerprint": self.fingerprint,
-            "indexed_at": self.indexed_at,
-            "avg_dl": self.avg_dl,
-            "idf": self.idf,
-            "chunks": self.chunks,
-            "topics_by_id": self.topics_by_id,
+        self.sources_summary = {
+            "curriculum_docs": curriculum_docs,
+            "expanded_docs": expanded_docs,
+            "curriculum_chunks": curriculum_chunks,
+            "expanded_chunks": expanded_chunks,
         }
-        RAG_INDEX_PATH.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+        if persist:
+            RAG_INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
+            payload = {
+                "index_version": self.index_version,
+                "scope": config.KNOWLEDGE_SCOPE,
+                "fingerprint": self.fingerprint,
+                "indexed_at": self.indexed_at,
+                "sources_summary": self.sources_summary,
+                "avg_dl": self.avg_dl,
+                "idf": self.idf,
+                "chunks": self.chunks,
+                "topics_by_id": self.topics_by_id,
+            }
+            RAG_INDEX_PATH.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         return self.get_stats()
 
     def get_stats(self) -> Dict[str, Any]:
         return {
             "index_version": self.index_version,
+            "knowledge_scope": config.KNOWLEDGE_SCOPE,
             "retrieval_engine": "hybrid_bm25_tfidf_metadata",
             "vector_store_compatible": "ChromaDB-ready chunks",
             "total_documents": len(self.topics_by_id),
             "total_chunks": len(self.chunks),
+            "sources_summary": self.sources_summary,
             "vocabulary_size": len(self.idf),
             "fingerprint": self.fingerprint[:12],
             "indexed_at": self.indexed_at,
             "index_file": RAG_INDEX_PATH.name,
         }
 
-    def check_topic_boundary(self, query: str) -> Tuple[bool, Optional[str], Optional[str]]:
-        """Returns (is_allowed, refusal_message, matched_oos_topic)."""
+    def classify_scope(self, query: str, scope: Optional[str] = None) -> str:
+        """Distinguishes non-DSA, Phase-1-restricted, local curriculum, expanded KB, and general DSA."""
+        active_scope = (scope or config.KNOWLEDGE_SCOPE).strip().lower()
         q = query.lower().strip()
-        for pattern, label in OUT_OF_SCOPE_PATTERNS:
+        for pattern in NON_DSA_PATTERNS:
             if re.search(pattern, q):
-                return False, BOUNDARY_REFUSAL, label
+                return "non_dsa"
+        if active_scope == "phase1_strict":
+            for pattern, _ in OUT_OF_SCOPE_PATTERNS:
+                if re.search(pattern, q):
+                    return "out_of_scope_phase1"
+        top = self.retrieve(query, top_k=1)
+        if top:
+            st = top[0]["metadata"].get("source_type", "curriculum")
+            if top[0]["score"] >= 4.0:
+                return "in_expanded_kb" if st == "expanded" else "in_curriculum"
+        return "general_dsa"
+
+    def check_topic_boundary(self, query: str, scope: Optional[str] = None) -> Tuple[bool, Optional[str], Optional[str]]:
+        """Returns (is_allowed, refusal_message, matched_oos_topic)."""
+        active_scope = (scope or config.KNOWLEDGE_SCOPE).strip().lower()
+        q = query.lower().strip()
         for pattern in NON_DSA_PATTERNS:
             if re.search(pattern, q):
                 return False, UNRELATED_REFUSAL, "Non-DSA"
+        if active_scope == "phase1_strict":
+            for pattern, label in OUT_OF_SCOPE_PATTERNS:
+                if re.search(pattern, q):
+                    return False, BOUNDARY_REFUSAL, label
         return True, None, None
 
     def retrieve(
@@ -297,7 +447,8 @@ class RAGService:
         top_k: int = 6,
         context_doc_id: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
-        """BM25 + exact title/tag/active-topic boosting."""
+        """BM25 + exact title/tag/active-topic boosting with latency tracking and deduplication."""
+        t0 = time.perf_counter()
         q_tokens = tokenize(query)
         q_lower = query.lower()
         k1, b = 1.5, 0.75
@@ -316,10 +467,16 @@ class RAGService:
 
             meta = ch["metadata"]
             title_l = meta["title"].lower()
+            sec_heading = re.sub(r"\s*\([^)]*\)\s*", "", str(meta.get("section_heading") or "")).strip().lower()
             if title_l in q_lower:
                 score += 14.0
             elif any(tok in title_l for tok in q_tokens if len(tok) >= 3):
                 score += 3.0
+            if sec_heading and (sec_heading in q_lower or any(tok in sec_heading for tok in q_tokens if len(tok) >= 4)):
+                if sec_heading in q_lower:
+                    score += 14.0
+                else:
+                    score += 4.0
 
             # Demote generic module-1 "time/space complexity" overview when a specific DS/algorithm is named
             if meta["doc_id"] in ("sec1-mod1-t09-time-complexity", "sec1-mod1-t10-space-complexity"):
@@ -351,6 +508,8 @@ class RAGService:
                 score += 15.0
             if "avl" in q_lower and "rotation" in q_lower and meta["doc_id"] == "sec2-mod5-t15-avl-rotations":
                 score += 15.0
+            if "infix" in q_lower and "postfix" in q_lower and re.search(r"\b(convert|conversion|to\s+postfix)\b", q_lower) and meta["doc_id"] == "sec1-mod3-t09-infix-to-postfix-conversion":
+                score += 15.0
 
             if context_doc_id and meta["doc_id"] == context_doc_id:
                 score += 6.5
@@ -363,14 +522,19 @@ class RAGService:
 
         scored.sort(key=lambda pair: -pair[0])
 
-        # Diversify: allow at most 2 chunks per doc_id unless context_doc_id matches
+        # Diversify & deduplicate exact content hashes: at most 2 chunks per doc_id unless context matches
         selected: List[Dict[str, Any]] = []
         per_doc: Counter[str] = Counter()
+        seen_hashes: set[str] = set()
         for score, ch in scored:
             did = ch["metadata"]["doc_id"]
             cap = 3 if (context_doc_id and did == context_doc_id) else 2
             if per_doc[did] >= cap:
                 continue
+            ch_hash = ch.get("content_hash") or sha256_text(ch["text"])
+            if ch_hash in seen_hashes:
+                continue
+            seen_hashes.add(ch_hash)
             per_doc[did] += 1
             selected.append(
                 {
@@ -383,6 +547,7 @@ class RAGService:
             )
             if len(selected) >= top_k:
                 break
+        self.last_latency_ms = round((time.perf_counter() - t0) * 1000, 3)
         return selected
 
 

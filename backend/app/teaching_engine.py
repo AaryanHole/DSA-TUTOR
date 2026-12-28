@@ -266,6 +266,17 @@ def build_structured_blocks(
 
     primary_meta = retrieved_chunks[0]["metadata"]
     doc = topics_by_id[primary_meta["doc_id"]]
+    if "content" not in doc:
+        curr_hit = next((h for h in retrieved_chunks if "content" in topics_by_id.get(h["metadata"]["doc_id"], {})), None)
+        if curr_hit:
+            primary_meta = curr_hit["metadata"]
+            doc = topics_by_id[primary_meta["doc_id"]]
+        else:
+            fallback_text = answer_markdown.strip() or retrieved_chunks[0]["text"]
+            return validate_and_prune_blocks(
+                [{"block_type": "explanation", "ordering": 1, "title": info.get("primary_deliverable") or primary_meta["title"], "content": fallback_text}],
+                info,
+            )
     c = doc["content"]
     blocks: List[Dict[str, Any]] = []
     order = 1

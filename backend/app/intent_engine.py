@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional
 
+from app import config
 from app.rag_service import OUT_OF_SCOPE_PATTERNS, NON_DSA_PATTERNS
 
 # All 24 supported intent categories
@@ -112,12 +113,13 @@ def _extract_explicit_constraints(q: str) -> List[str]:
 
 
 def _is_out_of_scope(q: str) -> bool:
-    for pat, _ in OUT_OF_SCOPE_PATTERNS:
-        if re.search(pat, q):
-            return True
     for pat in NON_DSA_PATTERNS:
         if re.search(pat, q):
             return True
+    if config.KNOWLEDGE_SCOPE == "phase1_strict":
+        for pat, _ in OUT_OF_SCOPE_PATTERNS:
+            if re.search(pat, q):
+                return True
     return False
 
 

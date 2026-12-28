@@ -77,7 +77,9 @@ INTENT_CASES = [
 
 
 @pytest.mark.parametrize("question,has_hist,expected", INTENT_CASES)
-def test_intent_classification_62_cases(question: str, has_hist: bool, expected: str):
+def test_intent_classification_62_cases(question: str, has_hist: bool, expected: str, monkeypatch):
+    from app import config
+    monkeypatch.setattr(config, "KNOWLEDGE_SCOPE", "phase1_strict")
     res = analyze_intent(question, has_history=has_hist)
     assert res["primary_intent"] == expected, f"'{question}' → got {res['primary_intent']}, expected {expected}"
 

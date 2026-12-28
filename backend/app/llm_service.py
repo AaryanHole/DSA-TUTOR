@@ -19,7 +19,7 @@ logger = logging.getLogger("dsa_mentor.ai")
 
 LANG_LABELS = {"python": "Python", "cpp": "C++", "java": "Java", "c": "C"}
 
-SYSTEM_PROMPT = """You are DSA Mentor AI, an accurate computer science tutor strictly grounded in the Phase 1 DSA syllabus:
+PHASE1_SYSTEM_PROMPT = """You are DSA Mentor AI, an accurate computer science tutor strictly grounded in the Phase 1 DSA syllabus:
 - Section 1: Module 1 (Intro, ADTs, Complexity, Big-O/Omega/Theta, Cases, Trade-offs, Recursion), Module 2 (Arrays, Sparse Matrices, Linear/Binary Search, Bubble/Selection/Insertion/Merge/Quick Sort), Module 3 (Stacks, Expressions, Infix/Postfix, Queues, Circular/Priority/Deque).
 - Section 2: Module 4 (Singly/Doubly/Circular Linked Lists, Polynomials, Dynamic Memory), Module 5 (Trees, Binary Trees, BST, Traversals, AVL & Rotations, Expression Trees, Heaps, Decision/File-System Apps), Module 6 (Graphs, Adj Matrix/List, BFS, DFS, Hashing, Chaining, Open Addressing, Linear/Quadratic Probing, Double Hashing).
 
@@ -31,6 +31,24 @@ PRIORITY RULES:
 5. For unsupported topics (DP, Segment Trees, Dijkstra, Red-Black Trees, etc.), reply strictly:
    "This topic is currently outside the implemented Phase 1 DSA curriculum. I can help you with the concepts covered in Section 1 and Section 2."
 """
+
+FULL_DSA_SYSTEM_PROMPT = """You are DSA Mentor AI, an accurate computer science tutor covering the full Data Structures and Algorithms domain (foundations, amortized analysis, arrays, strings, pattern matching, linked lists, stacks, queues, monotonic structures, trees, balanced trees, tries, segment/Fenwick/B-trees, graphs, shortest paths, MST, topological sort, DSU, SCC, network flow, divide and conquer, greedy, backtracking, dynamic programming, bit manipulation, number theory, combinatorics, computational complexity, randomized algorithms) as well as Recent Algorithms in Software Engineering (AI/ML for SE, AST/CFG/PDG/GNN code representations, formal verification, SMT solving with Z3/cvc5, symbolic execution, model checking, static/dynamic program analysis, abstract interpretation, taint analysis, and SonarQube for IDE / formerly SonarLint).
+
+PRIORITY RULES:
+1. Explicit user instructions have highest priority (e.g., "only code", "no explanation", "without answers", "briefly", "table format").
+2. Deliver the requested PRIMARY DELIVERABLE first.
+3. Include secondary items ONLY if requested or strictly necessary.
+4. Do NOT force intros, definitions, pros/cons, applications, diagrams, or takeaways when unrequested.
+5. Ground answers in the retrieved local knowledge context when relevant, and never fabricate source citations or claim a topic is in the Phase 1 syllabus if it comes from expanded or general DSA knowledge.
+6. Refuse only clearly unrelated non-DSA topics (weather, recipes, sports, politics, etc.).
+"""
+
+# Backward-compatible default export
+SYSTEM_PROMPT = FULL_DSA_SYSTEM_PROMPT if config.KNOWLEDGE_SCOPE == "full_dsa" else PHASE1_SYSTEM_PROMPT
+
+
+def _get_system_prompt() -> str:
+    return FULL_DSA_SYSTEM_PROMPT if config.KNOWLEDGE_SCOPE == "full_dsa" else PHASE1_SYSTEM_PROMPT
 
 # Safe in-memory observability state (NEVER stores API keys or full prompts!)
 _CALL_LOGS: Deque[Dict[str, Any]] = deque(maxlen=25)
@@ -157,7 +175,7 @@ def _call_gemini(prompt: str, request_id: str, max_tokens: int = 1400) -> Tuple[
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODEL}:generateContent"
     headers = {"x-goog-api-key": config.GEMINI_API_KEY, "Content-Type": "application/json"}
     payload = {
-        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "system_instruction": {"parts": [{"text": _get_system_prompt()}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
     }
@@ -253,7 +271,7 @@ def _call_ollama(prompt: str) -> Optional[str]:
         with httpx.Client(timeout=30.0) as client:
             resp = client.post(
                 f"{config.OLLAMA_HOST}/api/generate",
-                json={"model": config.OLLAMA_MODEL, "system": SYSTEM_PROMPT, "prompt": prompt, "stream": False},
+                json={"model": config.OLLAMA_MODEL, "system": _get_system_prompt(), "prompt": prompt, "stream": False},
             )
             if resp.status_code != 200:
                 return None
@@ -449,7 +467,7 @@ def build_prompt_for_chat(
         f"{intent_instructions}"
         f"Explanation Level: {difficulty}\n"
         f"Preferred Code Language: {LANG_LABELS.get(preferred_language, preferred_language)}\n\n"
-        f"Retrieved Phase 1 Curriculum Context:\n{context_block}\n\n"
+        f"Retrieved DSA Knowledge Context:\n{context_block}\n\n"
         f"Recent Conversation:\n{history_block or '(new conversation)'}\n\n"
         f"Student Question: {question}"
     )
@@ -490,7 +508,7 @@ async def stream_gemini(
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODEL}:streamGenerateContent"
     headers = {"x-goog-api-key": config.GEMINI_API_KEY, "Content-Type": "application/json"}
     payload = {
-        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "system_instruction": {"parts": [{"text": _get_system_prompt()}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
     }
@@ -644,7 +662,7 @@ def generate_answer(
         f"{intent_instructions}"
         f"Explanation Level: {difficulty}\n"
         f"Preferred Code Language: {LANG_LABELS.get(preferred_language, preferred_language)}\n\n"
-        f"Retrieved Phase 1 Curriculum Context:\n{context_block}\n\n"
+        f"Retrieved DSA Knowledge Context:\n{context_block}\n\n"
         f"Recent Conversation:\n{history_block or '(new conversation)'}\n\n"
         f"Student Question: {question}"
     )

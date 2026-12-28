@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "title": "DSA-TUTOR Comprehensive Knowledge Taxonomy",
+  "default_scope": "full_dsa",
+  "domains": [
+    {
+      "id": "domain-a-foundations",
+      "code": "A",
+      "title": "Foundations",
+      "description": "Core data structure concepts, asymptotic notation, recursion, mathematical foundations, and amortized analysis.",
+      "phase1_modules": ["sec1-mod1"],
+      "topics": [
+        {"slug": "data-structures-fundamentals", "title": "Data Structures Fundamentals & ADTs", "scope": "phase1", "aliases": ["adt", "abstract data type"]},
+        {"slug": "algorithm-analysis", "title": "Algorithm Analysis", "scope": "phase1", "aliases": ["time complexity", "space complexity"]},
+        {"slug": "asymptotic-notation", "title": "Big-O, Big-Theta and Big-Omega", "scope": "phase1", "aliases": ["big-o", "big-theta", "big-omega"]},
+        {"slug": "recursion", "title": "Recursion", "scope": "phase1", "aliases": ["recursive functions", "call stack"]},
+        {"slug": "mathematical-foundations", "title": "Mathematical Foundations for DSA", "scope": "expanded", "aliases": ["recurrence", "master theorem", "logarithms", "summations"]},
+        {"slug": "amortized-analysis", "title": "Amortized Analysis", "scope": "expanded", "aliases": ["aggregate method", "accounting method", "potential method"]}
+      ]
+    },
+    {
+      "id": "domain-b-arrays-strings",
+      "code": "B",
+      "title": "Arrays and Strings",
+      "description": "Arrays, matrices, searching, sorting, range/subarray patterns, and linear-time string matching.",
+      "phase1_modules": ["sec1-mod2"],
+      "topics": [
+        {"slug": "arrays-and-matrices", "title": "Arrays and Matrices", "scope": "phase1", "aliases": ["1d array", "2d array", "sparse matrix"]},
+        {"slug": "searching-and-sorting", "title": "Searching and Sorting", "scope": "phase1", "aliases": ["linear search", "binary search", "merge sort", "quick sort", "bubble sort", "selection sort", "insertion sort"]},
+        {"slug": "prefix-sums", "title": "Prefix Sums and Difference Arrays", "scope": "expanded", "aliases": ["cumulative sum", "range sum"]},
+        {"slug": "sliding-window", "title": "Sliding Window Technique", "scope": "expanded", "aliases": ["fixed window", "variable window"]},
+        {"slug": "two-pointers", "title": "Two Pointers Technique", "scope": "expanded", "aliases": ["left right pointers", "opposite pointers"]},
+        {"slug": "kadanes-algorithm", "title": "Kadane's Algorithm", "scope": "expanded", "aliases": ["maximum subarray sum", "kadane"]},
+        {"slug": "kmp", "title": "Knuth-Morris-Pratt (KMP) String Matching", "scope": "expanded", "aliases": ["kmp", "lps array", "pattern matching"]},
+        {"slug": "rabin-karp", "title": "Rabin-Karp Algorithm", "scope": "expanded", "aliases": ["rolling hash", "string search"]},
+        {"slug": "z-algorithm", "title": "Z Algorithm", "scope": "expanded", "aliases": ["z-array", "z-box"]},
+        {"slug": "trie-strings", "title": "Trie-based String Operations", "scope": "expanded", "aliases": ["prefix tree", "autocomplete"]}
+      ]
+    },
+    {
+      "id": "domain-c-linked-lists",
+      "code": "C",
+      "title": "Linked Lists",
+      "description": "Singly, doubly, and circular linked lists, polynomial arithmetic, and pointer-based problem patterns.",
+      "phase1_modules": ["sec2-mod4"],
+      "topics": [
+        {"slug": "singly-doubly-circular", "title": "Singly, Doubly and Circular Linked Lists", "scope": "phase1", "aliases": ["sll", "dll", "cll", "linked list"]},
+        {"slug": "fast-slow-pointers", "title": "Fast and Slow Pointers (Floyd's Cycle Detection)", "scope": "expanded", "aliases": ["tortoise and hare", "cycle detection", "middle of linked list"]},
+        {"slug": "advanced-linked-list-problems", "title": "Advanced Linked List Problems", "scope": "expanded", "aliases": ["reverse linked list", "lru cache", "merge k sorted lists"]}
+      ]
+    },
+    {
+      "id": "domain-d-stacks-queues",
+      "code": "D",
+      "title": "Stacks and Queues",
+      "description": "Stacks, queues, circular queues, deques, priority queues, expression processing, and monotonic structures.",
+      "phase1_modules": ["sec1-mod3"],
+      "topics": [
+        {"slug": "stacks-and-expressions", "title": "Stacks and Expression Processing", "scope": "phase1", "aliases": ["lifo", "infix", "postfix", "rpn"]},
+        {"slug": "queues-deque-pq", "title": "Queues, Circular Queues, Priority Queues and Deques", "scope": "phase1", "aliases": ["fifo", "circular queue", "deque", "priority queue"]},
+        {"slug": "monotonic-stack", "title": "Monotonic Stack", "scope": "expanded", "aliases": ["next greater element", "largest rectangle in histogram"]},
+        {"slug": "monotonic-queue", "title": "Monotonic Queue", "scope": "expanded", "aliases": ["sliding window maximum"]}
+      ]
+    },
+    {
+      "id": "domain-e-trees",
+      "code": "E",
+      "title": "Trees",
+      "description": "Hierarchical structures from binary trees and BSTs through self-balancing, disk-based, and range-query trees.",
+      "phase1_modules": ["sec2-mod5"],
+      "topics": [
+        {"slug": "binary-trees-and-bst", "title": "Binary Trees, Traversals and BST", "scope": "phase1", "aliases": ["bst", "inorder", "preorder", "postorder"]},
+        {"slug": "avl-and-heaps", "title": "AVL Trees, Expression Trees and Heaps", "scope": "phase1", "aliases": ["avl", "rotation", "min heap", "max heap"]},
+        {"slug": "red-black-trees", "title": "Red-Black Trees", "scope": "expanded", "aliases": ["rbt", "red black tree", "self-balancing bst"]},
+        {"slug": "tries", "title": "Tries (Prefix Trees)", "scope": "expanded", "aliases": ["trie", "prefix tree", "radix tree"]},
+        {"slug": "segment-trees", "title": "Segment Trees", "scope": "expanded", "aliases": ["seg tree", "lazy propagation", "range query"]},
+        {"slug": "fenwick-trees", "title": "Fenwick Trees (Binary Indexed Trees)", "scope": "expanded", "aliases": ["bit", "fenwick", "binary indexed tree"]},
+        {"slug": "b-trees", "title": "B-Trees and B+ Trees", "scope": "expanded", "aliases": ["b-tree", "b+ tree", "database index"]},
+        {"slug": "lowest-common-ancestor", "title": "Lowest Common Ancestor (LCA)", "scope": "expanded", "aliases": ["lca", "binary lifting"]}
+      ]
+    },
+    {
+      "id": "domain-f-graphs",
+      "code": "F",
+      "title": "Graphs",
+      "description": "Graph representations, traversals, shortest paths, spanning trees, connectivity, DSU, and network flow.",
+      "phase1_modules": ["sec2-mod6"],
+      "topics": [
+        {"slug": "representations-and-traversals", "title": "Graph Representations, BFS and DFS", "scope": "phase1", "aliases": ["adjacency matrix", "adjacency list", "bfs", "dfs"]},
+        {"slug": "topological-sort", "title": "Topological Sorting", "scope": "expanded", "aliases": ["topo sort", "kahn algorithm", "dag"]},
+        {"slug": "dijkstra", "title": "Dijkstra's Shortest Path Algorithm", "scope": "expanded", "aliases": ["dijkstra", "single source shortest path"]},
+        {"slug": "bellman-ford", "title": "Bellman-Ford Algorithm", "scope": "expanded", "aliases": ["negative weight edges", "negative cycle"]},
+        {"slug": "floyd-warshall", "title": "Floyd-Warshall Algorithm", "scope": "expanded", "aliases": ["all pairs shortest path", "apsp"]},
+        {"slug": "mst-prim-kruskal", "title": "Minimum Spanning Trees: Prim's and Kruskal's", "scope": "expanded", "aliases": ["mst", "prim", "kruskal"]},
+        {"slug": "scc", "title": "Strongly Connected Components (Kosaraju & Tarjan)", "scope": "expanded", "aliases": ["scc", "kosaraju", "tarjan"]},
+        {"slug": "bridges-articulation-points", "title": "Bridges and Articulation Points", "scope": "expanded", "aliases": ["cut vertices", "cut edges", "low-link"]},
+        {"slug": "disjoint-set-union", "title": "Disjoint Set Union (Union-Find)", "scope": "expanded", "aliases": ["dsu", "union-find", "path compression"]},
+        {"slug": "network-flow", "title": "Network Flow Fundamentals", "scope": "expanded", "aliases": ["max flow", "ford-fulkerson", "edmonds-karp", "min-cut"]}
+      ]
+    },
+    {
+      "id": "domain-g-paradigms",
+      "code": "G",
+      "title": "Algorithmic Paradigms",
+      "description": "Problem-solving frameworks: divide and conquer, greedy, backtracking, and dynamic programming.",
+      "phase1_modules": [],
+      "topics": [
+        {"slug": "divide-and-conquer", "title": "Divide and Conquer", "scope": "expanded", "aliases": ["d&c", "master theorem"]},
+        {"slug": "closest-pair-of-points", "title": "Closest Pair of Points", "scope": "expanded", "aliases": ["closest pair", "strip algorithm"]},
+        {"slug": "strassen-matrix-multiplication", "title": "Strassen's Matrix Multiplication", "scope": "expanded", "aliases": ["strassen", "fast matrix multiplication"]},
+        {"slug": "cooley-tukey-fft", "title": "Cooley-Tukey Fast Fourier Transform (FFT)", "scope": "expanded", "aliases": ["fft", "cooley-tukey", "dft"]},
+        {"slug": "karatsuba-multiplication", "title": "Karatsuba Fast Multiplication", "scope": "expanded", "aliases": ["karatsuba", "fast integer multiplication"]},
+        {"slug": "greedy-algorithms", "title": "Greedy Algorithms", "scope": "expanded", "aliases": ["greedy choice", "optimal substructure", "activity selection", "huffman"]},
+        {"slug": "fractional-knapsack", "title": "Fractional Knapsack", "scope": "expanded", "aliases": ["fractional knapsack", "value weight ratio"]},
+        {"slug": "assign-maximum-cookies", "title": "Assign Maximum Cookies", "scope": "expanded", "aliases": ["assign cookies", "greed factor"]},
+        {"slug": "assign-holes-to-mice", "title": "Assign Holes to Mice", "scope": "expanded", "aliases": ["mice to holes", "assign holes to mice"]},
+        {"slug": "job-sequencing-deadlines", "title": "Job Sequencing with Deadlines", "scope": "expanded", "aliases": ["job sequencing", "deadline scheduling"]},
+        {"slug": "policemen-catch-thieves", "title": "Policemen Catch Thieves", "scope": "expanded", "aliases": ["policemen catch thieves", "greedy matching"]},
+        {"slug": "backtracking", "title": "Backtracking", "scope": "expanded", "aliases": ["n-queens", "sudoku", "state-space tree"]},
+        {"slug": "dynamic-programming", "title": "Dynamic Programming (Memoization & Tabulation)", "scope": "expanded", "aliases": ["dp", "memoization", "tabulation", "optimal substructure", "overlapping subproblems", "fibonacci"]},
+        {"slug": "knapsack-and-classic-dp", "title": "0/1 Knapsack and Classic DP Patterns", "scope": "expanded", "aliases": ["knapsack", "lcs", "lis", "coin change"]},
+        {"slug": "bitmask-dp", "title": "Bitmask DP and State-Space Search", "scope": "expanded", "aliases": ["bitmask dp", "tsp"]}
+      ]
+    },
+    {
+      "id": "domain-h-advanced",
+      "code": "H",
+      "title": "Advanced Topics",
+      "description": "Bit manipulation, number theory, combinatorics, computational complexity, randomized algorithms, and range queries.",
+      "phase1_modules": ["sec2-mod6"],
+      "topics": [
+        {"slug": "hashing", "title": "Hashing and Collision Resolution", "scope": "phase1", "aliases": ["hash table", "chaining", "open addressing", "linear probing", "quadratic probing", "double hashing"]},
+        {"slug": "bit-manipulation", "title": "Bit Manipulation", "scope": "expanded", "aliases": ["bitwise", "xor", "bitmask"]},
+        {"slug": "number-theory", "title": "Number Theory for Algorithms", "scope": "expanded", "aliases": ["gcd", "euclidean", "sieve of eratosthenes", "modular exponentiation"]},
+        {"slug": "combinatorics", "title": "Combinatorics Basics", "scope": "expanded", "aliases": ["ncr", "permutations", "combinations", "catalan"]},
+        {"slug": "computational-complexity", "title": "Computational Complexity (P, NP, NP-Complete)", "scope": "expanded", "aliases": ["np-complete", "np-hard", "reduction"]},
+        {"slug": "randomized-algorithms", "title": "Randomized Algorithms & Range Queries", "scope": "expanded", "aliases": ["las vegas", "monte carlo", "sparse table", "mo's algorithm"]}
+      ]
+    },
+    {
+      "id": "software_engineering_algorithms",
+      "code": "SE",
+      "title": "Software Engineering Algorithms",
+      "description": "Recent algorithmic approaches in software engineering: AI/ML for SE, graph-based code representations, formal verification, SMT solving, program analysis, and IDE static analysis.",
+      "phase1_modules": [],
+      "topics": [
+        {"slug": "se-algorithm-evolution", "title": "Evolution of Software Engineering Algorithms", "scope": "expanded", "aliases": ["rule-based se", "ai-driven software engineering"]},
+        {"slug": "ai-ml-in-se", "title": "AI/ML Algorithms in Software Engineering", "scope": "expanded", "aliases": ["bug detection", "bug localization", "code completion", "code synthesis", "refactoring"]},
+        {"slug": "ast-cfg-pdg", "title": "AST, CFG and PDG Code Representations", "scope": "expanded", "aliases": ["ast", "cfg", "pdg", "code property graph"]},
+        {"slug": "gnn-defect-detection", "title": "GNN-Based Defect and Vulnerability Detection", "scope": "expanded", "aliases": ["gnn", "graph neural network", "vulnerability detection"]},
+        {"slug": "formal-verification-smt", "title": "Formal Verification and SMT Solving (Z3, cvc5)", "scope": "expanded", "aliases": ["smt", "sat", "z3", "cvc5", "theorem proving"]},
+        {"slug": "symbolic-execution-model-checking", "title": "Symbolic Execution and Model Checking", "scope": "expanded", "aliases": ["symbolic execution", "model checking", "path explosion"]},
+        {"slug": "static-dynamic-analysis", "title": "Static, Dynamic, Abstract Interpretation, Taint & Data-Flow Analysis", "scope": "expanded", "aliases": ["abstract interpretation", "taint analysis", "data-flow analysis", "control-flow analysis"]},
+        {"slug": "sonarqube-for-ide", "title": "SonarQube for IDE (formerly SonarLint)", "scope": "expanded", "aliases": ["sonarlint", "sonarqube", "sonarqube for ide", "connected mode"]}
+      ]
+    }
+  ]
+}

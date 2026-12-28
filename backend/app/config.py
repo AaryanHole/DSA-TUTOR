@@ -8,6 +8,9 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 CURRICULUM_DIR = ROOT_DIR / "curriculum"
 MANIFEST_PATH = CURRICULUM_DIR / "manifest.json"
 COMPLEXITY_TABLES_PATH = CURRICULUM_DIR / "complexity_tables.json"
+TAXONOMY_PATH = CURRICULUM_DIR / "taxonomy.json"
+KNOWLEDGE_BASE_DIR = ROOT_DIR / "knowledge_base"
+EXPANDED_KB_DIR = KNOWLEDGE_BASE_DIR / "expanded"
 DB_PATH = ROOT_DIR / "backend" / "dsa_mentor.db"
 RAG_INDEX_PATH = ROOT_DIR / "backend" / "rag_index.json"
 
@@ -41,6 +44,10 @@ _fallback_env = os.getenv("ALLOW_LOCAL_FALLBACK", "").strip().lower()
 ALLOW_LOCAL_FALLBACK = (_fallback_env == "true") if _fallback_env else (not bool(GEMINI_API_KEY or OLLAMA_HOST))
 CHAT_RATE_LIMIT_PER_MIN = int(os.getenv("CHAT_RATE_LIMIT_PER_MIN", "30"))
 CHAT_CONTEXT_WINDOW_MESSAGES = int(os.getenv("CHAT_CONTEXT_WINDOW_MESSAGES", "6"))
+
+# Knowledge scope: "full_dsa" (comprehensive DSA domain, default) | "phase1_strict" (Phase 1 syllabus only)
+_scope_raw = os.getenv("KNOWLEDGE_SCOPE", "full_dsa").strip().lower()
+KNOWLEDGE_SCOPE = _scope_raw if _scope_raw in ("full_dsa", "phase1_strict") else "full_dsa"
 
 CORS_ORIGINS = [
     "http://localhost:5173",

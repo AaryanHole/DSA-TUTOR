@@ -1,13 +1,15 @@
 """Provider-independent AI answer generator with strict observability, explicit fallback, and zero secret leaks."""
 from __future__ import annotations
 
+import asyncio
+import json
 import logging
 import re
 import time
 import uuid
 from collections import deque
 from datetime import datetime, timezone
-from typing import Any, Deque, Dict, List, Optional, Tuple
+from typing import Any, AsyncGenerator, Deque, Dict, List, Optional, Tuple
 
 import httpx
 
@@ -401,6 +403,198 @@ def _build_local_synthesis(
         ex = pc["examples"][0]
         parts.append(f"\n**Example — {ex['title']}:** {ex['description']}")
     return "\n".join(parts)
+
+
+def build_prompt_for_chat(
+    *,
+    question: str,
+    retrieved_chunks: List[Dict[str, Any]],
+    topics_by_id: Dict[str, Dict[str, Any]],
+    history: List[Dict[str, Any]],
+    context_doc_id: Optional[str],
+    difficulty: str = "intermediate",
+    preferred_language: str = "python",
+    intent: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Shared intent-aware prompt builder used by both /api/chat/ask and /api/chat/stream."""
+    context_block = "\n\n---\n\n".join(
+        f"[SOURCE: {ch['metadata']['doc_id']} | {ch['metadata']['module_title']} | {ch['metadata']['title']}]\n{ch['text']}"
+        for ch in retrieved_chunks
+    )
+    history_block = "\n".join(f"{m['role'].upper()}: {m['content'][:400]}" for m in history[-6:])
+    active_topic_line = ""
+    if context_doc_id and context_doc_id in topics_by_id:
+        t = topics_by_id[context_doc_id]
+        active_topic_line = f"Active Lesson Context: {t['section_title']} > {t['module_title']} > {t['title']}\n"
+
+    intent_instructions = ""
+    if intent:
+        intent_instructions = (
+            f"Primary Deliverable: {intent.get('primary_deliverable')}\n"
+            f"Primary Intent: {intent.get('primary_intent')}\n"
+            f"Secondary Intents: {', '.join(intent.get('secondary_intents') or []) or 'none'}\n"
+            f"Excluded Components: {', '.join(intent.get('excluded_components') or []) or 'none'}\n"
+            f"Detail Level: {intent.get('detail_level')}\n"
+            f"Explicit Constraints: {', '.join(intent.get('explicit_constraints') or []) or 'none'}\n"
+        )
+        if intent.get("only_code"):
+            intent_instructions += "STRICT: Return ONLY the requested code block. No intro, no explanation, no complexity.\n"
+        if intent.get("only_pseudocode"):
+            intent_instructions += "STRICT: Return ONLY the pseudocode.\n"
+        if not intent.get("include_answers", True):
+            intent_instructions += "STRICT: Do NOT reveal answers or explanations for quiz/MCQ questions.\n"
+
+    return (
+        f"{active_topic_line}"
+        f"{intent_instructions}"
+        f"Explanation Level: {difficulty}\n"
+        f"Preferred Code Language: {LANG_LABELS.get(preferred_language, preferred_language)}\n\n"
+        f"Retrieved Phase 1 Curriculum Context:\n{context_block}\n\n"
+        f"Recent Conversation:\n{history_block or '(new conversation)'}\n\n"
+        f"Student Question: {question}"
+    )
+
+
+async def stream_gemini(
+    prompt: str,
+    request_id: str,
+    max_tokens: int = 1800,
+) -> AsyncGenerator[Dict[str, Any], None]:
+    """Genuine SSE streaming from Gemini streamGenerateContent?alt=sse using x-goog-api-key header."""
+    meta: Dict[str, Any] = {
+        "request_id": request_id,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "provider": "gemini",
+        "model": config.GEMINI_MODEL,
+        "gemini_invoked": False,
+        "status": "error",
+        "latency_ms": 0.0,
+        "first_chunk_ms": None,
+        "chunk_count": 0,
+        "input_tokens": None,
+        "output_tokens": None,
+        "error_category": None,
+        "error_message": None,
+        "model_version": None,
+    }
+    if not config.GEMINI_API_KEY:
+        meta["error_category"] = "missing_key"
+        meta["error_message"] = "GEMINI_API_KEY / GOOGLE_API_KEY is not configured."
+        _STATE["last_error_category"] = "missing_key"
+        _STATE["last_error_message"] = meta["error_message"]
+        _STATE["connectivity_status"] = "failed"
+        _record_log(meta)
+        yield {"type": "error", "meta": meta}
+        return
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODEL}:streamGenerateContent"
+    headers = {"x-goog-api-key": config.GEMINI_API_KEY, "Content-Type": "application/json"}
+    payload = {
+        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
+    }
+
+    t0 = time.perf_counter()
+    meta["gemini_invoked"] = True
+    try:
+        timeout = httpx.Timeout(30.0, connect=10.0)
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            async with client.stream("POST", url, params={"alt": "sse"}, headers=headers, json=payload) as resp:
+                if resp.status_code != 200:
+                    body = await resp.aread()
+                    cat = _classify_http_error(resp.status_code)
+                    err_msg = f"Gemini HTTP {resp.status_code}"
+                    try:
+                        api_msg = json.loads(body.decode("utf-8", errors="ignore")).get("error", {}).get("message", "")
+                        if api_msg:
+                            err_msg = f"{err_msg}: {api_msg[:140]}"
+                    except Exception:
+                        pass
+                    meta["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+                    meta["error_category"] = cat
+                    meta["error_message"] = err_msg
+                    _STATE["last_error_category"] = cat
+                    _STATE["last_error_message"] = err_msg
+                    _STATE["connectivity_status"] = "failed"
+                    _record_log(meta)
+                    yield {"type": "error", "meta": meta}
+                    return
+
+                emitted_any = False
+                async for line in resp.aiter_lines():
+                    if not line or not line.startswith("data:"):
+                        continue
+                    raw = line[5:].strip()
+                    if not raw or raw == "[DONE]":
+                        continue
+                    try:
+                        data = json.loads(raw)
+                    except json.JSONDecodeError:
+                        continue
+
+                    if data.get("modelVersion"):
+                        meta["model_version"] = data["modelVersion"]
+                    usage = data.get("usageMetadata") or {}
+                    if usage.get("promptTokenCount") is not None:
+                        meta["input_tokens"] = usage["promptTokenCount"]
+                    if usage.get("candidatesTokenCount") is not None:
+                        meta["output_tokens"] = usage["candidatesTokenCount"]
+
+                    candidates = data.get("candidates") or []
+                    if not candidates:
+                        continue
+                    parts = candidates[0].get("content", {}).get("parts") or []
+                    delta = "".join(p.get("text", "") for p in parts)
+                    if delta:
+                        if meta["first_chunk_ms"] is None:
+                            meta["first_chunk_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+                        meta["chunk_count"] += 1
+                        emitted_any = True
+                        yield {"type": "token", "delta": delta, "chunk_index": meta["chunk_count"]}
+
+                meta["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+                if not emitted_any:
+                    meta["error_category"] = "empty_response"
+                    meta["error_message"] = "Gemini stream returned no text chunks."
+                    _record_log(meta)
+                    yield {"type": "error", "meta": meta}
+                    return
+
+                meta["status"] = "ok"
+                _STATE["last_success_at"] = meta["timestamp"]
+                _STATE["last_model_version"] = meta["model_version"] or config.GEMINI_MODEL
+                _STATE["last_error_category"] = None
+                _STATE["last_error_message"] = None
+                _STATE["connectivity_status"] = "verified"
+                _record_log(meta)
+                yield {"type": "done", "meta": meta}
+
+    except (asyncio.CancelledError, GeneratorExit):
+        meta["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+        meta["status"] = "cancelled"
+        meta["error_category"] = "cancelled"
+        meta["error_message"] = "Client cancelled generation."
+        _record_log(meta)
+        raise
+    except httpx.TimeoutException:
+        meta["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+        meta["error_category"] = "timeout"
+        meta["error_message"] = "Gemini streaming request timed out."
+        _STATE["last_error_category"] = "timeout"
+        _STATE["last_error_message"] = meta["error_message"]
+        _STATE["connectivity_status"] = "failed"
+        _record_log(meta)
+        yield {"type": "error", "meta": meta}
+    except httpx.RequestError as exc:
+        meta["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+        meta["error_category"] = "network"
+        meta["error_message"] = f"Network error contacting Gemini API ({type(exc).__name__})."
+        _STATE["last_error_category"] = "network"
+        _STATE["last_error_message"] = meta["error_message"]
+        _STATE["connectivity_status"] = "failed"
+        _record_log(meta)
+        yield {"type": "error", "meta": meta}
 
 
 def generate_answer(

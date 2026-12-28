@@ -35,8 +35,8 @@ export function Sidebar({ sections, progress, onOpenSearch, onNavigate }: Sideba
       <nav className="flex-1 overflow-y-auto p-3 space-y-5">
         <div className="space-y-1">
           {[
-            { to: '/', label: 'Dashboard', icon: Home },
-            { to: '/tutor', label: 'AI DSA Tutor', icon: Bot },
+            { to: '/', label: 'AI DSA Tutor', icon: Bot },
+            { to: '/explore', label: 'Explore DSA', icon: Home },
             { to: '/visual-lab', label: 'Visual Lab (15)', icon: FlaskConical },
             { to: '/complexity', label: 'Complexity Hub', icon: Table2 },
           ].map((item) => {

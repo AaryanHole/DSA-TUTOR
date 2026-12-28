@@ -1,26 +1,190 @@
 @import "tailwindcss";
 
+/* Semantic Design Tokens — Independently Designed Light & Dark Themes */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-sidebar: #f7f7f8;
+  --bg-surface: #f9fafb;
+  --bg-elevated: #ffffff;
+  --bg-hover: #efefef;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-text: #ffffff;
+  --user-bubble: #f3f4f6;
+  --user-bubble-text: #111827;
+  --code-bg: #f6f8fa;
+  --code-header: #eef1f5;
+  --code-text: #1f2328;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --warning: #92400e;
+  --warning-soft: #fffbeb;
+  --warning-border: #fde68a;
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --success-border: #a7f3d0;
+  --scrollbar-thumb: #d1d5db;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0c0e;
+  --bg-sidebar: #111114;
+  --bg-surface: #151519;
+  --bg-elevated: #18181c;
+  --bg-hover: #1f1f24;
+  --border: #26262c;
+  --border-strong: #36363f;
+  --text: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #8b8b96;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --accent-text: #ffffff;
+  --user-bubble: #1f1f25;
+  --user-bubble-text: #f4f4f5;
+  --code-bg: #101014;
+  --code-header: #17171c;
+  --code-text: #e4e4e7;
+  --danger: #fca5a5;
+  --danger-soft: rgba(185, 28, 28, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.35);
+  --warning: #fde68a;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --warning-border: rgba(251, 191, 36, 0.35);
+  --success: #6ee7b7;
+  --success-soft: rgba(5, 150, 105, 0.12);
+  --success-border: rgba(52, 211, 153, 0.3);
+  --scrollbar-thumb: #32323b;
+}
+
 @layer base {
-  body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: var(--bg);
+    color: var(--text);
   }
-  code, pre, .font-mono {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  code,
+  pre,
+  .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 }
 
-/* Custom subtle scrollbars */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Token-aware Markdown prose */
+.tutor-prose {
+  color: var(--text-secondary);
+  line-height: 1.65;
+  font-size: 0.925rem;
+}
+.tutor-prose h1,
+.tutor-prose h2,
+.tutor-prose h3,
+.tutor-prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.tutor-prose h1,
+.tutor-prose h2,
+.tutor-prose h3 {
+  margin-top: 1.1em;
+  margin-bottom: 0.4em;
+  letter-spacing: -0.01em;
+}
+.tutor-prose p {
+  margin: 0.5em 0;
+}
+.tutor-prose ul,
+.tutor-prose ol {
+  margin: 0.5em 0;
+  padding-left: 1.35rem;
+}
+.tutor-prose li {
+  margin: 0.25em 0;
+}
+.tutor-prose :not(pre) > code {
+  background: var(--code-header);
+  color: var(--text);
+  padding: 0.12em 0.38em;
+  border-radius: 5px;
+  font-size: 0.85em;
+  border: 1px solid var(--border);
+}
+.tutor-prose pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  margin: 0.75em 0;
+}
+.tutor-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  font-size: 0.84rem;
+  display: block;
+  overflow-x: auto;
+}
+.tutor-prose th,
+.tutor-prose td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  white-space: normal;
+}
+.tutor-prose th {
+  background: var(--bg-surface);
+  color: var(--text);
+  font-weight: 600;
+}
+.tutor-prose blockquote {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 0.85rem;
+  color: var(--text-muted);
+  margin: 0.65em 0;
+}
+
+/* Subtle token-aware scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #475569;
 }
